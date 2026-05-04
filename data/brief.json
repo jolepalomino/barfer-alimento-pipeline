@@ -1,0 +1,126 @@
+{
+  "client_slug": "barfer-alimento",
+  "client_name": "Barfer Alimento",
+  "legal_name": "Barfer Alimento — Comida Natural BARF para Perros y Gatos",
+  "founders": ["Nahuel (cofundador, dueño de Hera la Cane Corso gris que originó el proyecto)", "Hermano 2 (no nombrado públicamente)", "Hermano 3 (no nombrado públicamente)"],
+  "location": "CABA + GBA + La Plata, Argentina",
+  "founded": "2020 (durante la pandemia)",
+  "industry": "E-commerce físico · Alimento natural BARF (Biologically Appropriate Raw Food) para perros y gatos · D2C delivery refrigerado",
+  "service_one_liner": "Medallones BARF crudos congelados — alimentación biológicamente apropiada para perros y gatos, entregada congelada hasta tu puerta en CABA, GBA y La Plata.",
+  "category_claim": "Alimento natural, de calidad, y biológicamente apropiado · Lo natural y conveniente, directo a tu puerta",
+  "credentials": [
+    "Operando desde 2020 (5+ años en el mercado argentino)",
+    "Negocio familiar de 3 hermanos — fundado tras transformar la salud de sus propias mascotas con BARF",
+    "Cobertura logística refrigerada: CABA + GBA Norte/Sur/Oeste + La Plata",
+    "Envío directo el mismo día (moto/auto) en CABA y zona sur seleccionada",
+    "Camioneta refrigerada con calendario semanal por zona (lunes a sábado, días asignados por barrio)",
+    "Calculadora de raciones online (peso + edad + especie → recomendación gramos/día)",
+    "Catálogo: medallones de pollo, carne, mix proteínas, huesos carnosos, complementos, opciones para perros y gatos cachorros + adultos",
+    "Conservación: 6 meses en freezer, 48 hs en heladera",
+    "Política de cambio: 24 hs desde recepción si llega defectuoso/dañado/error de sabor",
+    "Pago: efectivo (10% off), Mercado Pago, transferencia bancaria",
+    "Presencia: web + IG @barfer_alimento + TikTok @barferalimento + Facebook + Rappi (medallones huesos carnosos pollo 5kg)"
+  ],
+  "pipeline_version": "v6.3",
+  "pipeline_started": "2026-05-04",
+  "pipeline_executed_by": "Jole Palomino (LHT PRO) como cliente nuevo del ecosistema",
+  "relationship": "Negocio de los primos de Jole — pipeline completo de copy como gesto de ayuda, ejecutado con el mismo rigor que cliente de pago",
+  "target_market": {
+    "primary_geography": "CABA + GBA Norte/Sur/Oeste + La Plata · Argentina",
+    "secondary_geography": "Expansión potencial: Mar del Plata, Córdoba, Rosario (replicando modelo WOGG/Natuka/El Barfero)",
+    "primary_language": "Español (voseo argentino)",
+    "channels": ["IG orgánico (@barfer_alimento)", "TikTok orgánico", "WhatsApp directo (+54 911 2299 4758)", "Web (barferalimento.com)", "Rappi", "Recomendación boca-a-boca veterinarios + dueños de mascotas", "Puntos de venta físicos asociados"]
+  },
+  "avatar_umbrella": "Dueño de perro o gato en CABA/GBA/La Plata, 28-55 años, clase media a media-alta, que ya investigó BARF (vio el documental, leyó IG de veterinarios holísticos, escuchó a un amigo o veterinario), está cansado del balanceado procesado (su mascota tiene problemas — sobrepeso, alergias, mal aliento, heces grandes y olorosas, poca energía, pelaje opaco, problemas digestivos), y quiere darle comida real pero no tiene tiempo ni conocimiento para preparar BARF casero. Busca un proveedor confiable que entregue congelado a su puerta sin complicaciones. Sub-avatares: (1) dueño de cachorro recién adoptado que quiere arrancar bien desde el día 1; (2) dueño de mascota senior con problema crónico (renal, alergias, obesidad) buscando alternativa al balanceado medicado; (3) dueño multi-mascota que ya alimenta BARF de manera artesanal y busca conveniencia logística.",
+  "winning_offer_flagship": {
+    "sku": "Plan BARF Mensual — Medallones congelados entregados a tu puerta",
+    "main_promise": "Tu perro o gato comiendo natural, biológicamente apropiado, sin que vos cocines ni manipules carne cruda — entregado congelado, listo para servir, en CABA, GBA o La Plata.",
+    "delivery": "Camioneta refrigerada en día asignado por zona (CABA, GBA Norte, GBA Sur, GBA Oeste, La Plata) o moto/auto el mismo día en CABA + zona sur. Entrega gratuita.",
+    "guarantee": "Si llega defectuoso, dañado o con error de sabor/cantidad: cambio o reembolso dentro de las 24 hs (transferencia bancaria 1-3 días hábiles). El producto debe seguir congelado y en empaque original.",
+    "mechanism": "Sistema BARF Hermanos™ — los 3 pilares: (1) Carne cruda biológicamente apropiada (sin cereales, sin conservantes, sin aditivos, fórmula con proporciones BARF estándar — músculo + hueso carnoso + vísceras + vegetales + suplementos); (2) Cadena de frío end-to-end (elaborado, envasado por lote con fecha, congelado, transportado en camioneta refrigerada, freezable 6 meses); (3) Logística zonal predecible (días fijos por barrio, calculadora de raciones, atención WhatsApp directa).",
+    "mechanism_why": "La diferencia con el balanceado: ellos venden ULTRA-PROCESADO con cereales, conservantes y subproductos. La diferencia con BARF artesanal o casero: nosotros nos encargamos de la formulación, el balance, la cadena de frío y la entrega. La diferencia con otros BARF de delivery (WOGG, Natuka): somos el negocio familiar de 3 hermanos que arrancó porque NUESTROS perros lo necesitaban — no es una marca corporativa, es nuestra mesa familiar."
+  },
+  "proof_stack_headline_cases": [
+    {"name": "Matías Lago (gatas, 6 meses BARF)", "result": "Pelaje hermoso, mucha energía, la hora de comer es su preferida. Cliente desde los 6 meses de edad de las gatas."},
+    {"name": "Eugenia Recupero (Juana, perra mestiza 9 meses)", "result": "Mejoró notablemente el olor y el tamaño de las heces. Le fascina el alimento + hueso carnoso."},
+    {"name": "Gabriela Fontana (gatas)", "result": "No comían balanceado. Con Barfer: pelaje hermoso, muchísima energía, la hora de comer es su preferida."},
+    {"name": "Nacho Paccor (perro con sobrepeso + poca energía)", "result": "Problema de sobrepeso y baja energía persistente con balanceado. Cambio a BARF resolvió ambos."},
+    {"name": "Julieta (Vito)", "result": "Vito come Barfer desde siempre. Comida es su momento favorito del día. Siempre alegre."},
+    {"name": "Gabriela Fontana (Juana 9 meses, mestiza)", "result": "Empezó con BARF y le fascina. Mejor olor + tamaño de heces."}
+  ],
+  "ecosystem_components": [
+    "E-commerce barferalimento.com (Wix-based aparente — secciones: Tienda, Calculadora, Zonas de entrega, Puntos de venta, Nosotros, FAQ)",
+    "Calculadora de raciones (peso + especie + edad → gramos/día)",
+    "Logística refrigerada propia (camioneta + moto/auto express)",
+    "WhatsApp comercial (+54 911 2299 4758) como canal principal de soporte y mayorista",
+    "IG @barfer_alimento (perfil con ~bio 'Alimento para perros y gatos | BARF')",
+    "TikTok @barferalimento",
+    "Email barferalimentos@gmail.com",
+    "Inventario en Rappi (al menos medallón huesos carnosos pollo 5kg)",
+    "Puntos de venta físicos (locales socios, listado en /puntos-de-venta)"
+  ],
+  "brand": {
+    "primary_accent": "TBD — capturar de barferalimento.com (presunto verde natural / tierra)",
+    "secondary_accent": "TBD",
+    "bg_dark": "Blanco/crema con acentos verde natural (pet-natural aesthetic)",
+    "text_bone": "Negro suave + grises medios",
+    "fonts": ["Sans-serif moderna (probable Poppins / Montserrat / Inter — confirmar en brand-kit)"]
+  },
+  "calendar_url": "https://wa.me/5491122994758?text=Hola!%20Quiero%20arrancar%20con%20Barfer%20para%20mi%20mascota",
+  "delivery_channel_with_client": "WhatsApp + Web + Email",
+  "source_materials": [
+    "data/clients/barfer-alimento/raw/scrape-home.md",
+    "data/clients/barfer-alimento/raw/scrape-nosotros.md",
+    "data/clients/barfer-alimento/raw/scrape-faq.md",
+    "data/clients/barfer-alimento/raw/scrape-tienda.md",
+    "data/clients/barfer-alimento/raw/scrape-zonas-entrega.md",
+    "data/clients/barfer-alimento/raw/scrape-politicas.md",
+    "data/clients/barfer-alimento/raw/testimonials-homepage.md",
+    "data/clients/barfer-alimento/raw/competitor-intel.md",
+    "data/clients/barfer-alimento/raw/voc-seed-200phrases.md",
+    "https://www.barferalimento.com/",
+    "https://www.barferalimento.com/nosotros",
+    "https://www.barferalimento.com/preguntas-frecuentes",
+    "https://www.barferalimento.com/tienda",
+    "https://www.barferalimento.com/calculadora",
+    "https://www.barferalimento.com/zonas-de-entrega",
+    "https://www.barferalimento.com/politicas-de-envio-cambios-y-devoluciones",
+    "https://www.instagram.com/barfer_alimento/",
+    "https://www.tiktok.com/@barferalimento",
+    "https://www.findglocal.com/AR/Buenos-Aires/101889825732358/Barfer_alimento",
+    "Competitor pages: WOGG, Natuka, El Barfero, Vero Narváez, Naturcanin, Hi Barf (Kanu Pet), Boby"
+  ],
+  "open_action_items": [
+    {"owner": "Pipeline", "item": "Ejecutar R1 → F3 con los 3 hard gates (R/O/CX). Sin saltar pasos.", "due": "2026-05-04", "priority": "P0"},
+    {"owner": "Cliente (primos)", "item": "Confirmar precios actuales de productos (no visibles en web) — necesario para O3 + DSL congruencia", "due": "TBD", "priority": "P1"},
+    {"owner": "Cliente", "item": "Compartir nombres de los 3 hermanos para naming oficial del mecanismo + Personal Brand", "due": "TBD", "priority": "P2"},
+    {"owner": "Cliente", "item": "Compartir métricas reales: kg vendidos/mes, # clientes activos, % churn, ticket promedio mensual", "due": "TBD", "priority": "P1"}
+  ],
+  "constraints": [
+    "Negocio B2C físico (no high-ticket B2B). El pipeline está optimizado para servicios — adaptar offer architecture para producto recurrente físico.",
+    "Sin garantía de resultados de salud explícita (es alimento — los resultados los validan veterinarios, no la marca). La 'garantía' es producto + cadena de frío + cambio en 24hs.",
+    "Mercado regulado por SENASA implícitamente — no hacer claims médicos no respaldados. Hablar de alimentación apropiada, no de 'cura' de enfermedades.",
+    "Sophistication level del mercado: 3-4. El público ya conoce BARF (RED/Acción cubrió la tendencia, hay 5+ marcas argentinas competidoras). El mecanismo debe diferenciar contra balanceado Y contra otros BARF.",
+    "Stock de testimonios es chico (6 visibles en homepage). El pipeline debe generar VoC desde reseñas genéricas + scraping competidor + pain Universal del nicho.",
+    "Logística limitada a CABA+GBA+La Plata — no escalar promesas geográficas más allá de eso en la copy.",
+    "Tono brand familiar/cercano (3 hermanos, 'mesa familiar') — no corporativizar. Voseo argentino. Cero AI tells."
+  ],
+  "business_model": {
+    "type": "B2C e-commerce físico recurrente (alimento mensual)",
+    "ltv_estimate": "Alto — perro adulto come ~600-1000g/día → 18-30 kg/mes → ARS $80K-$130K/mes (por benchmarks WOGG) × LTV 2-5 años = $2-8M ARS",
+    "cac_target": "Comparado contra LTV alto, CAC saludable hasta ARS $30K-$60K en mercado CABA",
+    "frequency": "Mensual (compra recurrente cada 30 días aprox)",
+    "main_channels_potential": ["Meta Ads (Reels + Carousel + Static)", "Google Ads (búsqueda + Shopping + Performance Max)", "IG/TikTok orgánico", "Veterinarios partners", "Referidos clientes"]
+  },
+  "pipeline_adaptations_for_b2c_physical": [
+    "C1 Personal Brand → marca familiar 3 hermanos (no único founder)",
+    "C2 Avatar → 3 sub-avatares por trigger (cachorro nuevo, mascota con problema crónico, dueño multi-mascota BARF veterano)",
+    "C3 VSL → 'video de marca' formato Reels 60-90s + version largo 5 min para landing (no high-ticket VSL Kai Bax — adaptar a B2C)",
+    "C4 Ads → matriz de hooks BARF: pain (heces, alergias, sobrepeso), aspiración (perro vital, brillante), educación (qué es BARF), proof (testimonios reales)",
+    "C5 Pitch → 'one-pager para veterinarios partners' (B2B side channel)",
+    "C6 DSL → 'guía completa BARF para tu perro/gato' (lead magnet + sales page horizontal)",
+    "C7 Landing → quiz-funnel desde calculadora actual + landing por avatar (cachorro / problema crónico / multi-mascota)",
+    "M1-M4 → arquitectura Meta Ads ABO/CBO + Google Shopping + nurture WhatsApp",
+    "F3 Post-Booking → reemplazado por 'Post-Primera-Compra': onboarding (cómo descongelar, transición desde balanceado), retención (recordatorio mes 2, programa fidelidad), upsell (complementos)"
+  ]
+}

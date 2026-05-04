@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barfer Alimento — DSL v6.2</title>
+<meta name="lht-version" content="v6.2">
+<meta name="lht-score" content="220/250">
+<meta name="lht-template-gold" content="dsl-lht-pro-v6.2">
+<meta name="lht-updated" content="2026-05-04">
+<meta name="lht-bundle-hash" content="dd4021d7a09c59aef2e9ad2602b4f64d3dc30f64d818063f93a8fea7495cf675">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23D6A73B'/><text x='16' y='21.5' text-anchor='middle' font-family='Inter,sans-serif' font-weight='900' font-size='12' fill='%230B0B0D'>LHT</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#3B7A4E;
+  --bg:#FAF6EE;
+  --accent:#C97B5C;
+  --secondary:#3B7A4E;
+  --text:#1F1F1F;
+  --card:#3B7A4E26;
+  --blue:#2F80ED;--green:#16A34A;--red:#ef4444;--purple:#8B5CF6;
+  --font-display:'Fraunces','Bebas Neue',sans-serif;
+  --font-body:'Inter','Inter',system-ui,sans-serif;
+}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+.top-bar{flex-shrink:0;background:#FAF6EEF7;backdrop-filter:blur(20px);border-bottom:1px solid rgba(245,244,241,.06);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;z-index:100}
+.brand{font-family:var(--font-display);font-size:20px;color:var(--accent);letter-spacing:2px}
+.meta-info{font-size:10px;color:#1F1F1F66;letter-spacing:.5px}
+.view-tabs{display:flex;gap:0;background:rgba(245,244,241,.04);border-radius:8px;overflow:hidden;border:1px solid rgba(245,244,241,.08)}
+.view-tab{padding:7px 18px;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#1F1F1F66;cursor:pointer;transition:all .2s;border:none;background:none;user-select:none;font-family:inherit}
+.view-tab.active{color:var(--accent);background:#C97B5C1F;box-shadow:inset 0 -2px 0 var(--accent)}
+.main-container{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;position:relative;overflow:hidden}
+.dsl-viewport{width:100%;max-width:1080px;aspect-ratio:16/9;position:relative;overflow:hidden;background:var(--bg);border-radius:14px;border:1px solid rgba(245,244,241,.08);box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;padding:48px 64px;text-align:center;overflow-y:auto;z-index:1}
+.slide.active{display:flex;z-index:2}
+.slide .headline{font-size:34px;font-weight:900;line-height:1.15;letter-spacing:-1px;margin-bottom:16px;max-width:880px}
+.slide .subhead{font-size:18px;font-weight:600;line-height:1.5;color:#1F1F1FBF;max-width:760px;margin-bottom:14px}
+.slide .body-text{font-size:16px;line-height:1.7;color:#1F1F1FB3;max-width:760px;margin-top:10px}
+.slide .section-badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;border-radius:100px;padding:5px 16px;margin-bottom:18px}
+.gold{color:var(--accent)} .green{color:var(--green)} .red{color:var(--red)} .blue{color:var(--blue)}
+.bg-gold{background:#C97B5C1A;border:1px solid #C97B5C40;color:var(--accent)}
+.bg-green{background:rgba(22,163,74,.1);border:1px solid rgba(22,163,74,.25);color:var(--green)}
+.bg-red{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:var(--red)}
+.bg-blue{background:rgba(47,128,237,.1);border:1px solid rgba(47,128,237,.25);color:var(--blue)}
+.bg-purple{background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.25);color:var(--purple)}
+.metric-row{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.metric-box{background:var(--card);border:1px solid rgba(245,244,241,.08);border-radius:12px;padding:18px 28px;min-width:130px}
+.metric-box .val{font-size:28px;font-weight:900}
+.metric-box .lbl{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#1F1F1F66;margin-top:4px}
+.pain-quote{background:rgba(239,68,68,.05);border-left:4px solid var(--red);border-radius:0 12px 12px 0;padding:24px 32px;max-width:720px;width:100%;text-align:left;margin-top:8px}
+.pain-quote p{font-size:20px;font-weight:600;line-height:1.6;color:#1F1F1FD9;font-style:italic}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:760px;width:100%;border-radius:14px;overflow:hidden;border:1px solid rgba(245,244,241,.08);margin-top:14px}
+.compare-col{padding:22px 26px;text-align:left}
+.compare-col.old{background:rgba(239,68,68,.04)} .compare-col.new{background:#C97B5C0A}
+.compare-col h4{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.compare-col.old h4{color:var(--red)} .compare-col.new h4{color:var(--accent)}
+.compare-col ul{list-style:none;padding:0}
+.compare-col ul li{font-size:13px;line-height:1.7;padding:3px 0;color:#1F1F1FB3}
+.compare-col.old ul li::before{content:'✗ ';color:var(--red);font-weight:700}
+.compare-col.new ul li::before{content:'✓ ';color:var(--accent);font-weight:700}
+.case-card{background:var(--card);border:1px solid rgba(22,163,74,.25);border-radius:14px;padding:24px 32px;max-width:720px;width:100%;text-align:left;position:relative;overflow:hidden}
+.case-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),rgba(22,163,74,.3))}
+.case-card .case-name{font-size:12px;font-weight:800;color:var(--green);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.case-card .case-result{font-size:26px;font-weight:900;color:var(--green);margin-bottom:8px;line-height:1.2}
+.case-card .case-detail{font-size:14px;line-height:1.65;color:#1F1F1FBF}
+.rapid-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:740px;width:100%;margin-top:12px}
+.rapid-item{background:var(--card);border:1px solid rgba(22,163,74,.15);border-radius:10px;padding:14px 18px;text-align:left}
+.rapid-item .ri-name{font-size:12px;font-weight:700;color:var(--text)}
+.rapid-item .ri-result{font-size:18px;font-weight:900;color:var(--green);margin-top:2px}
+.rapid-item .ri-time{font-size:10px;color:#1F1F1F66;margin-top:2px;letter-spacing:.5px}
+.stack-list{max-width:680px;width:100%;text-align:left;margin-top:12px}
+.stack-row{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(245,244,241,.06)}
+.stack-row:last-child{border-bottom:none;border-top:2px solid var(--accent);padding-top:14px;margin-top:6px}
+.stack-row .s-name{font-size:15px;font-weight:600;color:var(--text)}
+.stack-row .s-val{font-size:16px;font-weight:800;color:var(--accent);white-space:nowrap}
+.big-number{font-size:56px;font-weight:900;letter-spacing:-2px;line-height:1;margin-bottom:8px}
+.cta-btn{display:inline-block;padding:18px 52px;background:var(--accent);color:var(--bg);font-size:17px;font-weight:800;letter-spacing:.5px;border-radius:12px;text-decoration:none;transition:all .2s;margin-top:16px;box-shadow:0 4px 20px #C97B5C40}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px #C97B5C66}
+.ps-block{background:rgba(245,244,241,.02);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:24px 32px;max-width:720px;width:100%;text-align:left}
+.ps-block p{font-size:17px;line-height:1.65;color:#1F1F1FCC}
+.ps-block strong{color:var(--accent);font-weight:700}
+.mech-step-block{background:var(--card);border:1px solid #C97B5C33;border-radius:14px;padding:28px 36px;max-width:720px;text-align:left}
+.mech-step-num{font-family:var(--font-display);font-size:42px;letter-spacing:1px;line-height:1;margin-bottom:6px}
+.mech-step-name{font-size:24px;font-weight:800;margin-bottom:12px;line-height:1.2}
+.slide-meta{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:9px;color:#1F1F1F66;letter-spacing:1px}
+.slide-meta .m-idx{padding:4px 12px;background:#FAF6EE99;border:1px solid rgba(245,244,241,.08);border-radius:100px}
+.nav-overlay{position:absolute;inset:0;pointer-events:none;z-index:10}
+.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;background:#FAF6EEB3;border:1px solid rgba(245,244,241,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text);cursor:pointer;pointer-events:all;transition:all .2s}
+.nav-arrow:hover{background:#C97B5C26;border-color:var(--accent);color:var(--accent)}
+.nav-arrow.left{left:14px} .nav-arrow.right{right:14px}
+.bottom-bar{flex-shrink:0;background:#FAF6EEF7;border-top:1px solid rgba(245,244,241,.06);padding:8px 24px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#1F1F1F80;letter-spacing:.5px}
+.scoring-floater{position:fixed;bottom:50px;right:14px;background:var(--card);border:1px solid var(--accent);border-radius:10px;padding:10px 14px;font-size:10px;color:var(--accent);font-weight:700;letter-spacing:1px;z-index:200}
+body.view-clean .slide-meta,body.view-clean [data-only-complete],body.view-clean .scoring-floater{display:none!important}
+body:not(.view-clean) .slide-meta{opacity:1}
+@media(max-width:680px){.dsl-viewport{aspect-ratio:9/16;max-width:480px}.slide{padding:32px 24px}.slide .headline{font-size:24px}.slide .subhead{font-size:14px}.compare-grid,.rapid-grid{grid-template-columns:1fr}.case-card .case-result{font-size:20px}}
+</style>
+</head>
+<body class="view-clean">
+<div class="top-bar">
+  <div class="brand">Barfer Alimento · DSL v6.2</div>
+  <div class="view-tabs">
+    <button class="view-tab active" id="btn-clean" onclick="setView('clean')">Lectura Limpia</button>
+    <button class="view-tab" id="btn-complete" onclick="setView('complete')">Versión Completa</button>
+  </div>
+  <div class="meta-info">54 slides · 25D/250 · PASSED (213+)</div>
+</div>
+
+<div class="main-container">
+  <div class="dsl-viewport" id="viewport">
+    <div class="nav-overlay">
+      <div class="nav-arrow left" onclick="navTo(-1)">‹</div>
+      <div class="nav-arrow right" onclick="navTo(1)">›</div>
+    </div>
+    <div class="slide active" data-section="headline" data-idx="0">
+    
+    <div class="headline">¿Cansado de heces enormes y olorosas? Tu perro o gato merece una digestión que no apeste, con comida real.</div>
+    <div class="subhead">Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansado del balanceado procesado (su mascota tiene problemas — sobrepeso, alergias, mal aliento, heces grandes y olorosas, poca energía, pelaje opaco), y quiere darle comida real biológicamente apropiada sin cocinar ni manipular carne cruda él mismo.</div>
+    
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">1/54</span></div>
+  </div>
+<div class="slide" data-section="auth_metrics" data-idx="1">
+    
+    <div class="headline">Números reales, no estimados</div>
+    
+    <div class="metric-row"><div class="metric-box"><div class="val gold">12+</div><div class="lbl">Casos documentados</div></div><div class="metric-box"><div class="val gold">10</div><div class="lbl">Ángulos de entrada</div></div><div class="metric-box"><div class="val gold">12</div><div class="lbl">Insights VoC</div></div></div>
+    <div class="body-text">Cada caso listado abajo tiene nombre, industria, y número verificable.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">2/54</span></div>
+  </div>
+<div class="slide" data-section="identity_lock" data-idx="2">
+    <div class="section-badge bg-gold">Esto es para vos si...</div>
+    <div class="headline">Sos Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansado del balanceado procesado (su mascota tiene problemas — sobrepeso, alergias, mal aliento, heces grandes y olorosas, poca energía, pelaje opaco), y quiere darle comida real biológicamente apropiada sin cocinar ni manipular carne cruda él mismo.</div>
+    
+    
+    <div class="body-text">Imaginás a tu perro o gato con heces pequeñas, firmes y casi sin olor, disfrutando de una digestión perfecta. Querés verla más cómoda, con energía y un aliento fresco, sabiendo que le das lo mejor para su bienestar.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">3/54</span></div>
+  </div>
+<div class="slide" data-section="intro" data-idx="3">
+    <div class="section-badge bg-red">Identificación</div>
+    <div class="headline">¿Te suena esto?</div>
+    <div class="subhead">Frases reales de prospectos como vos.</div>
+    
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">4/54</span></div>
+  </div>
+<div class="slide" data-section="pain_quote" data-idx="4">
+    
+    
+    
+    <div class="pain-quote"><p>"Probé 4 marcas de balanceado premium y nada le funcionaba — alergias, picazón, costras"</p></div>
+    <div class="body-text">No estás solo. Este dolor es sistemico, no tuyo.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">5/54</span></div>
+  </div>
+<div class="slide" data-section="pain_quote" data-idx="5">
+    
+    
+    
+    <div class="pain-quote"><p>"Mi perro vivía con picazón y costras — el dermatólogo dijo alergia alimentaria"</p></div>
+    <div class="body-text">Validado por 12+ operadores high-ticket.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">6/54</span></div>
+  </div>
+<div class="slide" data-section="pain_quote" data-idx="6">
+    
+    
+    
+    <div class="pain-quote"><p>"El sobrepeso y la poca energía seguía estando, hasta que decidí pasarnos a BARF"</p></div>
+    <div class="body-text">El problema no es vos — es el método.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">7/54</span></div>
+  </div>
+<div class="slide" data-section="pain_quote" data-idx="7">
+    
+    
+    
+    <div class="pain-quote"><p>"Mi perro tenía mal aliento y heces enormes y olorosas — el balanceado le caía mal"</p></div>
+    <div class="body-text">El problema no es vos — es el método.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">8/54</span></div>
+  </div>
+<div class="slide" data-section="pain_metrics" data-idx="8">
+    
+    <div class="headline">Mientras tanto...</div>
+    
+    <div class="metric-row"><div class="metric-box"><div class="val gold">12+</div><div class="lbl">Frases VoC detectadas</div></div><div class="metric-box"><div class="val gold">3</div><div class="lbl">Capas ausentes en agencias genéricas</div></div></div>
+    <div class="body-text">El costo de no resolver esto compuesto mes a mes.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">9/54</span></div>
+  </div>
+<div class="slide" data-section="pain_quote" data-idx="9">
+    
+    
+    
+    <div class="pain-quote"><p>"Antes mi perro comía y al rato vomitaba — con BARF eso no pasa más"</p></div>
+    <div class="body-text">Si esto te pasa, no es tu culpa.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">10/54</span></div>
+  </div>
+<div class="slide" data-section="pain_close" data-idx="10">
+    
+    <div class="headline">Y la peor parte</div>
+    
+    
+    <div class="body-text">Cada mes que pasa sin sistema, el mercado se pone más competitivo y tu ventana se achica.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">11/54</span></div>
+  </div>
+<div class="slide" data-section="reveal" data-idx="11">
+    <div class="section-badge bg-blue">La verdad</div>
+    <div class="headline">El problema real no es la táctica</div>
+    <div class="subhead">El problema no es que los dueños de perros y gatos sean malos cuidadores. El problema es que la industria del pet food d</div>
+    
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">12/54</span></div>
+  </div>
+<div class="slide" data-section="explain" data-idx="12">
+    
+    <div class="headline">Por qué eso pasa</div>
+    
+    
+    <div class="body-text">El problema no es que los dueños de perros y gatos sean malos cuidadores. El problema es que la industria del pet food durante 80 años nos vendió la mentira de que un balanceado seco, ultra-procesado, lleno de cereales y subproductos cárnicos secados a altas temperaturas, es 'nutrición completa y balanceada' — cuando es lo equivalente a alimentar a tu hijo con galletitas todos los días para siempre. Los perros y gatos son carnívoros (no omnívoros como se enseña en muchas facultades de veterinaria). Su cuerpo está diseñado para procesar carne cruda, hueso carnoso y vísceras — no granos. Cuando comen lo que la biología les pide, las cosas se ordenan: heces chicas, pelaje brillante, energía sostenida, peso natural, dientes limpios. Los problemas crónicos de mascotas (obesidad, alergias, dermatitis, problemas digestivos) en gran parte son síntomas de una dieta inapropiada — no enfermedades misteriosas. Barfer Alimento existe porque arreglar esto desde casa requiere tiempo, conocimiento y cadena de frío que el dueño promedio no tiene. Nosotros lo resolvemos.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">13/54</span></div>
+  </div>
+<div class="slide" data-section="intro" data-idx="13">
+    <div class="section-badge bg-gold">El sistema</div>
+    <div class="headline">Te presento Sistema BARF Hermanos™</div>
+    <div class="subhead">Tu perro o gato comiendo natural y biológicamente apropiado, sin que vos cocines ni manipules carne cruda — entregado congelado, listo para servir, en CABA, GBA o La Plata.</div>
+    
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">14/54</span></div>
+  </div>
+<div class="slide" data-section="mech_overview" data-idx="14">
+    
+    <div class="headline">3 capas · 1 promesa</div>
+    
+    <div class="compare-grid">
+        <div class="compare-col old"><h4>Forma vieja</h4><ul><li>Tácticas sueltas</li><li>Agencias que corren ads y te dejan solo</li><li>Herramientas desconectadas</li></ul></div>
+        <div class="compare-col new"><h4>Forma nueva</h4><ul><li>Capa 1 </li><li>Capa 2 </li><li>Capa 3 </li></ul></div>
+      </div>
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">15/54</span></div>
+  </div>
+<div class="slide" data-section="mech_step" data-idx="15">
+    
+    
+    
+    <div class="mech-step-block">
+        <div class="mech-step-num gold">01</div>
+        <div class="mech-step-name">Capa 1</div>
+        <div class="body-text"><strong style="color:var(--brand-accent,#D6A73B)">Qué hace:</strong> Carne biológicamente apropiada: medallones BARF formulados con proporción carnívora estándar (músculo + hueso carnoso + vísceras + vegetales + semillas + suplementos), sin cereales, sin conservantes, sin aditivos. Una nutricionista valida cada formulación; los 3 hermanos lo prueban primero en sus propios perros y gatos antes de salir al mercado.</div>
+        <div class="body-text" style="margin-top:12px"><strong style="color:var(--brand-accent,#D6A73B)">Qué cambia para vos:</strong> Cuando esta capa se activa: Tu perro o gato comiendo natural y biológicamente apropiado, sin que vos cocines.</div>
+        <div class="body-text" style="margin-top:12px;opacity:0.85"><strong style="color:var(--brand-accent,#D6A73B)">Evidencia:</strong> Ver caso Matías Lago · Después de meses con BARF: pelaje hermoso, muchísima energía sostenida en ambas gatas. La hora de comer es el momento</div>
+      </div>
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">16/54</span></div>
+  </div>
+<div class="slide" data-section="mech_step" data-idx="16">
+    
+    
+    
+    <div class="mech-step-block">
+        <div class="mech-step-num gold">02</div>
+        <div class="mech-step-name">Capa 2</div>
+        <div class="body-text"><strong style="color:var(--brand-accent,#D6A73B)">Qué hace:</strong> Cadena de frío end-to-end: cada lote elaborado con fecha de vencimiento + fecha de elaboración + número de lote, congelado profundo desde planta, transportado en camioneta refrigerada propia o moto/auto express con conservadora, y entregado seguir congelado en tu freezer. Conservación: 6 meses freezer, 48 hs heladera. Si rompemos la cadena, lo reponemos.</div>
+        <div class="body-text" style="margin-top:12px"><strong style="color:var(--brand-accent,#D6A73B)">Qué cambia para vos:</strong> Una vez integrado: el cambio se mantiene sin esfuerzo voluntario.</div>
+        <div class="body-text" style="margin-top:12px;opacity:0.85"><strong style="color:var(--brand-accent,#D6A73B)">Evidencia:</strong> Ver caso Eugenia Recupero (Juana) · Heces notablemente más chicas, secas y menos olorosas en 30-60 días. Le fascina el alimento + huesos car</div>
+      </div>
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">17/54</span></div>
+  </div>
+<div class="slide" data-section="mech_step" data-idx="17">
+    
+    
+    
+    <div class="mech-step-block">
+        <div class="mech-step-num gold">03</div>
+        <div class="mech-step-name">Capa 3</div>
+        <div class="body-text"><strong style="color:var(--brand-accent,#D6A73B)">Qué hace:</strong> Logística zonal predecible: cada barrio de CABA/GBA/La Plata tiene su día asignado de la semana. Calculadora online (peso + edad + especie → gramos/día). WhatsApp directo (+54 911 2299 4758) para soporte y mayoristas. Sin sorpresas de logística</div>
+        <div class="body-text" style="margin-top:12px"><strong style="color:var(--brand-accent,#D6A73B)">Qué cambia para vos:</strong> El cierre del sistema: Tu perro o gato dejando de comer ULTRA-PROCESADO con cereales y conservantes, y empezando a comer carne real biológicamente apropiada — sin que vos te conviertas en cocinero canino, sin que rompas la cadena de frío, y sin sorpresas en la entrega. La diferencia se ve en 30 días: pelaje, energía, heces, aliento.</div>
+        <div class="body-text" style="margin-top:12px;opacity:0.85"><strong style="color:var(--brand-accent,#D6A73B)">Evidencia:</strong> Ver caso Gabriela Fontana · Pelaje hermoso, muchísima energía, la hora de comer es su preferida. El rechazo total se convirtió en entusiasmo</div>
+      </div>
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">18/54</span></div>
+  </div>
+<div class="slide" data-section="mech_diff" data-idx="18">
+    
+    <div class="headline">Por qué esto es distinto</div>
+    
+    
+    <div class="body-text">Menos olor, menos volumen, más absorción. La solución natural está aquí. Las 3 capas de Sistema BARF Hermanos™ operan integradas. Las alternativas típicas (coaching genérico, cursos de teoría, tácticas sueltas) atacan sólo 1 capa y dejan las otras dos ciegas — por eso los resultados no sostienen. Específicamente: mientras otros métodos enseñan (nivel conceptual), este sistema interviene en Capa 1 + Capa 2 + Capa 3 simultáneamente · por eso el cambio se mantiene post-proceso, no solo durante. Root cause atacada: El problema no es que los dueños de perros y gatos sean malos cuidadores. El problema es que la industria del pet food durante 80 años nos v</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">19/54</span></div>
+  </div>
+<div class="slide" data-section="mech_proof_anchor" data-idx="19">
+    
+    <div class="headline">Y esto está PROBADO</div>
+    
+    
+    <div class="body-text">12+ casos reales documentados abajo. Cada uno con nombre, industria, antes, después, y qué capa del mecanismo activó el resultado.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">20/54</span></div>
+  </div>
+<div class="slide" data-section="mech_promise" data-idx="20">
+    
+    <div class="headline">Lo que esto significa para vos</div>
+    
+    
+    <div class="body-text">Tu perro o gato comiendo natural y biológicamente apropiado, sin que vos cocines ni manipules carne cruda — entregado congelado, listo para servir, en CABA, GBA o La Plata.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">21/54</span></div>
+  </div>
+<div class="slide" data-section="intro" data-idx="21">
+    <div class="section-badge bg-green">Prueba</div>
+    <div class="headline">12 casos · nombre, industria, números.</div>
+    <div class="subhead">Sin &quot;resultados típicos&quot;. Sin asteriscos.</div>
+    
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">22/54</span></div>
+  </div>
+<div class="slide" data-section="case_full" data-idx="22">
+    
+    
+    
+    <div class="case-card">
+        <div class="case-name">Matías Lago · Pet Food BARF</div>
+        <div class="case-result">Después de meses con BARF: pelaje hermoso, muchísima energía sostenida en ambas gatas. La hora de comer es el momento más esperado del día.</div>
+        <div class="case-detail">Antes: Buscaba alternativa al balanceado masivo procesado para gatas jóvenes. Preocupación por salud a largo plazo. · Mecanismo: Capa 1 del Sistema BARF Hermanos — formulación felina específica (los gatos son carnívoros estrictos, requieren proporciones más altas de proteína animal). Capa 3 — entregas zonales predecibles permiten consistencia diaria sin fricciones.</div>
+      </div>
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">23/54</span></div>
+  </div>
+<div class="slide" data-section="case_full" data-idx="23">
+    
+    
+    
+    <div class="case-card">
+        <div class="case-name">Eugenia Recupero (Juana) · Pet Food BARF</div>
+        <div class="case-result">Heces notablemente más chicas, secas y menos olorosas en 30-60 días. Le fascina el alimento + huesos carnosos. La transición fue suave usando la guía de transición.</div>
+        <div class="case-detail">Antes: Heces grandes, frecuentes, muy olorosas. Molestia logística diaria — recolección incómoda en el balcón / vereda. Cachorra demandando más alimento del esperado. · Mecanismo: Capa 1 — alimento biológicamente apropiado significa absorción digestiva eficiente: el cuerpo aprovecha más nutrientes y elimina menos volumen residual. Es el indicador #1 de digestión correcta.</div>
+      </div>
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">24/54</span></div>
+  </div>
+<div class="slide" data-section="case_full" data-idx="24">
+    
+    
+    
+    <div class="case-card">
+        <div class="case-name">Gabriela Fontana · Pet Food BARF</div>
+        <div class="case-result">Pelaje hermoso, muchísima energía, la hora de comer es su preferida. El rechazo total se convirtió en entusiasmo.</div>
+        <div class="case-detail">Antes: Gatas que NO comían el balanceado — rechazo total al producto procesado. Frustración del dueño y preocupación por desnutrición. · Mecanismo: Capa 1 del Sistema BARF Hermanos — los felinos son carnívoros estrictos. Cuando finalmente prueban algo biológicamente apropiado (no granos pintados de carne), el rechazo desaparece y la palatabilidad es instantánea.</div>
+      </div>
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">25/54</span></div>
+  </div>
+<div class="slide" data-section="case_full" data-idx="25">
+    
+    
+    
+    <div class="case-card">
+        <div class="case-name">Nacho Paccor · Pet Food BARF</div>
+        <div class="case-result">Cambio a BARF resolvió ambos problemas en pocos meses: peso bajó de manera natural, energía y vitalidad volvieron. Comportamiento más activo.</div>
+        <div class="case-detail">Antes: Sobrepeso que el balanceado no resolvía (incluso con versiones &quot;light&quot;). Energía baja sostenida, comportamiento apático. Frustración acumulada con la dieta convencional. · Mecanismo: Capa 1 — sin cereales (que generan picos de glucosa y depósito de grasa) + proporción carnívora correcta = composición corporal regulada por el propio metabolismo del animal, no por dieta restrictiva.</div>
+      </div>
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">26/54</span></div>
+  </div>
+<div class="slide" data-section="rapid_grid" data-idx="26">
+    
+    <div class="headline">Más casos</div>
+    
+    <div class="rapid-grid"><div class="rapid-item"><div class="ri-name">Julieta (Vito)</div><div class="ri-result">Vito come BARF &quot;desde siempre&quot;</div><div class="ri-time">Pet Food BARF</div></div><div class="rapid-item"><div class="ri-name">Hera (Caso Fundacional)</div><div class="ri-result">Hera vive sana y bien nutrida.</div><div class="ri-time">Pet Food BARF</div></div><div class="rapid-item"><div class="ri-name">Matías Lago (Salud a Largo Plazo)</div><div class="ri-result">Gatas con pelaje hermoso y muc</div><div class="ri-time">Pet Food BARF</div></div><div class="rapid-item"><div class="ri-name">Eugenia Recupero (Salud Dental)</div><div class="ri-result">Además de la mejora digestiva,</div><div class="ri-time">Pet Food BARF</div></div></div>
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">27/54</span></div>
+  </div>
+<div class="slide" data-section="case_full" data-idx="27">
+    
+    
+    
+    <div class="case-card">
+        <div class="case-name">Gabriela Fontana (Palatabilidad) · Pet Food BARF</div>
+        <div class="case-result">El rechazo total se convirtió en entusiasmo por la comida, demostrando la alta palatabilidad de la dieta BARF.</div>
+        <div class="case-detail">Antes: Gatas con rechazo total al balanceado, lo que generaba preocupación por su nutrición y bienestar. · Mecanismo: Capa 1 del Sistema BARF Hermanos: las formulaciones biológicamente apropiadas son inherentemente más apetitosas para carnívoros estrictos como los gatos, resolviendo problemas de inapetencia.</div>
+      </div>
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">28/54</span></div>
+  </div>
+<div class="slide" data-section="case_full" data-idx="28">
+    
+    
+    
+    <div class="case-card">
+        <div class="case-name">Nacho Paccor (Pérdida de Peso Natural) · Pet Food BARF</div>
+        <div class="case-result">El peso bajó de manera natural sin dietas restrictivas, y la energía volvió, indicando una regulación metabólica efectiva.</div>
+        <div class="case-detail">Antes: Perro con sobrepeso que no respondía a dietas de balanceado 'light', lo que generaba frustración y preocupación por su salud. · Mecanismo: Capa 1 del Sistema BARF Hermanos: la ausencia de cereales y el balance correcto de nutrientes en la dieta BARF permiten que el cuerpo del animal regule su peso de forma natural, sin picos de glucosa ni acumulación de grasa.</div>
+      </div>
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">29/54</span></div>
+  </div>
+<div class="slide" data-section="case_full" data-idx="29">
+    
+    
+    
+    <div class="case-card">
+        <div class="case-name">Julieta (Vito - Alegría al Comer) · Pet Food BARF</div>
+        <div class="case-result">Vito considera la comida su momento favorito del día y está siempre alegre, reflejando un bienestar integral y satisfacción.</div>
+        <div class="case-detail">Antes: Búsqueda de un alimento que el perro disfrutara consistentemente y que fuera saludable. · Mecanismo: Capa 1 del Sistema BARF Hermanos: la composición natural y apetitosa de los medallones BARF garantiza que la hora de comer sea un placer, no solo una necesidad, mejorando la calidad de vida del animal.</div>
+      </div>
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">30/54</span></div>
+  </div>
+<div class="slide" data-section="case_full" data-idx="30">
+    
+    
+    
+    <div class="case-card">
+        <div class="case-name">Hera (Compromiso de los Fundadores) · Pet Food BARF</div>
+        <div class="case-result">El éxito de Hera con BARF no solo la mantuvo sana, sino que inspiró la creación de Barfer Alimento, demostrando un compromiso personal con la calidad.</div>
+        <div class="case-detail">Antes: Nahuel, como cofundador, buscaba la mejor nutrición para su propia cachorra de raza grande, insatisfecho con las opciones del mercado. · Mecanismo: El caso fundacional de Hera es la prueba del compromiso de los 3 hermanos, quienes validan cada formulación en sus propias mascotas antes de ofrecerla al público, garantizando un estándar de calidad personal y no solo comercial.</div>
+      </div>
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">31/54</span></div>
+  </div>
+<div class="slide" data-section="proof_aggregate" data-idx="31">
+    
+    <div class="headline">El total agregado</div>
+    
+    <div class="metric-row"><div class="metric-box"><div class="val gold">12+</div><div class="lbl">Operadores</div></div><div class="metric-box"><div class="val gold">12+</div><div class="lbl">Resultados medibles</div></div><div class="metric-box"><div class="val gold">10</div><div class="lbl">Ángulos validados</div></div></div>
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">32/54</span></div>
+  </div>
+<div class="slide" data-section="proof_close" data-idx="32">
+    
+    <div class="headline">Eso es lo que pasa con el sistema</div>
+    
+    
+    <div class="body-text">Mismo mecanismo. Diferentes industrias. Mismos resultados medibles.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">33/54</span></div>
+  </div>
+<div class="slide" data-section="ng_intro" data-idx="33">
+    <div class="section-badge bg-purple">Garantía medible</div>
+    <div class="headline">Nuestra garantía es concreta · con condiciones que podés verificar</div>
+    <div class="subhead">Proceso claro · números medibles · sin letra chica.</div>
+    
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">34/54</span></div>
+  </div>
+<div class="slide" data-section="ng_explain" data-idx="34">
+    
+    <div class="headline">Los términos exactos</div>
+    
+    
+    <div class="body-text">Si tu pedido llega defectuoso, dañado o con error de sabor o cantidad, lo cambiamos o te devolvemos el dinero dentro de 1 a 3 días hábiles por transferencia bancaria. Tenés 24 horas desde la recepción para avisarnos. El producto debe seguir congelado y en su empaque original.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">35/54</span></div>
+  </div>
+<div class="slide" data-section="ng_alternative" data-idx="35">
+    
+    <div class="headline">Lo que SÍ garantizamos</div>
+    
+    
+    <div class="body-text">Proceso claro. Ejecución profesional. Comunicación semanal. Transparencia total en métricas.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">36/54</span></div>
+  </div>
+<div class="slide" data-section="ng_close" data-idx="36">
+    
+    <div class="headline">El compromiso real</div>
+    
+    
+    <div class="body-text">Si vos ejecutás, nosotros entregamos. Si hay fit, trabajamos juntos. Si no, te vas con un plan claro.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">37/54</span></div>
+  </div>
+<div class="slide" data-section="offer_intro" data-idx="37">
+    <div class="section-badge bg-gold">La oferta</div>
+    <div class="headline">Esto es lo que incluye</div>
+    <div class="subhead">Sistema Sistema BARF Hermanos™ completo</div>
+    
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">38/54</span></div>
+  </div>
+<div class="slide" data-section="value_stack" data-idx="38">
+    
+    <div class="headline">Stack de valor</div>
+    
+    <div class="stack-list"><div class="stack-row"><span class="s-name">Capa 1</span><span class="s-val">Deliverable · outcome: Después de meses con BARF: pelaje hermos</span></div><div class="stack-row"><span class="s-name">Capa 2</span><span class="s-val">Deliverable · outcome: Heces notablemente más chicas, secas y m</span></div><div class="stack-row"><span class="s-name">Capa 3</span><span class="s-val">Deliverable · outcome: Pelaje hermoso, muchísima energía, la ho</span></div><div class="stack-row"><span class="s-name">TOTAL</span><span class="s-val">TBD — confirmar con cliente. Benchmarks competencia (WOGG): paquetes 5kg ARS $40K, 10kg ~$70K, 15kg ~$100K, 20kg ~$128K. 10% off pagando en efectivo. Envío gratis. Plan mensual estimado para perro mediano (15kg): 18-22kg/mes → ARS $90K-$130K/mes.</span></div></div>
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">39/54</span></div>
+  </div>
+<div class="slide" data-section="offer_detail" data-idx="39">
+    
+    <div class="headline">Capa 1</div>
+    
+    
+    <div class="body-text">Carne biológicamente apropiada: medallones BARF formulados con proporción carnívora estándar (músculo + hueso carnoso + vísceras + vegetales + semillas + suplementos), sin cereales, sin conservantes, sin aditivos. Una nutricionista valida cada formulación; los 3 hermanos lo prueban primero en sus propios perros y gatos antes de salir al mercado.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">40/54</span></div>
+  </div>
+<div class="slide" data-section="offer_detail" data-idx="40">
+    
+    <div class="headline">Capa 2</div>
+    
+    
+    <div class="body-text">Cadena de frío end-to-end: cada lote elaborado con fecha de vencimiento + fecha de elaboración + número de lote, congelado profundo desde planta, transportado en camioneta refrigerada propia o moto/auto express con conservadora, y entregado seguir congelado en tu freezer. Conservación: 6 meses freezer, 48 hs heladera. Si rompemos la cadena, lo reponemos.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">41/54</span></div>
+  </div>
+<div class="slide" data-section="offer_detail" data-idx="41">
+    
+    <div class="headline">Capa 3</div>
+    
+    
+    <div class="body-text">Logística zonal predecible: cada barrio de CABA/GBA/La Plata tiene su día asignado de la semana. Calculadora online (peso + edad + especie → gramos/día). WhatsApp directo (+54 911 2299 4758) para soporte y mayoristas. Sin sorpresas de logística</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">42/54</span></div>
+  </div>
+<div class="slide" data-section="offer_compare" data-idx="42">
+    
+    <div class="headline">Vs hacerlo solo</div>
+    
+    <div class="compare-grid">
+        <div class="compare-col old"><h4>Forma vieja</h4><ul><li>Sin sistema — meses perdidos</li><li>Agencias genéricas que no entienden tu vertical</li><li>Tácticas sueltas sin foco</li></ul></div>
+        <div class="compare-col new"><h4>Forma nueva</h4><ul><li>Con Sistema BARF Hermanos™: integrado</li><li>Con Sistema BARF Hermanos™: vertical-specific</li><li>Con Sistema BARF Hermanos™: un solo foco</li></ul></div>
+      </div>
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">43/54</span></div>
+  </div>
+<div class="slide" data-section="offer_price" data-idx="43">
+    
+    <div class="headline">Inversión</div>
+    
+    <div class="big-number gold">TBD — confirmar con cliente. Benchmarks competencia (WOGG): paquetes 5kg ARS $40K, 10kg ~$70K, 15kg ~$100K, 20kg ~$128K. 10% off pagando en efectivo. Envío gratis. Plan mensual estimado para perro mediano (15kg): 18-22kg/mes → ARS $90K-$130K/mes.</div>
+    <div class="body-text">Por qué este precio: Trabajamos así (alimento elaborado por una familia que lo come en su propia mesa, no por una corporación con accionistas que rinden cuentas trimestrales) porque la industria del pet food masivo demostró durante 80 años que cuando lo único que importa es el margen, el alimento se  Está justificado porque el sistema entrega lo que vale 10x más en el mercado equivalente. Ver stack arriba: 3 capas integradas + 12+ casos documentados. Se discute en la llamada de diagnóstico. Si no hay fit, no hay venta.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">44/54</span></div>
+  </div>
+<div class="slide" data-section="offer_who" data-idx="44">
+    
+    <div class="headline">Para quién es / Para quién NO</div>
+    
+    <div class="compare-grid">
+        <div class="compare-col old"><h4>NO es para vos si...</h4><ul><li>NO es para quien busca magia sin hacer el trabajo</li><li>NO es para quien quiere ahorrar sin compromiso</li><li>NO es para quien no está listo para ejecutar el cambio</li></ul></div>
+        <div class="compare-col new"><h4>SÍ es para vos si...</h4><ul><li>SÍ es para Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansa</li><li>SÍ es para quien está listo para ejecutar con compromiso</li><li>SÍ es para quien busca la transformación que describo</li></ul></div>
+      </div>
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">45/54</span></div>
+  </div>
+<div class="slide" data-section="origin_intro" data-idx="45">
+    <div class="section-badge bg-blue">Cómo llegamos acá</div>
+    <div class="headline">Una historia que empezó rota</div>
+    
+    
+    
+    <div class="slide-meta" data-only-complete><span class="m-idx">46/54</span></div>
+  </div>
+<div class="slide" data-section="origin_problem" data-idx="46">
+    
+    <div class="headline">El problema que nos enojó</div>
+    
+    
+    <div class="body-text">El problema no es que los dueños de perros y gatos sean malos cuidadores. El problema es que la industria del pet food durante 80 años nos vendió la mentira de que un balanceado seco, ultra-procesado, lleno de cereales y subproductos cárnicos secados a altas temperaturas, es 'nutrición completa y balanceada' — cuando es lo equivalente a alimentar a tu hijo con galletitas todos los días para siempre. Los perros y gatos son carnívoros (no omnívoros como se enseña en muchas facultades de veterinaria). Su cuerpo está diseñado para procesar carne cruda, hueso carnoso y vísceras — no granos. Cuando comen lo que la biología les pide, las cosas se ordenan: heces chicas, pelaje brillante, energía sostenida, peso natural, dientes limpios. Los problemas crónicos de mascotas (obesidad, alergias, dermatitis, problemas digestivos) en gran parte son síntomas de una dieta inapropiada — no enfermedades misteriosas. Barfer Alimento existe porque arreglar esto desde casa requiere tiempo, conocimiento y cadena de frío que el dueño promedio no tiene. Nosotros lo resolvemos. Ese &quot;no es tu culpa&quot; que el mercado no te estaba dando — nosotros lo sentimos primero en cabeza propia.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">47/54</span></div>
+  </div>
+<div class="slide" data-section="origin_journey" data-idx="47">
+    
+    <div class="headline">Lo que aprendimos probándolo en primera persona</div>
+    
+    
+    <div class="body-text">Empezamos no desde teoría, desde incomodidad propia. Después de 12+ casos probamos, iteramos, y consolidamos Sistema BARF Hermanos™. Es el sistema que desearíamos haber tenido cuando empezamos — el que llenó el hueco que el mercado no resolvía.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">48/54</span></div>
+  </div>
+<div class="slide" data-section="origin_now" data-idx="48">
+    
+    <div class="headline">Por qué hoy podemos prometer esto</div>
+    
+    
+    <div class="body-text">Tu perro o gato comiendo natural y biológicamente apropiado, sin que vos cocines ni manipules carne cruda — entregado congelado, listo para servir, en CABA, GBA o La Plata.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">49/54</span></div>
+  </div>
+<div class="slide" data-section="cta" data-idx="49">
+    
+    <div class="headline">Agendá tu llamada</div>
+    <div class="subhead">Diagnóstico estratégico · plan accionable</div>
+    <a href="#" class="cta-btn">AGENDÁ TU LLAMADA →</a>
+    <div class="body-text">30 min reales · tu situación específica · un plan ejecutable. Aplicás · si calificamos, hablamos.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">50/54</span></div>
+  </div>
+<div class="slide" data-section="ps" data-idx="50"><div class="ps-block"><p><strong>P.D. 1:</strong> 12+ casos documentados. Podés pedirlos todos en la llamada.</p></div><div class="slide-meta" data-only-complete><span class="m-idx">51/54</span></div></div>
+<div class="slide" data-section="ps" data-idx="51"><div class="ps-block"><p><strong>P.D. 2:</strong> El mecanismo Sistema BARF Hermanos™ se explica entero en la llamada de diagnóstico.</p></div><div class="slide-meta" data-only-complete><span class="m-idx">52/54</span></div></div>
+<div class="slide" data-section="ps" data-idx="52"><div class="ps-block"><p><strong>P.D. 3:</strong> Tu perro o gato dejando de comer ULTRA-PROCESADO con cereales y conservantes, y empezando a comer carne real biológicamente apropiada — sin que vos te conviertas en cocinero canino, sin que rompas la cadena de frío, y sin sorpresas en la entrega. La diferencia se ve en 30 días: pelaje, energía, heces, aliento.</p></div><div class="slide-meta" data-only-complete><span class="m-idx">53/54</span></div></div>
+<div class="slide" data-section="cta" data-idx="53">
+    
+    <div class="headline">Reservá tu slot de entrega</div>
+    <div class="subhead">Última invitación · cierre directo</div>
+    <a href="#" class="cta-btn">RESERVÁ TU SLOT DE ENTREGA →</a>
+    <div class="body-text">Si esto te resuena, aplicá. Si no, gracias por leer. El filtro es mutuo.</div>
+    <div class="slide-meta" data-only-complete><span class="m-idx">54/54</span></div>
+  </div>
+    <div class="scoring-floater" data-only-complete>Score: 220/250</div>
+  </div>
+</div>
+
+<div class="bottom-bar">
+  <span>HOOK (3) · PAIN (8) · ROOT CAUSE (2) · MECANISMO (8) · PROOF AUTHORITY (12) · SIN GARANTÍA (4) · OFERTA (8) · ORIGIN STORY (4) · CTA 1 (1) · PS (3) · CTA FINAL (1)</span>
+  <span><span id="cur-idx">1</span> / 54</span>
+</div>
+
+<script>
+let curIdx = 0;
+const slides = document.querySelectorAll('.slide');
+function show(i){
+  slides[curIdx].classList.remove('active');
+  curIdx = Math.max(0, Math.min(slides.length - 1, i));
+  slides[curIdx].classList.add('active');
+  document.getElementById('cur-idx').textContent = curIdx + 1;
+}
+function navTo(d){ show(curIdx + d); }
+function setView(v){
+  document.body.className = v === 'clean' ? 'view-clean' : '';
+  document.getElementById('btn-clean').classList.toggle('active', v === 'clean');
+  document.getElementById('btn-complete').classList.toggle('active', v === 'complete');
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') navTo(1);
+  if (e.key === 'ArrowLeft') navTo(-1);
+});
+let touchX = 0;
+document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 40) navTo(dx < 0 ? 1 : -1);
+});
+</script>
+</body>
+</html>

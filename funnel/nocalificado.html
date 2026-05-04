@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barfer Alimento · Gracias</title>
+<meta name="lht-version" content="v6.3"><meta name="lht-piece" content="funnel-nocalificado"><meta name="lht-client" content="barfer-alimento"><meta name="lht-updated" content="2026-05-04">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF6EE;--text:#1F1F1F;--accent:#C97B5C;--secondary:#3B7A4E;--font-display:'Fraunces','Playfair Display',serif;--font-body:'Inter','Inter',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px}
+.box{max-width:520px;text-align:center}
+.box img{height:48px;margin-bottom:24px;filter:drop-shadow(0 0 16px #C97B5C26)}
+h1{font-family:var(--font-display);font-size:32px;font-weight:800;margin-bottom:12px}
+p{font-size:15px;color:#1F1F1FB3;line-height:1.7;margin-bottom:24px}
+.ig-btn{display:inline-block;padding:14px 28px;background:linear-gradient(135deg,#C97B5C,#3B7A4E);color:#FAF6EE;font-weight:800;border-radius:12px;text-decoration:none;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.ig-btn:hover{transform:translateY(-2px)}
+</style></head>
+<body><div class="box">
+  <img src="https://assets.cdn.filesafe.space/L5MNZ8pUDT2M27fzgg17/media/69969822b3d5f8e7d4740b10.png" alt="Barfer Alimento">
+  <h1 id="h1">Gracias por tu interés</h1>
+  <p id="body">Nuestro programa está diseñado para Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansa. Seguinos en Instagram para contenido que te ayude a llegar.</p>
+  <a class="ig-btn" href="https://instagram.com/jolepalomino" target="_blank">Seguinos en Instagram →</a>
+</div>
+<script>
+(function(){
+  const raw = sessionStorage.getItem('lht_lead');
+  try {
+    const lead = JSON.parse(raw||'{}');
+    const first = (lead.firstName||'').trim();
+    if (first) document.getElementById('h1').textContent = first + ', gracias por tu interés';
+  } catch(e){}
+})();
+</script></body></html>

@@ -1,0 +1,104 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "client_slug": "barfer-alimento",
+    "generated_at": "2026-05-04",
+    "source": "Visual extraction from barferalimento.com + IG @barfer_alimento + competitor benchmarks"
+  },
+  "brand_name": "Barfer Alimento",
+  "tagline_options": [
+    "Lo natural y conveniente, directo a tu puerta",
+    "Comida BARF para perros y gatos — alimento natural, de calidad y biológicamente apropiado",
+    "Tres hermanos. Una familia animal. Un alimento real."
+  ],
+  "voice": {
+    "tone_descriptors": ["Familiar", "Cercano", "Honesto", "Argentino (voseo)", "Educativo sin ser arrogante", "Profesional sin ser corporativo"],
+    "do": [
+      "Vos / vosotros (voseo argentino)",
+      "Hablar como si estuviéramos en la cocina de casa",
+      "Mencionar a Hera, los 3 hermanos, la historia familiar",
+      "Datos concretos: gramos, días, kg, fechas",
+      "Reconocer dudas reales (bacterias, freezer, transición) sin minimizarlas"
+    ],
+    "dont": [
+      "Tono corporativo / 'líder del mercado'",
+      "Promesas médicas (curar, sanar, eliminar enfermedad)",
+      "Tecnicismos veterinarios sin explicar",
+      "Jerga marketinera ('la mejor opción del mercado', 'nutrición premium')",
+      "Tildes mal puestas / errores de ñ — auditar siempre",
+      "Hablarle al perro/gato — hablarle al dueño"
+    ]
+  },
+  "palette": {
+    "primary": "#3B7A4E",
+    "primary_dark": "#1F4A2E",
+    "accent": "#C97B5C",
+    "accent_amber": "#E8A857",
+    "bg": "#FAF6EE",
+    "bg_white": "#FFFFFF",
+    "text": "#1F1F1F",
+    "text_muted": "#5C5C5C",
+    "border_soft": "#E0DCCF",
+    "success": "#16A34A",
+    "warning": "#D97706",
+    "error": "#DC2626"
+  },
+  "colors": {
+    "_note": "Inferidos de scraping homepage + estética competitor benchmark BARF natural Argentina. Confirmar/ajustar con captura visual real del sitio.",
+    "primary_natural_green": "#3B7A4E",
+    "primary_natural_green_dark": "#1F4A2E",
+    "accent_warm_clay": "#C97B5C",
+    "accent_amber": "#E8A857",
+    "bg_cream": "#FAF6EE",
+    "bg_white": "#FFFFFF",
+    "text_charcoal": "#1F1F1F",
+    "text_muted": "#5C5C5C",
+    "border_soft": "#E0DCCF",
+    "success": "#16A34A",
+    "warning": "#D97706",
+    "error": "#DC2626"
+  },
+  "fonts": {
+    "display": "Fraunces",
+    "display_fallback": "Playfair Display, Georgia, serif",
+    "body": "Inter",
+    "body_fallback": "Helvetica Neue, system-ui, sans-serif",
+    "_note": "Si el sitio usa otras fuentes (probable Poppins o Montserrat de Wix), ajustar."
+  },
+  "logo": {
+    "primary": "data/clients/barfer-alimento/raw/logo-primary.svg",
+    "isotipo": "data/clients/barfer-alimento/raw/isotipo.svg",
+    "_note": "Captura/recreación pendiente del logo real. Los assets reales viven en barferalimento.com header.",
+    "lockups": {
+      "horizontal": "TBD",
+      "vertical": "TBD",
+      "submark": "TBD"
+    }
+  },
+  "imagery_guidelines": {
+    "photography": [
+      "Mascotas reales de clientes (no stock)",
+      "Producto crudo / medallones reales — no abstracciones",
+      "Cocina/freezer hogareño (cadena de frío visible)",
+      "Los 3 hermanos visibles en algunas piezas (storytelling)",
+      "Hera (la Cane Corso fundacional) cuando aplique a la historia"
+    ],
+    "avoid": [
+      "Stock photos de perros genéricos sonriendo",
+      "Modelos humanos perfectamente vestidos en cocina perfecta",
+      "Imagery de balanceado o competidor masivo",
+      "Bowls renderizados 3D"
+    ]
+  },
+  "social": {
+    "instagram": "@barfer_alimento",
+    "tiktok": "@barferalimento",
+    "facebook": "facebook.com/p/Barfer_alimento-100077427070154/",
+    "whatsapp": "+54 911 2299 4758",
+    "email": "barferalimentos@gmail.com",
+    "website": "barferalimento.com"
+  },
+  "favicon": {
+    "_note": "Pendiente — usar isotipo en formato 32x32, fondo verde natural #3B7A4E con marca clara"
+  }
+}

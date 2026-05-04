@@ -1,0 +1,190 @@
+{
+  "_meta": {
+    "stage": "R3",
+    "slug": "barfer-alimento",
+    "generated_at": "2026-05-04T17:44:46.229Z",
+    "model": "gemini-2.5-flash",
+    "cache_hit": false,
+    "cost_usd": 0.00103
+  },
+  "sophistication": 4,
+  "sophistication_rationale": "El VoC indica que los dueños han probado múltiples marcas de balanceado premium y medicado, gastado fortunas en veterinarios sin éxito, y están cansados de claims que no funcionan, lo que los sitúa en un nivel de 'cansancio de claims'.",
+  "awareness": 4,
+  "awareness_rationale": "Los dueños ya investigaron BARF y leyeron ingredientes de balanceados, lo que demuestra una alta conciencia del problema y de soluciones alternativas. Sin embargo, aún buscan la solución definitiva que sea práctica y efectiva.",
+  "competitors": [
+    {
+      "name": "Balanceado Premium (ej. Royal Canin, Pro Plan)",
+      "claim": "Nutrición completa y balanceada para cada etapa y necesidad.",
+      "angle": "La ciencia detrás de la salud y el rendimiento de tu mascota.",
+      "differentiation_gap": "Producto ultra-procesado con ingredientes de baja calidad (cereales, subproductos), no aborda la raíz biológica de los problemas crónicos, solo los enmascara."
+    },
+    {
+      "name": "Balanceado Medicado (ej. Hill's Prescription Diet, Royal Canin Veterinary Diet)",
+      "claim": "Soluciones dietéticas específicas para condiciones de salud.",
+      "angle": "La dieta como parte del tratamiento veterinario para enfermedades específicas.",
+      "differentiation_gap": "Misma base de ultra-procesados, alto costo sin resolver la raíz del problema, solo gestiona síntomas sin curar ni revertir la condición."
+    },
+    {
+      "name": "BARF Casero (DIY)",
+      "claim": "La mejor alimentación natural para tu mascota, hecha por vos.",
+      "angle": "Control total y amor en cada bocado, hecho en casa.",
+      "differentiation_gap": "Requiere mucho tiempo, conocimiento de balance nutricional, manipulación de carne cruda y gestión de cadena de frío, lo que lo hace inviable para muchos dueños."
+    },
+    {
+      "name": "Veterinarios Tradicionales (que recomiendan balanceado)",
+      "claim": "La salud de tu mascota en manos de profesionales.",
+      "angle": "Confía en la ciencia y la experiencia veterinaria para el bienestar de tu compañero.",
+      "differentiation_gap": "Desinformación o resistencia a la dieta BARF, conflicto de intereses con la industria del balanceado, no abordan la raíz nutricional de muchos problemas crónicos."
+    },
+    {
+      "name": "Dietas Cocidas Caseras (no BARF)",
+      "claim": "Comida hecha en casa, sana y natural, sin crudos.",
+      "angle": "Alimentación casera, segura y nutritiva, con el toque de tu hogar.",
+      "differentiation_gap": "Requiere cocinar diariamente, la cocción destruye nutrientes esenciales, no es biológicamente apropiada para carnívoros, puede ser desbalanceada si no se formula correctamente."
+    },
+    {
+      "name": "Naturalis (marca BARF congelado)",
+      "claim": "Alimento BARF de calidad, listo para servir.",
+      "angle": "La comodidad del BARF pre-preparado para una vida más sana.",
+      "differentiation_gap": "Puede no enfatizar suficientemente el 'no es tu culpa' o el contraste directo con la industria del balanceado, o tener un enfoque menos integral en la educación del cliente."
+    },
+    {
+      "name": "Cruda (marca BARF congelado)",
+      "claim": "Alimentación natural y completa para perros y gatos.",
+      "angle": "La pureza de la dieta cruda y biológicamente apropiada en tu hogar.",
+      "differentiation_gap": "Similar a Naturalis, la diferenciación puede estar en el branding, la formulación específica o el nivel de soporte y educación al cliente sobre el 'por qué' de la dieta."
+    },
+    {
+      "name": "Tiendas de Mascotas (Pet Shops)",
+      "claim": "Todo lo que tu mascota necesita en un solo lugar.",
+      "angle": "La conveniencia de encontrar todos los productos y accesorios para tu mascota.",
+      "differentiation_gap": "Principalmente venden balanceados, no son especialistas en nutrición BARF, no ofrecen una solución de comida real sin esfuerzo ni la educación profunda necesaria."
+    },
+    {
+      "name": "Grupos de Facebook/Influencers BARF",
+      "claim": "Compartiendo conocimiento y experiencias para una vida BARF exitosa.",
+      "angle": "Comunidad y sabiduría colectiva para adoptar la dieta BARF.",
+      "differentiation_gap": "Información dispersa y no siempre profesional o validada, no ofrecen el producto listo para servir, solo conocimiento que puede ser abrumador y contradictorio."
+    },
+    {
+      "name": "Marcas de Suplementos para Mascotas",
+      "claim": "Potenciá la salud de tu mascota con nuestros suplementos.",
+      "angle": "Optimiza la salud de tu mascota con nutrientes extra y soluciones específicas.",
+      "differentiation_gap": "Abordan síntomas en lugar de la causa raíz (dieta), implican que la dieta base es suficiente cuando no lo es, generan un costo adicional sin resolver el problema fundamental."
+    },
+    {
+      "name": "Dietas Veterinarias Holísticas (consultores)",
+      "claim": "Salud integral para tu mascota a través de la nutrición y terapias naturales.",
+      "angle": "Un enfoque completo y personalizado para el bienestar de tu mascota.",
+      "differentiation_gap": "Ofrecen asesoramiento pero no el producto listo para servir, lo que deja al dueño con la tarea de preparar la comida, además de un costo de consulta elevado."
+    },
+    {
+      "name": "Servicios de Paseadores/Cuidadores de Perros",
+      "claim": "Cuidado profesional y amoroso para tu mascota cuando no estás.",
+      "angle": "Tranquilidad y bienestar para tu perro, incluso en tu ausencia.",
+      "differentiation_gap": "No ofrecen soluciones de alimentación, su foco es el cuidado y ejercicio, no la nutrición profunda para resolver problemas de salud."
+    }
+  ],
+  "tribal_signifiers": {
+    "we_are": [
+      "Solucionadores de problemas crónicos de salud en mascotas",
+      "Defensores de la biología y la nutrición real",
+      "Facilitadores de una vida BARF sin complicaciones",
+      "Educadores que empoderan a los dueños",
+      "Innovadores en la industria del pet food"
+    ],
+    "we_are_not": [
+      "Vendedores de balanceado ultra-procesado",
+      "Dogmáticos que te hacen sentir culpable",
+      "Complicados o que exigen que seas un chef canino",
+      "Una solución temporal o un parche",
+      "Parte de la industria que te miente hace décadas"
+    ],
+    "buyers_we_want": [
+      "Dueños frustrados que ya probaron de todo",
+      "Personas proactivas que buscan la raíz del problema",
+      "Amantes de sus mascotas que priorizan su bienestar",
+      "Ocupados pero comprometidos con la salud de su animal",
+      "Abiertos a cuestionar el status quo de la alimentación"
+    ],
+    "buyers_we_repel": [
+      "Quienes buscan la solución más barata sin importar la calidad",
+      "Dueños que confían ciegamente en la industria tradicional",
+      "Aquellos que no ven la conexión entre dieta y salud",
+      "Personas que no quieren manipular carne cruda (y no ven la solución en nosotros)",
+      "Los que esperan una píldora mágica sin cambiar la dieta"
+    ]
+  },
+  "angle_seeds": [
+    {
+      "name": "El Engaño del Balanceado Medicado",
+      "hook_fragment": "¿Tu veterinario te cobró una fortuna en balanceado medicado y tu perro sigue igual?",
+      "proof_hint": "Testimonios de dueños que gastaron miles y vieron resultados con BARF. Explicación biológica de por qué el balanceado falla.",
+      "framework_hint": "big-promise-contrarian",
+      "priority_score": 9.5
+    },
+    {
+      "name": "Adiós Picazón Crónica y Alergias",
+      "hook_fragment": "Si tu perro se rasca sin parar y ya probaste todo, el problema no es él.",
+      "proof_hint": "Fotos de antes/después de pelaje y piel. Explicación de cómo la dieta BARF elimina alérgenos comunes.",
+      "framework_hint": "problem-solution-mechanism",
+      "priority_score": 9.2
+    },
+    {
+      "name": "La Verdad Oculta del Sarro y Mal Aliento",
+      "hook_fragment": "¿Limpiezas dentales costosas cada 6 meses? El sarro es un síntoma, no la causa.",
+      "proof_hint": "Fotos de dientes limpios con BARF. Explicación de la acción mecánica de huesos carnosos y ausencia de azúcares.",
+      "framework_hint": "reframe-the-problem",
+      "priority_score": 8.8
+    },
+    {
+      "name": "Energía y Vitalidad Recuperada",
+      "hook_fragment": "¿Tu mascota envejece rápido, sin energía? No es la edad, es lo que come.",
+      "proof_hint": "Videos de mascotas activas y rejuvenecidas. Comparación de nutrientes en BARF vs. balanceado.",
+      "framework_hint": "desire-driven-transformation",
+      "priority_score": 8.5
+    },
+    {
+      "name": "BARF sin Cocinar ni Manipular Carne Cruda",
+      "hook_fragment": "Quieres darle BARF, pero odias la idea de cocinar o tocar carne cruda. Hay una solución.",
+      "proof_hint": "Demostración del producto listo para servir. Testimonios de la facilidad de uso.",
+      "framework_hint": "mechanism-driven-convenience",
+      "priority_score": 9
+    },
+    {
+      "name": "El Costo Oculto del Balanceado Barato",
+      "hook_fragment": "El balanceado 'económico' te sale carísimo en veterinarios y sufrimiento.",
+      "proof_hint": "Cálculo comparativo de gastos en veterinario vs. inversión en BARF. Historias de ahorro a largo plazo.",
+      "framework_hint": "cost-of-inaction",
+      "priority_score": 8.7
+    },
+    {
+      "name": "Heces Pequeñas, Firmes y Sin Olor",
+      "hook_fragment": "¿Heces enormes y apestosas? Es la señal más clara de mala digestión.",
+      "proof_hint": "Fotos comparativas de heces. Explicación de la alta digestibilidad de la comida real.",
+      "framework_hint": "direct-observable-result",
+      "priority_score": 8.9
+    },
+    {
+      "name": "Tu Gato Deja de Comer Balanceado",
+      "hook_fragment": "Si tu gato es quisquilloso y deja el balanceado, su instinto te está hablando.",
+      "proof_hint": "Videos de gatos comiendo BARF con entusiasmo. Explicación de la naturaleza carnívora felina.",
+      "framework_hint": "contrarian-instinct",
+      "priority_score": 8.6
+    },
+    {
+      "name": "La Mentira de los 'Subproductos Cárnicos'",
+      "hook_fragment": "Leíste los ingredientes del balanceado y te asustaste. Con razón.",
+      "proof_hint": "Análisis de etiquetas de balanceados vs. ingredientes de BARF. Explicación de lo que realmente son los subproductos.",
+      "framework_hint": "expose-the-lie",
+      "priority_score": 9.3
+    },
+    {
+      "name": "El Veterinario Dice 'Está Bien', Pero Tu Perro No",
+      "hook_fragment": "Tu veterinario insiste en el balanceado, pero vos ves a tu perro sufrir. Confía en tu instinto.",
+      "proof_hint": "Casos de dueños que desafiaron a sus veterinarios y vieron mejoras. Argumento de autoridad vs. experiencia.",
+      "framework_hint": "not-your-fault-authority-challenge",
+      "priority_score": 9.1
+    }
+  ]
+}

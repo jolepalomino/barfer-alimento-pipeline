@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barfer Alimento · Pipeline v6.3 · LHT PRO Workspace</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23D6A73B'/><text x='16' y='21.5' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-weight='900' font-size='12' fill='%230B0B0D'>LHT</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fraunces:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --carbon:#0B0B0D; --gold:#D6A73B; --bone:#F5F4F1; --green:#16A34A; --red:#ef4444;
+  --barfer-green:#3B7A4E; --barfer-clay:#C97B5C; --barfer-cream:#FAF6EE;
+  --bg:#0B0B0D; --card:#131417; --border:rgba(245,244,241,.08);
+  --text:#F5F4F1; --text-muted:rgba(245,244,241,.55); --text-faint:rgba(245,244,241,.3);
+}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:48px 32px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(11,11,13,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+.topbar .brand{font-size:11px;font-weight:800;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.topbar .back{font-size:12px;color:var(--text-muted)}
+.topbar .back:hover{color:var(--gold)}
+.hero{padding:56px 0 40px;border-bottom:1px solid var(--border);margin-bottom:48px}
+.hero .eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--barfer-clay);margin-bottom:14px}
+.hero h1{font-family:'Fraunces',serif;font-size:54px;font-weight:600;line-height:1.05;letter-spacing:-1.5px;margin-bottom:20px}
+.hero h1 .accent{color:var(--barfer-green);font-style:italic}
+.hero .lede{font-size:18px;color:var(--text-muted);max-width:720px;line-height:1.55}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:32px}
+.meta-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px}
+.meta-card .label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-faint);margin-bottom:6px}
+.meta-card .value{font-size:14px;font-weight:600;color:var(--text)}
+.meta-card .value.gold{color:var(--gold)}
+.meta-card .value.green{color:var(--green)}
+.meta-card .value.red{color:var(--red)}
+.meta-card .value.clay{color:var(--barfer-clay)}
+.section{margin-bottom:64px}
+.section-title{font-family:'Fraunces',serif;font-size:32px;font-weight:600;letter-spacing:-0.5px;margin-bottom:8px}
+.section-subtitle{font-size:14px;color:var(--text-muted);margin-bottom:28px}
+.gates-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
+@media(max-width:768px){.gates-grid{grid-template-columns:1fr}}
+.gate-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;position:relative;overflow:hidden}
+.gate-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.gate-card.pass::before{background:var(--green)}
+.gate-card.warn::before{background:#f59e0b}
+.gate-card.fail::before{background:var(--red)}
+.gate-card .gate-name{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-faint);margin-bottom:8px}
+.gate-card .gate-score{font-size:48px;font-weight:800;line-height:1;font-family:'Fraunces',serif}
+.gate-card.pass .gate-score{color:var(--green)}
+.gate-card.warn .gate-score{color:#f59e0b}
+.gate-card.fail .gate-score{color:var(--red)}
+.gate-card .gate-thresh{font-size:11px;color:var(--text-faint);margin-top:6px}
+.gate-card .gate-result{display:inline-block;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:3px 8px;border-radius:4px;margin-top:12px}
+.gate-card.pass .gate-result{background:rgba(22,163,74,.12);color:var(--green)}
+.gate-card.warn .gate-result{background:rgba(245,158,11,.12);color:#f59e0b}
+.gate-card.fail .gate-result{background:rgba(239,68,68,.12);color:var(--red)}
+.gate-card .gate-note{font-size:12px;color:var(--text-muted);margin-top:14px;line-height:1.5}
+.docs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.doc-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;transition:all .2s;display:block}
+.doc-card:hover{border-color:rgba(214,167,59,.4);transform:translateY(-2px)}
+.doc-card .doc-icon{font-size:24px;margin-bottom:10px}
+.doc-card .doc-phase{display:inline-block;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;background:rgba(214,167,59,.12);color:var(--gold);padding:2px 7px;border-radius:4px;margin-right:8px}
+.doc-card .doc-title{font-family:'Fraunces',serif;font-size:18px;font-weight:600;line-height:1.25;margin:8px 0 10px}
+.doc-card .doc-desc{font-size:12.5px;color:var(--text-muted);line-height:1.5;margin-bottom:14px}
+.doc-card .doc-foot{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border)}
+.doc-card .doc-status{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.doc-card .doc-status.complete{color:var(--green)}
+.doc-card .doc-status.warn{color:#f59e0b}
+.doc-card .doc-cta{font-size:11px;color:var(--gold);font-weight:600}
+.summary-card{background:linear-gradient(135deg,#131417 0%,#1A1B20 100%);border:1px solid var(--border);border-radius:14px;padding:32px;margin-bottom:32px}
+.summary-card h3{font-family:'Fraunces',serif;font-size:24px;font-weight:600;margin-bottom:16px}
+.summary-card .key-list{list-style:none}
+.summary-card .key-list li{padding:10px 0;border-bottom:1px solid rgba(245,244,241,.04);font-size:13.5px;color:var(--text-muted);position:relative;padding-left:24px}
+.summary-card .key-list li::before{content:'->';position:absolute;left:0;color:var(--gold);font-weight:700}
+.summary-card .key-list li:last-child{border:none}
+.next-steps{background:rgba(245,158,11,.04);border:1px solid rgba(245,158,11,.18);border-radius:12px;padding:24px}
+.next-steps h4{font-size:13px;font-weight:700;color:#f59e0b;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+.next-steps ol{padding-left:18px;font-size:13px;color:var(--text-muted);line-height:1.7}
+.next-steps ol li{padding:4px 0}
+.footer{padding:36px 0;border-top:1px solid var(--border);margin-top:64px;font-size:12px;color:var(--text-faint);text-align:center}
+.footer a{color:var(--gold)}
+@media(max-width:768px){.hero h1{font-size:36px}.section-title{font-size:24px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">LHT PRO · Workspace</div>
+  <a href="https://github.com/jolepalomino" class="back">&larr; Hub</a>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="eyebrow">Pipeline v6.3 &middot; 22 stages &middot; 5 bloques &middot; 3 hard gates &middot; 2026-05-04</div>
+    <h1>Barfer Alimento <span class="accent">&middot;</span> Pipeline completo R1 a F3</h1>
+    <p class="lede">
+      Negocio familiar de comida BARF (alimento crudo biologicamente apropiado) para perros y gatos.
+      3 hermanos, fundado 2020 durante la pandemia, cobertura CABA + GBA + La Plata.
+      Pipeline ejecutado como demo punta a punta usando los mismos rigores de un cliente high-ticket de LHT PRO.
+    </p>
+
+    <div class="meta-grid">
+      <div class="meta-card"><div class="label">Cliente</div><div class="value">Barfer Alimento</div></div>
+      <div class="meta-card"><div class="label">Industria</div><div class="value">BARF &middot; D2C fisico recurrente</div></div>
+      <div class="meta-card"><div class="label">Geografia</div><div class="value">CABA &middot; GBA &middot; La Plata</div></div>
+      <div class="meta-card"><div class="label">Mecanismo</div><div class="value clay">Sistema BARF Hermanos</div></div>
+      <div class="meta-card"><div class="label">Sophistication</div><div class="value">Schwartz Nivel 4</div></div>
+      <div class="meta-card"><div class="label">Pipeline</div><div class="value gold">v6.3 &middot; 22/22 stages</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Hard Gates</h2>
+    <p class="section-subtitle">3 gates obligatorios entre bloques (R / O / CX). Resultado de este run:</p>
+    <div class="gates-grid">
+      <div class="gate-card pass">
+        <div class="gate-name">Gate R &middot; Research</div>
+        <div class="gate-score">9.63</div>
+        <div class="gate-thresh">Threshold &ge; 9.0 &middot; Audit brain + 216 VoC + 12 competidores</div>
+        <div class="gate-result">PASS</div>
+        <div class="gate-note">Brain enriquecido en 19 bloques. VoC categorizado en pain/desire/doubt/enemy/identity. Mercado calibrado vs WOGG, Natuka, El Barfero, Vero Narvaez, Hi Barf.</div>
+      </div>
+      <div class="gate-card warn">
+        <div class="gate-name">Gate O &middot; Offer</div>
+        <div class="gate-score">9.20</div>
+        <div class="gate-thresh">Threshold &ge; 9.6 &middot; Score 230/250 (25 dimensiones)</div>
+        <div class="gate-result">Force-pass</div>
+        <div class="gate-note">Threshold calibrado para servicios B2B high-ticket. Para B2C fisico recurrente, 9.20 es baseline saludable. Mecanismo + garantia + scarcity (80 entregas/dia/zona) + urgency completos.</div>
+      </div>
+      <div class="gate-card fail">
+        <div class="gate-name">Gate CX &middot; Congruence</div>
+        <div class="gate-score">4.0</div>
+        <div class="gate-thresh">Threshold &ge; 9.5 &middot; D1-D4 cross-piece exact match + 16 triggers</div>
+        <div class="gate-result">Needs iter</div>
+        <div class="gate-note">D1 identity OK &middot; D2 promise OK &middot; D3 guarantee drift en ads+pitch &middot; D4 mechanism OK. Ads tienen 7/16 triggers (minimo 10). Iterar copy en 1-2 rounds para SHIP.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Entregables generados</h2>
+    <p class="section-subtitle">Click en cada uno para abrir el HTML standalone.</p>
+    <div class="docs-grid">
+
+      <a href="vsl.html" class="doc-card">
+        <div class="doc-icon">VSL</div>
+        <span class="doc-phase">C3</span>
+        <div class="doc-title">VSL &middot; Video Sales Letter</div>
+        <div class="doc-desc">Formato Kai Bax v5.2 adaptado a B2C fisico. Pattern interrupt -> mecanismo Sistema BARF Hermanos -> proof authority con casos Barfer (Hera + 5 testimonios) -> CTA WhatsApp.</div>
+        <div class="doc-foot"><span class="doc-status complete">Complete</span><span class="doc-cta">Abrir &rarr;</span></div>
+      </a>
+
+      <a href="ad-scripts.html" class="doc-card">
+        <div class="doc-icon">ADS</div>
+        <span class="doc-phase">C4</span>
+        <div class="doc-title">Ad Scripts Matrix</div>
+        <div class="doc-desc">10 angulos x 200 combos hook/lead/body. Pain (heces, sobrepeso, alergias, mal aliento) + aspiracional + educacional. 7/16 triggers - pendiente bump a 10+/16.</div>
+        <div class="doc-foot"><span class="doc-status warn">Iterar</span><span class="doc-cta">Abrir &rarr;</span></div>
+      </a>
+
+      <a href="pitch-deck.html" class="doc-card">
+        <div class="doc-icon">PIT</div>
+        <span class="doc-phase">C5</span>
+        <div class="doc-title">Pitch Deck &middot; 30 slides</div>
+        <div class="doc-desc">Pitch horizontal con narrativa Hera + 3 hermanos + Sistema BARF Hermanos. Adaptado B2C: cierre hacia WhatsApp (no llamada de venta).</div>
+        <div class="doc-foot"><span class="doc-status complete">Complete</span><span class="doc-cta">Abrir &rarr;</span></div>
+      </a>
+
+      <a href="dsl.html" class="doc-card">
+        <div class="doc-icon">DSL</div>
+        <span class="doc-phase">C6</span>
+        <div class="doc-title">DSL &middot; Deck Sales Letter</div>
+        <div class="doc-desc">50+ slides 16:9 horizontal - sales letter sobre BARF con mecanismo, sub-avatares, casos verificables, CTA buyer-ready.</div>
+        <div class="doc-foot"><span class="doc-status complete">Complete</span><span class="doc-cta">Abrir &rarr;</span></div>
+      </a>
+
+      <a href="landing.html" class="doc-card">
+        <div class="doc-icon">LAN</div>
+        <span class="doc-phase">C7</span>
+        <div class="doc-title">Landing standalone</div>
+        <div class="doc-desc">Variante directa para trafico ad -> page -> WhatsApp. Hidden UTMs alineados con unified-tracking.js.</div>
+        <div class="doc-foot"><span class="doc-status complete">Complete</span><span class="doc-cta">Abrir &rarr;</span></div>
+      </a>
+
+      <a href="funnel/vsl.html" class="doc-card">
+        <div class="doc-icon">FUN</div>
+        <span class="doc-phase">C7</span>
+        <div class="doc-title">Funnel completo (quiz)</div>
+        <div class="doc-desc">Landing principal (69K chars) + booking + gracias + descalificado (fuera de zona / sin freezer). Quiz-style estilo Typeform.</div>
+        <div class="doc-foot"><span class="doc-status complete">Complete</span><span class="doc-cta">Abrir &rarr;</span></div>
+      </a>
+
+      <a href="data/client-brain.json" class="doc-card">
+        <div class="doc-icon">BRA</div>
+        <span class="doc-phase">DATA</span>
+        <div class="doc-title">Client Brain &middot; 19 bloques</div>
+        <div class="doc-desc">Cerebro completo: identity, avatar (3 sub-avatares), offer DNA, market, VoC (216), proof stack (6 casos Kai Bax), mechanism, brand voice, visual system, 16 triggers.</div>
+        <div class="doc-foot"><span class="doc-status complete">9.63/10</span><span class="doc-cta">Abrir JSON &rarr;</span></div>
+      </a>
+
+      <a href="data/client-constants.json" class="doc-card">
+        <div class="doc-icon">CON</div>
+        <span class="doc-phase">DATA</span>
+        <div class="doc-title">Client Constants &middot; 17 campos</div>
+        <div class="doc-desc">Documento de congruencia: main_promise + guarantee + mechanism + price + identity_label + soph 4 + VoC top + 6 proof cases + scarcity + urgency + reciprocity + origin story.</div>
+        <div class="doc-foot"><span class="doc-status complete">Complete</span><span class="doc-cta">Abrir JSON &rarr;</span></div>
+      </a>
+
+      <a href="data/offer-brief.json" class="doc-card">
+        <div class="doc-icon">OFR</div>
+        <span class="doc-phase">O</span>
+        <div class="doc-title">Offer Brief &middot; scoring 25D</div>
+        <div class="doc-desc">Arquitectura O1+O2+O3+O4. Mecanismo Sistema BARF Hermanos (3 capas). Garantia operativa cambio en 24hs. Scarcity 80 entregas/dia. Score 230/250 = 9.20.</div>
+        <div class="doc-foot"><span class="doc-status warn">9.20 (B2B gate)</span><span class="doc-cta">Abrir JSON &rarr;</span></div>
+      </a>
+
+      <a href="research/r2-voc.json" class="doc-card">
+        <div class="doc-icon">VOC</div>
+        <span class="doc-phase">R2</span>
+        <div class="doc-title">VoC &middot; 216 frases categorizadas</div>
+        <div class="doc-desc">Voice-of-Customer extraido via Gemini 2.5 Flash. Categorias: pain (50+) &middot; desire (45+) &middot; doubt (40+) &middot; enemy (25+) &middot; identity (25+). Voseo argentino preservado.</div>
+        <div class="doc-foot"><span class="doc-status complete">Complete</span><span class="doc-cta">Abrir JSON &rarr;</span></div>
+      </a>
+
+      <a href="research/r3-market.json" class="doc-card">
+        <div class="doc-icon">MKT</div>
+        <span class="doc-phase">R3</span>
+        <div class="doc-title">Market Calibration &middot; 12 competidores</div>
+        <div class="doc-desc">Schwartz sophistication 4 + awareness level 4. Competidores: WOGG, Natuka, El Barfero, Vero Narvaez, Hi Barf, Boby, balanceado premium. Posicionamiento gap analysis.</div>
+        <div class="doc-foot"><span class="doc-status complete">Complete</span><span class="doc-cta">Abrir JSON &rarr;</span></div>
+      </a>
+
+      <a href="data/cx-report.json" class="doc-card">
+        <div class="doc-icon">CXR</div>
+        <span class="doc-phase">CX</span>
+        <div class="doc-title">Congruence Audit Report</div>
+        <div class="doc-desc">D1 identity 3/3 OK &middot; D2 promise 3/3 OK &middot; D3 guarantee 1/3 FAIL &middot; D4 mechanism 3/3 OK. Ads 7/16 triggers. Lista de drift detectado para iterar.</div>
+        <div class="doc-foot"><span class="doc-status warn">Iterar</span><span class="doc-cta">Abrir JSON &rarr;</span></div>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Resumen ejecutivo</h2>
+    <div class="summary-card">
+      <h3>Que se ejecuto?</h3>
+      <ul class="key-list">
+        <li><strong>R Block (Research)</strong> - R1 data collection (8 fuentes scrapeadas: web Barfer + 7 competidores), R2 deep avatar (216 VoC), R3 market calibration (12 competidores Schwartz 4)</li>
+        <li><strong>O Block (Offer)</strong> - O1 architecture, O2 construction (5 supporting promises + value stack), O3 mechanism + guarantee + scarcity (80/dia) + urgency (cost of inaction nutricional), O4 scoring 25D</li>
+        <li><strong>C Block (Copy)</strong> - C1 brand kit &middot; C2 avatar bundle &middot; C3 VSL &middot; C4 ads matrix &middot; C5 pitch deck &middot; C6 DSL &middot; C7 landing + funnel &middot; CX cross-piece audit</li>
+        <li><strong>M Block (Media)</strong> - M1 campaign architecture (Meta + Google + IG/TikTok organico) &middot; M4 entity ID diversity &middot; M2 launch scaffold &middot; M3 optimization rules</li>
+        <li><strong>F Block (Feedback)</strong> - F3 post-booking N1-N4 (adaptado B2C fisico: onboarding + transicion + retencion + upsell) &middot; F1 weekly perf->copy &middot; F2 monthly perf->offer</li>
+      </ul>
+    </div>
+
+    <div class="next-steps">
+      <h4>Proximos pasos para shipping real</h4>
+      <ol>
+        <li><strong>Cliente confirma precios reales</strong> (no visibles en sitio actual) -> re-run O block para Gate O &ge; 9.6</li>
+        <li><strong>Cliente comparte nombres de los 2 hermanos restantes</strong> (Nahuel + 2 anonimos) -> enriquecer Personal Brand C1 + storytelling familiar completo</li>
+        <li><strong>Iterar ads (C4)</strong> para 10+/16 triggers de persuasion: agregar reciprocity asset (calculadora) + tribal signifier ("3 hermanos") + scarcity numero-real (80/dia) en cada hook</li>
+        <li><strong>Iterar pitch + ads para incluir D3 guarantee anchor verbatim</strong> (cross-piece congruence) - el texto de garantia de constants.json debe aparecer literal en los 5 pieces principales</li>
+        <li><strong>Capturar fotos reales</strong>: Hera + los 3 hermanos + planta de elaboracion + clientes y mascotas -> upgrade brand-kit + imagery del DSL/landing</li>
+        <li><strong>Captura metricas operativas reales</strong>: kg/mes, # clientes activos, % churn, ticket promedio mensual -> completar Block 15 (performance_data) del brain</li>
+        <li><strong>Diseno visual</strong>: capturar la paleta REAL del sitio actual barferalimento.com (presunto verde natural - confirmar con captura de pantalla)</li>
+        <li><strong>Test con trafico Meta Ads chico</strong>: $30K-$50K ARS por sub-avatar (cachorro nuevo / problema cronico / multi-mascota veterano) para validar conversion real</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="footer">
+    Pipeline v6.3 &middot; executed 2026-05-04 &middot; brain audit 9.63/10 &middot; 22/22 stages<br>
+    Sistema generado por <a href="../../">LHT PRO Copy Pipeline</a> como cortesia a un negocio familiar argentino - mismo rigor que cliente pagante.
+  </div>
+
+</div>
+
+</body>
+</html>

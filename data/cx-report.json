@@ -1,0 +1,446 @@
+{
+  "score": 4,
+  "ship": false,
+  "gate_pass": false,
+  "files_scanned": 3,
+  "matches": {
+    "D1": 3,
+    "D2": 3,
+    "D3": 1,
+    "D4": 3
+  },
+  "persuasion_per_file": {
+    "vsl.html": {
+      "active": 14,
+      "triggers": [
+        "reciprocity",
+        "authority",
+        "social_proof",
+        "urgency",
+        "commitment",
+        "liking",
+        "unity",
+        "curiosity",
+        "loss_aversion",
+        "novelty",
+        "anticipation",
+        "specificity",
+        "reason_why",
+        "contrast"
+      ],
+      "total": 16
+    },
+    "ad-scripts.html": {
+      "active": 7,
+      "triggers": [
+        "urgency",
+        "commitment",
+        "liking",
+        "unity",
+        "curiosity",
+        "loss_aversion",
+        "specificity"
+      ],
+      "total": 16
+    },
+    "pitch-deck.html": {
+      "active": 11,
+      "triggers": [
+        "authority",
+        "social_proof",
+        "commitment",
+        "liking",
+        "curiosity",
+        "loss_aversion",
+        "novelty",
+        "anticipation",
+        "specificity",
+        "reason_why",
+        "contrast"
+      ],
+      "total": 16
+    }
+  },
+  "persuasion_per_piece": {
+    "vsl": 15,
+    "ads": 7,
+    "pitch": 11
+  },
+  "persuasion_per_piece_regex": {
+    "vsl": 14,
+    "ads": 7,
+    "pitch": 11
+  },
+  "ensemble_persuasion": {
+    "vsl": {
+      "active": 15,
+      "total": 16,
+      "triggers": [
+        "reciprocity",
+        "authority",
+        "social_proof",
+        "urgency",
+        "commitment",
+        "liking",
+        "unity",
+        "curiosity",
+        "loss_aversion",
+        "novelty",
+        "anticipation",
+        "story",
+        "specificity",
+        "reason_why",
+        "contrast"
+      ],
+      "per_trigger": [
+        {
+          "id": "reciprocity",
+          "score": 8.25,
+          "agreement": 0.97
+        },
+        {
+          "id": "authority",
+          "score": 9.25,
+          "agreement": 0.973
+        },
+        {
+          "id": "social_proof",
+          "score": 9.75,
+          "agreement": 0.974
+        },
+        {
+          "id": "scarcity",
+          "score": 4.5,
+          "agreement": 0.667
+        },
+        {
+          "id": "urgency",
+          "score": 7,
+          "agreement": 0.857
+        },
+        {
+          "id": "commitment",
+          "score": 8,
+          "agreement": 0.938
+        },
+        {
+          "id": "liking",
+          "score": 8.5,
+          "agreement": 0.941
+        },
+        {
+          "id": "unity",
+          "score": 8.25,
+          "agreement": 0.848
+        },
+        {
+          "id": "curiosity",
+          "score": 9,
+          "agreement": 1
+        },
+        {
+          "id": "loss_aversion",
+          "score": 8,
+          "agreement": 0.938
+        },
+        {
+          "id": "novelty",
+          "score": 9,
+          "agreement": 1
+        },
+        {
+          "id": "anticipation",
+          "score": 8,
+          "agreement": 1
+        },
+        {
+          "id": "story",
+          "score": 8.5,
+          "agreement": 0.882
+        },
+        {
+          "id": "specificity",
+          "score": 9.5,
+          "agreement": 0.947
+        },
+        {
+          "id": "reason_why",
+          "score": 9,
+          "agreement": 0.944
+        },
+        {
+          "id": "contrast",
+          "score": 8.75,
+          "agreement": 0.914
+        }
+      ],
+      "confidence": "HIGH",
+      "agreement": 0.925,
+      "models_used": [
+        "gemini",
+        "gpt"
+      ],
+      "cost_usd": 0.00214
+    },
+    "ads": {
+      "active": 7,
+      "total": 16,
+      "triggers": [
+        "authority",
+        "social_proof",
+        "commitment",
+        "liking",
+        "curiosity",
+        "loss_aversion",
+        "specificity"
+      ],
+      "per_trigger": [
+        {
+          "id": "reciprocity",
+          "score": 0,
+          "agreement": 1
+        },
+        {
+          "id": "authority",
+          "score": 7.75,
+          "agreement": 0.968
+        },
+        {
+          "id": "social_proof",
+          "score": 8.75,
+          "agreement": 0.971
+        },
+        {
+          "id": "scarcity",
+          "score": 0,
+          "agreement": 1
+        },
+        {
+          "id": "urgency",
+          "score": 6,
+          "agreement": 0.667
+        },
+        {
+          "id": "commitment",
+          "score": 7.25,
+          "agreement": 0.966
+        },
+        {
+          "id": "liking",
+          "score": 8.5,
+          "agreement": 0.941
+        },
+        {
+          "id": "unity",
+          "score": 6.75,
+          "agreement": 0.963
+        },
+        {
+          "id": "curiosity",
+          "score": 9,
+          "agreement": 1
+        },
+        {
+          "id": "loss_aversion",
+          "score": 8.75,
+          "agreement": 0.971
+        },
+        {
+          "id": "novelty",
+          "score": 3,
+          "agreement": 0
+        },
+        {
+          "id": "anticipation",
+          "score": 4,
+          "agreement": 0
+        },
+        {
+          "id": "story",
+          "score": 3.5,
+          "agreement": 0
+        },
+        {
+          "id": "specificity",
+          "score": 9.25,
+          "agreement": 0.973
+        },
+        {
+          "id": "reason_why",
+          "score": 3.25,
+          "agreement": 0
+        },
+        {
+          "id": "contrast",
+          "score": 4.25,
+          "agreement": 0
+        }
+      ],
+      "confidence": "LOW",
+      "agreement": 0.651,
+      "models_used": [
+        "gemini",
+        "gpt"
+      ],
+      "cost_usd": 0.00235
+    },
+    "pitch": {
+      "active": 11,
+      "total": 16,
+      "triggers": [
+        "authority",
+        "social_proof",
+        "commitment",
+        "liking",
+        "curiosity",
+        "loss_aversion",
+        "novelty",
+        "anticipation",
+        "specificity",
+        "reason_why",
+        "contrast"
+      ],
+      "per_trigger": [
+        {
+          "id": "reciprocity",
+          "score": 0,
+          "agreement": 1
+        },
+        {
+          "id": "authority",
+          "score": 8,
+          "agreement": 1
+        },
+        {
+          "id": "social_proof",
+          "score": 9.25,
+          "agreement": 0.973
+        },
+        {
+          "id": "scarcity",
+          "score": 3.5,
+          "agreement": 0
+        },
+        {
+          "id": "urgency",
+          "score": 4.25,
+          "agreement": 0
+        },
+        {
+          "id": "commitment",
+          "score": 8.25,
+          "agreement": 0.97
+        },
+        {
+          "id": "liking",
+          "score": 8.25,
+          "agreement": 0.909
+        },
+        {
+          "id": "unity",
+          "score": 3.75,
+          "agreement": 0
+        },
+        {
+          "id": "curiosity",
+          "score": 8,
+          "agreement": 1
+        },
+        {
+          "id": "loss_aversion",
+          "score": 8.5,
+          "agreement": 0.941
+        },
+        {
+          "id": "novelty",
+          "score": 8.75,
+          "agreement": 0.971
+        },
+        {
+          "id": "anticipation",
+          "score": 8,
+          "agreement": 0.875
+        },
+        {
+          "id": "story",
+          "score": 3.75,
+          "agreement": 0
+        },
+        {
+          "id": "specificity",
+          "score": 9.5,
+          "agreement": 0.947
+        },
+        {
+          "id": "reason_why",
+          "score": 8.5,
+          "agreement": 0.941
+        },
+        {
+          "id": "contrast",
+          "score": 9.25,
+          "agreement": 0.919
+        }
+      ],
+      "confidence": "MEDIUM",
+      "agreement": 0.715,
+      "models_used": [
+        "gemini",
+        "gpt"
+      ],
+      "cost_usd": 0.00147
+    }
+  },
+  "violations": [
+    {
+      "severity": "CRITICAL",
+      "dim": "D3",
+      "dimension": "D3_guarantee",
+      "file": "ad-scripts.html",
+      "files": [
+        "C:\\Users\\Jole Palomino\\Downloads\\bot-tester\\public\\clients\\barfer-alimento\\ad-scripts.html"
+      ],
+      "expected": "Si tu pedido llega defectuoso, dañado o con error ",
+      "found": null,
+      "message": "D3 guarantee anchor NOT found in ad-scripts.html"
+    },
+    {
+      "severity": "MAJOR",
+      "dim": "PERSUASION",
+      "dimension": "persuasion_triggers",
+      "file": "ad-scripts.html",
+      "files": [
+        "C:\\Users\\Jole Palomino\\Downloads\\bot-tester\\public\\clients\\barfer-alimento\\ad-scripts.html"
+      ],
+      "expected": ">=10/16",
+      "found": "7/16",
+      "message": "ad-scripts.html has only 7/16 persuasion triggers (< 10 required)"
+    },
+    {
+      "severity": "CRITICAL",
+      "dim": "D3",
+      "dimension": "D3_guarantee",
+      "file": "pitch-deck.html",
+      "files": [
+        "C:\\Users\\Jole Palomino\\Downloads\\bot-tester\\public\\clients\\barfer-alimento\\pitch-deck.html"
+      ],
+      "expected": "Si tu pedido llega defectuoso, dañado o con error ",
+      "found": null,
+      "message": "D3 guarantee anchor NOT found in pitch-deck.html"
+    }
+  ],
+  "_ensemble": {
+    "enabled": true,
+    "models_available": [
+      "gemini",
+      "claude",
+      "gpt"
+    ],
+    "confidence": "LOW",
+    "agreement": 0.764,
+    "cost_usd": 0.00596,
+    "pipeline_version": "v6.3-sprint8"
+  },
+  "generated_at": "2026-05-04T17:52:48.359Z",
+  "pipeline_version": "v6.3"
+}

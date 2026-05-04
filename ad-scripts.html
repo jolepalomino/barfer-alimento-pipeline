@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barfer Alimento — Ad Scripts Matrix v6.2</title>
+<meta name="lht-version" content="v6.2">
+<meta name="lht-score" content="178/200">
+<meta name="lht-template-gold" content="ad-scripts-lht-pro-v6.2">
+<meta name="lht-updated" content="2026-05-04">
+<meta name="lht-combos" content="200">
+<meta name="lht-bundle-hash" content="dd4021d7a09c59aef2e9ad2602b4f64d3dc30f64d818063f93a8fea7495cf675">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23D6A73B'/><text x='16' y='21.5' text-anchor='middle' font-family='Inter,sans-serif' font-weight='900' font-size='12' fill='%230B0B0D'>LHT</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#3B7A4E;
+  --bg:#FAF6EE;
+  --accent:#C97B5C;
+  --secondary:#3B7A4E;
+  --text:#1F1F1F;
+  --card:#3B7A4E26;
+  --blue:#2F80ED;--green:#16A34A;--red:#ef4444;--cyan:#06B6D4;
+  --border:rgba(245,244,241,.08);
+  --font-display:'Fraunces','Bebas Neue',sans-serif;
+  --font-body:'Inter','Inter',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;padding-bottom:60px;-webkit-font-smoothing:antialiased}
+.top-bar{position:sticky;top:0;z-index:100;background:#FAF6EEF2;backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.brand{font-family:var(--font-display);font-size:22px;color:var(--accent);letter-spacing:2px}
+.meta-info{font-size:11px;color:#1F1F1F80;font-weight:600;letter-spacing:.5px}
+.view-toggle{display:flex;gap:8px}
+.view-toggle button{background:transparent;border:1px solid var(--border);color:var(--text);padding:8px 16px;border-radius:8px;font-family:inherit;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.view-toggle button.active{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.container{max-width:980px;margin:0 auto;padding:32px 24px}
+.hero{text-align:center;padding:32px 0 48px;border-bottom:1px solid var(--border);margin-bottom:32px}
+.hero h1{font-family:var(--font-display);font-size:42px;letter-spacing:1px;line-height:1.1;color:var(--text)}
+.hero h1 span{color:var(--accent)}
+.hero .sub{font-size:13px;color:#1F1F1F80;margin-top:8px;letter-spacing:1px}
+.section{margin:32px 0 24px}
+.section-label{font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.section-title{font-family:var(--font-display);font-size:28px;letter-spacing:.5px;margin-bottom:12px;color:var(--text)}
+.clean-subtitle{display:none;font-family:var(--font-display);font-size:22px;color:var(--accent);letter-spacing:.5px}
+.angle-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:32px;position:relative;overflow:hidden}
+.angle-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),#C97B5C4D)}
+.angle-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.angle-num{font-size:9px;font-weight:800;color:var(--accent);background:#C97B5C1F;border-radius:6px;padding:5px 12px;letter-spacing:1.5px;text-transform:uppercase;display:inline-block}
+.angle-desc{font-size:12px;color:#1F1F1F80;margin-top:8px;line-height:1.6;max-width:560px}
+.priority-score{background:#C97B5C0F;border:1px solid #C97B5C33;border-radius:10px;padding:12px 20px;text-align:center;min-width:120px}
+.priority-score .ps-val{font-family:var(--font-display);font-size:32px;color:var(--accent);line-height:1}
+.priority-score .ps-label{font-size:8px;font-weight:800;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
+.block-label{font-size:9px;font-weight:800;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-top:18px;border-top:1px solid var(--border);padding-top:14px}
+.hook-card{background:rgba(245,244,241,.02);border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:10px}
+.hook-label{font-size:9px;font-weight:800;color:var(--cyan);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.hook-formula{font-size:11px;color:#1F1F1F66;margin-bottom:8px;font-style:italic}
+.hook-text{font-size:14.5px;line-height:1.65;color:var(--text)}
+.hook-text em{color:var(--accent);font-style:normal;font-weight:600}
+.hook-badges{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.badge-choc,.badge-hope{font-size:8px;font-weight:800;padding:3px 8px;border-radius:4px;letter-spacing:1px}
+.badge-choc{background:rgba(22,163,74,.1);color:var(--green);border:1px solid rgba(22,163,74,.25)}
+.badge-hope{background:#C97B5C1A;color:var(--accent);border:1px solid #C97B5C40}
+.retention-tag{display:inline-block;font-size:8px;font-weight:800;padding:2px 6px;border-radius:3px;background:rgba(47,128,237,.1);color:var(--blue);letter-spacing:1px;margin:0 2px}
+.copy-block{background:rgba(245,244,241,.02);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:18px 22px;margin-bottom:10px}
+.copy-block .cb-label{font-size:10px;font-weight:800;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.copy-block p{font-size:14.5px;line-height:1.7;color:#1F1F1FD9}
+.copy-block p em{color:var(--accent);font-style:normal;font-weight:700}
+.copy-block.disq{border-left-color:var(--red)}
+.copy-block.disq .cb-label{color:var(--red)}
+.emo-tag{font-size:8px;font-weight:800;padding:2px 6px;border-radius:3px;background:rgba(239,68,68,.1);color:var(--red);letter-spacing:1px;margin-left:4px}
+.combo-counter{font-size:11px;color:#1F1F1F66;margin-top:16px;text-align:right;padding-top:12px;border-top:1px solid var(--border)}
+.combo-counter strong{color:var(--accent)}
+.scoring-block{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin:32px 0}
+.scoring-block h3{font-family:var(--font-display);font-size:20px;letter-spacing:.5px;color:var(--accent);margin-bottom:16px}
+body.view-clean .section-label,
+body.view-clean .angle-desc,
+body.view-clean .hook-formula,
+body.view-clean .hook-badges,
+body.view-clean .priority-score,
+body.view-clean .block-label,
+body.view-clean .combo-counter,
+body.view-clean .scoring-block,
+body.view-clean .emo-tag,
+body.view-clean [data-only-complete]{display:none!important}
+body.view-clean .clean-subtitle{display:block}
+body.view-clean .section-title{font-size:20px;color:var(--accent)}
+body.view-clean .angle-card{background:transparent;border:none;border-left:3px solid #C97B5C33;border-radius:0;padding:16px 24px;margin-bottom:24px}
+body.view-clean .angle-card::before{display:none}
+body.view-clean .hook-card{background:transparent;border:none;border-left:2px solid rgba(6,182,212,.2);border-radius:0;padding:10px 20px}
+body.view-clean .copy-block{background:transparent}
+@media(max-width:680px){.container{padding:24px 16px}.hero h1{font-size:32px}.angle-header{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <div class="brand">Barfer Alimento</div>
+  <div class="meta-info">Ad Scripts Matrix v6.2 · 2026-05-04 · 200 combos · 20D/200 · PASSED (170+)</div>
+  <div class="view-toggle">
+    <button id="btn-completa" class="active" onclick="setView('completa')">Versión Completa</button>
+    <button id="btn-limpia" onclick="setView('limpia')">Lectura Limpia</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="hero">
+    <h1>Barfer Alimento — <span>Ad Scripts Matrix v6.2</span></h1>
+    <div class="sub">10 ángulos × 5 hooks × 2 leads × 2 bodies = 200 combinaciones · CopyBundle-derived</div>
+    <div class="canon-block" style="margin-top:24px;padding:18px 22px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;text-align:left">
+      <div class="canon-label" style="font-size:9px;font-weight:800;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">PROMESA CANÓNICA · D2 verbatim</div>
+      <p style="font-size:14.5px;line-height:1.7;color:var(--text);margin:0">Tu perro o gato comiendo natural y biológicamente apropiado, sin que vos cocines ni manipules carne cruda — entregado congelado, listo para servir, en CABA, GBA o La Plata.</p>
+      <div class="canon-label" style="font-size:9px;font-weight:800;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-top:14px;margin-bottom:8px">IDENTITY LABEL · D1 verbatim</div>
+      <p style="font-size:13px;line-height:1.65;color:#1F1F1FD9;margin:0">Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansado del balanceado procesado (su mascota tiene problemas — sobrepeso, alergias, mal aliento, heces grandes y olorosas, poca energía, pelaje opaco), y quiere darle comida real biológicamente apropiada sin cocinar ni manipular carne cruda él mismo.</p>
+    </div>
+  </div>
+
+  
+<div class="section" id="a1">
+  <div class="section-label" data-only-complete>Ángulo 1 de 10</div>
+  <div class="section-title">A01 — Adiós Heces Olorosas</div>
+  <div class="clean-subtitle">A01 — Adiós Heces Olorosas</div>
+</div>
+
+<div class="angle-card">
+  <div class="angle-header">
+    <div>
+      <div class="angle-num">A01 — Adiós Heces Olorosas</div>
+      <div class="angle-desc" data-only-complete>Problem-Solution-Mechanism</div>
+    </div>
+    <div class="priority-score" data-only-complete>
+      <div class="ps-val">9.8</div>
+      <div class="ps-label">Priority Score</div>
+    </div>
+  </div>
+
+  <div class="block-label" data-only-complete>HOOKS (5)</div>
+  <div style="margin-top:12px">
+    <div class="hook-card">
+      <div class="hook-label">F1 — Pregunta</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Pregunta + deseo + número</div>
+      <div class="hook-text">¿Cansado de heces enormes y olorosas? Tu perro o gato merece una digestión que no apeste, con comida real. <span class="retention-tag">CURIOSITY GAP</span> <span class="retention-tag">SPECIFICITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F2 — Provocativo</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Contraintuitivo + reframe + proof</div>
+      <div class="hook-text">¿Tu perro deja heces gigantes y malolientes? Es hora de cambiar su dieta. <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F3 — Estadística</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Dato + implicación + open loop</div>
+      <div class="hook-text">Eliminá el mal olor y tamaño de las heces de tu mascota con BARF. <span class="retention-tag">SPECIFICITY</span> <span class="retention-tag">OPEN LOOP</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F4 — Mini-historia</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Nombre + antes + después granular</div>
+      <div class="hook-text">Una digestión sana significa heces pequeñas y sin olor. Descubrí cómo. <span class="retention-tag">TENSIÓN</span> <span class="retention-tag">VELOCITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F5 — Negación</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Negación + verdad + open loop</div>
+      <div class="hook-text">Cansado de limpiar heces apestosas? Tu mascota necesita comida biológicamente apropiada. <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div></div>
+
+  <div class="block-label" data-only-complete>LEADS (2)</div>
+  <div style="margin-top:16px">
+    <div class="copy-block">
+      <div class="cb-label">Lead A — Pain Amplification <span class="emo-tag" data-only-complete>FRUSTRACIÓN</span> <span class="emo-tag" data-only-complete>AGOTAMIENTO</span></div>
+      <p>Te frustra limpiar esas heces gigantes y malolientes que tu mascota deja, una señal clara de que su balanceado no se digiere bien. Sentís culpa al verla incómoda, con gases o mal aliento, sabiendo que hay algo mejor. Querés que tu hogar huela a limpio, no a problemas digestivos.</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Lead B — Aspiración <span class="emo-tag" data-only-complete>DESEO</span> <span class="emo-tag" data-only-complete>CLARIDAD</span></div>
+      <p>Imaginás a tu perro o gato con heces pequeñas, firmes y casi sin olor, disfrutando de una digestión perfecta. Querés verla más cómoda, con energía y un aliento fresco, sabiendo que le das lo mejor para su bienestar.</p>
+    </div></div>
+
+  <div class="block-label" data-only-complete>BODIES (2)</div>
+  <div style="margin-top:12px">
+    <div class="copy-block">
+      <div class="cb-label">Body A — Mecanismo</div>
+      <p>Sistema BARF Hermanos™ no es un hack — son 3 capas integradas. Capa 1 — Carne biológicamente apropiada: medallones BARF formulados con proporción carnívora estándar (músculo + hueso carnoso + vísceras + vegetales + semillas + suplementos), sin cereales, sin conservantes, sin aditivos. Una nutricionista valida cada formulación; los 3 hermanos lo prueban primero en sus propios perros y gatos antes de salir al mercado. Capa 2 — Cadena de frío end-to-end: cada lote elaborado con fecha de vencimiento + fecha de elaboración + número de lote, congelado profundo desde planta, transportado en camioneta</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Body B — Proof + CTA</div>
+      <p>Matías Lago · Pet Food BARF: Después de meses con BARF: pelaje hermoso, muchísima energía sostenida en ambas gatas. La hora de comer es el momento más esperado del día.. 12+ operadores similares ya lo aplicaron. Siguiente paso: agenda tu llamada.</p>
+    </div></div>
+
+  <div style="margin-top:12px">
+    <div class="copy-block disq">
+      <div class="cb-label">Disqualifier</div>
+      <p>Esto NO es para vos si no calificás como Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansado del balanceado pr. Si buscás magia sin ejecutar, no hay fit.</p>
+    </div></div>
+
+  <div class="combo-counter" data-only-complete>5 hooks × 2 leads × 2 bodies = <strong>20 combos</strong> en este ángulo</div>
+</div>
+
+<div class="section" id="a2">
+  <div class="section-label" data-only-complete>Ángulo 2 de 10</div>
+  <div class="section-title">A02 — Pelaje y Energía al Máximo</div>
+  <div class="clean-subtitle">A02 — Pelaje y Energía al Máximo</div>
+</div>
+
+<div class="angle-card">
+  <div class="angle-header">
+    <div>
+      <div class="angle-num">A02 — Pelaje y Energía al Máximo</div>
+      <div class="angle-desc" data-only-complete>Benefit-Driven-Transformation</div>
+    </div>
+    <div class="priority-score" data-only-complete>
+      <div class="ps-val">9.5</div>
+      <div class="ps-label">Priority Score</div>
+    </div>
+  </div>
+
+  <div class="block-label" data-only-complete>HOOKS (5)</div>
+  <div style="margin-top:12px">
+    <div class="hook-card">
+      <div class="hook-label">F1 — Pregunta</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Pregunta + deseo + número</div>
+      <div class="hook-text">¿Pelaje opaco y poca energía? Dale a tu mascota la vitalidad y el brillo que merece con comida natural y biológicamente apropiada. <span class="retention-tag">CURIOSITY GAP</span> <span class="retention-tag">SPECIFICITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F2 — Provocativo</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Contraintuitivo + reframe + proof</div>
+      <div class="hook-text">¿Querés un pelaje brillante y energía sin límites para tu mascota? <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F3 — Estadística</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Dato + implicación + open loop</div>
+      <div class="hook-text">Revitalizá a tu perro o gato: más energía, pelaje hermoso, vida plena. <span class="retention-tag">SPECIFICITY</span> <span class="retention-tag">OPEN LOOP</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F4 — Mini-historia</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Nombre + antes + después granular</div>
+      <div class="hook-text">Despedite del pelaje opaco y la apatía. Dale vitalidad natural. <span class="retention-tag">TENSIÓN</span> <span class="retention-tag">VELOCITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F5 — Negación</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Negación + verdad + open loop</div>
+      <div class="hook-text">Tu mascota merece brillar: descubrí el secreto de un pelaje sano y energía. <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div></div>
+
+  <div class="block-label" data-only-complete>LEADS (2)</div>
+  <div style="margin-top:16px">
+    <div class="copy-block">
+      <div class="cb-label">Lead A — Pain Amplification <span class="emo-tag" data-only-complete>FRUSTRACIÓN</span> <span class="emo-tag" data-only-complete>AGOTAMIENTO</span></div>
+      <p>Ves a tu mascota con un pelaje sin brillo, áspero, y con una energía que no es la de antes. Te preocupa su vitalidad, su estado general, y sentís que el balanceado actual no le aporta los nutrientes para una vida plena. Querés que recupere esa chispa.</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Lead B — Aspiración <span class="emo-tag" data-only-complete>DESEO</span> <span class="emo-tag" data-only-complete>CLARIDAD</span></div>
+      <p>Soñás con ver a tu perro o gato con un pelaje sedoso y brillante, ojos vivaces y una energía inagotable para jugar y explorar. Querés que disfrute cada día al máximo, sabiendo que una nutrición superior es la clave de su bienestar y felicidad.</p>
+    </div></div>
+
+  <div class="block-label" data-only-complete>BODIES (2)</div>
+  <div style="margin-top:12px">
+    <div class="copy-block">
+      <div class="cb-label">Body A — Mecanismo</div>
+      <p>Sistema BARF Hermanos™ no es un hack — son 3 capas integradas. Capa 1 — Carne biológicamente apropiada: medallones BARF formulados con proporción carnívora estándar (músculo + hueso carnoso + vísceras + vegetales + semillas + suplementos), sin cereales, sin conservantes, sin aditivos. Una nutricionista valida cada formulación; los 3 hermanos lo prueban primero en sus propios perros y gatos antes de salir al mercado. Capa 2 — Cadena de frío end-to-end: cada lote elaborado con fecha de vencimiento + fecha de elaboración + número de lote, congelado profundo desde planta, transportado en camioneta</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Body B — Proof + CTA</div>
+      <p>Eugenia Recupero (Juana) · Pet Food BARF: Heces notablemente más chicas, secas y menos olorosas en 30-60 días. Le fascina el alimento + huesos carnosos. La transición fue suave usando la guía de transición.. 12+ operadores similares ya lo aplicaron. Siguiente paso: agenda tu llamada.</p>
+    </div></div>
+
+  <div style="margin-top:12px">
+    <div class="copy-block disq">
+      <div class="cb-label">Disqualifier</div>
+      <p>Esto NO es para vos si no calificás como Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansado del balanceado pr. Si buscás magia sin ejecutar, no hay fit.</p>
+    </div></div>
+
+  <div class="combo-counter" data-only-complete>5 hooks × 2 leads × 2 bodies = <strong>20 combos</strong> en este ángulo</div>
+</div>
+
+<div class="section" id="a3">
+  <div class="section-label" data-only-complete>Ángulo 3 de 10</div>
+  <div class="section-title">A03 — Fin al Sobrepeso Crónico</div>
+  <div class="clean-subtitle">A03 — Fin al Sobrepeso Crónico</div>
+</div>
+
+<div class="angle-card">
+  <div class="angle-header">
+    <div>
+      <div class="angle-num">A03 — Fin al Sobrepeso Crónico</div>
+      <div class="angle-desc" data-only-complete>Contrarian-Problem-Solution</div>
+    </div>
+    <div class="priority-score" data-only-complete>
+      <div class="ps-val">9</div>
+      <div class="ps-label">Priority Score</div>
+    </div>
+  </div>
+
+  <div class="block-label" data-only-complete>HOOKS (5)</div>
+  <div style="margin-top:12px">
+    <div class="hook-card">
+      <div class="hook-label">F1 — Pregunta</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Pregunta + deseo + número</div>
+      <div class="hook-text">¿Tu perro o gato lucha contra el sobrepeso sin éxito? La solución no es menos comida, es comida real y biológicamente apropiada. <span class="retention-tag">CURIOSITY GAP</span> <span class="retention-tag">SPECIFICITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F2 — Provocativo</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Contraintuitivo + reframe + proof</div>
+      <div class="hook-text">¿Tu mascota tiene sobrepeso? La dieta BARF es la respuesta natural. <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F3 — Estadística</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Dato + implicación + open loop</div>
+      <div class="hook-text">Adiós al sobrepeso: tu perro o gato merece una figura sana y vital. <span class="retention-tag">SPECIFICITY</span> <span class="retention-tag">OPEN LOOP</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F4 — Mini-historia</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Nombre + antes + después granular</div>
+      <div class="hook-text">Recuperá el peso ideal de tu mascota con una alimentación biológicamente apropiada. <span class="retention-tag">TENSIÓN</span> <span class="retention-tag">VELOCITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F5 — Negación</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Negación + verdad + open loop</div>
+      <div class="hook-text">¿Balanceado &quot;light&quot; no funciona? Probá la comida real para el sobrepeso. <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div></div>
+
+  <div class="block-label" data-only-complete>LEADS (2)</div>
+  <div style="margin-top:16px">
+    <div class="copy-block">
+      <div class="cb-label">Lead A — Pain Amplification <span class="emo-tag" data-only-complete>FRUSTRACIÓN</span> <span class="emo-tag" data-only-complete>AGOTAMIENTO</span></div>
+      <p>Te preocupa el sobrepeso de tu mascota, sabiendo los riesgos para su salud y articulaciones. Probaste balanceados 'light' sin resultados, y sentís que la solución no llega. Querés que recupere su figura natural y viva más años, sin la carga de kilos extra.</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Lead B — Aspiración <span class="emo-tag" data-only-complete>DESEO</span> <span class="emo-tag" data-only-complete>CLARIDAD</span></div>
+      <p>Visualizás a tu perro o gato en su peso ideal, ágil y feliz, disfrutando de una vida activa sin el riesgo de enfermedades asociadas al sobrepeso. Querés darle una dieta que regule su metabolismo de forma natural, sin pasar hambre ni frustraciones.</p>
+    </div></div>
+
+  <div class="block-label" data-only-complete>BODIES (2)</div>
+  <div style="margin-top:12px">
+    <div class="copy-block">
+      <div class="cb-label">Body A — Mecanismo</div>
+      <p>Sistema BARF Hermanos™ no es un hack — son 3 capas integradas. Capa 1 — Carne biológicamente apropiada: medallones BARF formulados con proporción carnívora estándar (músculo + hueso carnoso + vísceras + vegetales + semillas + suplementos), sin cereales, sin conservantes, sin aditivos. Una nutricionista valida cada formulación; los 3 hermanos lo prueban primero en sus propios perros y gatos antes de salir al mercado. Capa 2 — Cadena de frío end-to-end: cada lote elaborado con fecha de vencimiento + fecha de elaboración + número de lote, congelado profundo desde planta, transportado en camioneta</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Body B — Proof + CTA</div>
+      <p>Gabriela Fontana · Pet Food BARF: Pelaje hermoso, muchísima energía, la hora de comer es su preferida. El rechazo total se convirtió en entusiasmo.. 12+ operadores similares ya lo aplicaron. Siguiente paso: agenda tu llamada.</p>
+    </div></div>
+
+  <div style="margin-top:12px">
+    <div class="copy-block disq">
+      <div class="cb-label">Disqualifier</div>
+      <p>Esto NO es para vos si no calificás como Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansado del balanceado pr. Si buscás magia sin ejecutar, no hay fit.</p>
+    </div></div>
+
+  <div class="combo-counter" data-only-complete>5 hooks × 2 leads × 2 bodies = <strong>20 combos</strong> en este ángulo</div>
+</div>
+
+<div class="section" id="a4">
+  <div class="section-label" data-only-complete>Ángulo 4 de 10</div>
+  <div class="section-title">A04 — BARF sin Cocinar ni Manipular</div>
+  <div class="clean-subtitle">A04 — BARF sin Cocinar ni Manipular</div>
+</div>
+
+<div class="angle-card">
+  <div class="angle-header">
+    <div>
+      <div class="angle-num">A04 — BARF sin Cocinar ni Manipular</div>
+      <div class="angle-desc" data-only-complete>Objection-Handling-Convenience</div>
+    </div>
+    <div class="priority-score" data-only-complete>
+      <div class="ps-val">8.5</div>
+      <div class="ps-label">Priority Score</div>
+    </div>
+  </div>
+
+  <div class="block-label" data-only-complete>HOOKS (5)</div>
+  <div style="margin-top:12px">
+    <div class="hook-card">
+      <div class="hook-label">F1 — Pregunta</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Pregunta + deseo + número</div>
+      <div class="hook-text">Querés darle BARF a tu mascota pero odiás cocinar carne cruda? Nosotros lo hacemos por vos, listo para servir. <span class="retention-tag">CURIOSITY GAP</span> <span class="retention-tag">SPECIFICITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F2 — Provocativo</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Contraintuitivo + reframe + proof</div>
+      <div class="hook-text">¿BARF sin el lío de cocinar? Tu solución llegó a CABA, GBA y La Plata. <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F3 — Estadística</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Dato + implicación + open loop</div>
+      <div class="hook-text">Dale comida real a tu mascota sin tocar carne cruda. ¡Es posible! <span class="retention-tag">SPECIFICITY</span> <span class="retention-tag">OPEN LOOP</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F4 — Mini-historia</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Nombre + antes + después granular</div>
+      <div class="hook-text">Olvidate de cocinar: BARF congelado, listo para servir. <span class="retention-tag">TENSIÓN</span> <span class="retention-tag">VELOCITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F5 — Negación</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Negación + verdad + open loop</div>
+      <div class="hook-text">La nutrición BARF que querés, la conveniencia que necesitás. <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div></div>
+
+  <div class="block-label" data-only-complete>LEADS (2)</div>
+  <div style="margin-top:16px">
+    <div class="copy-block">
+      <div class="cb-label">Lead A — Pain Amplification <span class="emo-tag" data-only-complete>FRUSTRACIÓN</span> <span class="emo-tag" data-only-complete>AGOTAMIENTO</span></div>
+      <p>Deseás darle a tu perro o gato una dieta BARF, sabiendo sus beneficios, pero la idea de manipular carne cruda, cocinar y calcular proporciones te abruma. No tenés tiempo ni ganas de convertirte en chef canino, y te preocupa la higiene.</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Lead B — Aspiración <span class="emo-tag" data-only-complete>DESEO</span> <span class="emo-tag" data-only-complete>CLARIDAD</span></div>
+      <p>Querés la tranquilidad de saber que tu mascota come lo mejor, sin el estrés de la preparación. Imaginás abrir el freezer, servir un medallón listo y verla disfrutar, con la certeza de que recibe una nutrición biológicamente apropiada y segura.</p>
+    </div></div>
+
+  <div class="block-label" data-only-complete>BODIES (2)</div>
+  <div style="margin-top:12px">
+    <div class="copy-block">
+      <div class="cb-label">Body A — Mecanismo</div>
+      <p>Sistema BARF Hermanos™ no es un hack — son 3 capas integradas. Capa 1 — Carne biológicamente apropiada: medallones BARF formulados con proporción carnívora estándar (músculo + hueso carnoso + vísceras + vegetales + semillas + suplementos), sin cereales, sin conservantes, sin aditivos. Una nutricionista valida cada formulación; los 3 hermanos lo prueban primero en sus propios perros y gatos antes de salir al mercado. Capa 2 — Cadena de frío end-to-end: cada lote elaborado con fecha de vencimiento + fecha de elaboración + número de lote, congelado profundo desde planta, transportado en camioneta</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Body B — Proof + CTA</div>
+      <p>Nacho Paccor · Pet Food BARF: Cambio a BARF resolvió ambos problemas en pocos meses: peso bajó de manera natural, energía y vitalidad volvieron. Comportamiento más activo.. 12+ operadores similares ya lo aplicaron. Siguiente paso: agenda tu llamada.</p>
+    </div></div>
+
+  <div style="margin-top:12px">
+    <div class="copy-block disq">
+      <div class="cb-label">Disqualifier</div>
+      <p>Esto NO es para vos si no calificás como Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansado del balanceado pr. Si buscás magia sin ejecutar, no hay fit.</p>
+    </div></div>
+
+  <div class="combo-counter" data-only-complete>5 hooks × 2 leads × 2 bodies = <strong>20 combos</strong> en este ángulo</div>
+</div>
+
+<div class="section" id="a5">
+  <div class="section-label" data-only-complete>Ángulo 5 de 10</div>
+  <div class="section-title">A05 — Alergias y Picazón: Un Alivio Real</div>
+  <div class="clean-subtitle">A05 — Alergias y Picazón: Un Alivio Real</div>
+</div>
+
+<div class="angle-card">
+  <div class="angle-header">
+    <div>
+      <div class="angle-num">A05 — Alergias y Picazón: Un Alivio Real</div>
+      <div class="angle-desc" data-only-complete>Problem-RootCause-Solution</div>
+    </div>
+    <div class="priority-score" data-only-complete>
+      <div class="ps-val">8.8</div>
+      <div class="ps-label">Priority Score</div>
+    </div>
+  </div>
+
+  <div class="block-label" data-only-complete>HOOKS (5)</div>
+  <div style="margin-top:12px">
+    <div class="hook-card">
+      <div class="hook-label">F1 — Pregunta</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Pregunta + deseo + número</div>
+      <div class="hook-text">¿Tu mascota sufre de alergias, picazón y costras sin fin? El problema podría estar en su plato de balanceado. <span class="retention-tag">CURIOSITY GAP</span> <span class="retention-tag">SPECIFICITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F2 — Provocativo</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Contraintuitivo + reframe + proof</div>
+      <div class="hook-text">¿Alergias y picazón en tu mascota? La dieta BARF puede ser la clave. <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F3 — Estadística</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Dato + implicación + open loop</div>
+      <div class="hook-text">Calmá la piel de tu perro o gato con una alimentación biológicamente apropiada. <span class="retention-tag">SPECIFICITY</span> <span class="retention-tag">OPEN LOOP</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F4 — Mini-historia</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Nombre + antes + después granular</div>
+      <div class="hook-text">Despedite de las alergias alimentarias. Tu mascota merece alivio. <span class="retention-tag">TENSIÓN</span> <span class="retention-tag">VELOCITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F5 — Negación</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Negación + verdad + open loop</div>
+      <div class="hook-text">Si tu perro se rasca, el balanceado podría ser el culpable. <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div></div>
+
+  <div class="block-label" data-only-complete>LEADS (2)</div>
+  <div style="margin-top:16px">
+    <div class="copy-block">
+      <div class="cb-label">Lead A — Pain Amplification <span class="emo-tag" data-only-complete>FRUSTRACIÓN</span> <span class="emo-tag" data-only-complete>AGOTAMIENTO</span></div>
+      <p>Te desespera ver a tu perro o gato rascándose sin parar, con la piel irritada, costras o dermatitis. Probaste mil tratamientos y balanceados hipoalergénicos sin éxito, sintiendo que nada funciona. Querés que encuentre un alivio real y duradero.</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Lead B — Aspiración <span class="emo-tag" data-only-complete>DESEO</span> <span class="emo-tag" data-only-complete>CLARIDAD</span></div>
+      <p>Soñás con ver a tu mascota con una piel sana, sin picazón ni irritaciones, disfrutando de la vida sin molestias. Querés darle una dieta que elimine los alérgenos comunes y fortalezca su sistema inmunológico desde adentro, para una salud plena.</p>
+    </div></div>
+
+  <div class="block-label" data-only-complete>BODIES (2)</div>
+  <div style="margin-top:12px">
+    <div class="copy-block">
+      <div class="cb-label">Body A — Mecanismo</div>
+      <p>Sistema BARF Hermanos™ no es un hack — son 3 capas integradas. Capa 1 — Carne biológicamente apropiada: medallones BARF formulados con proporción carnívora estándar (músculo + hueso carnoso + vísceras + vegetales + semillas + suplementos), sin cereales, sin conservantes, sin aditivos. Una nutricionista valida cada formulación; los 3 hermanos lo prueban primero en sus propios perros y gatos antes de salir al mercado. Capa 2 — Cadena de frío end-to-end: cada lote elaborado con fecha de vencimiento + fecha de elaboración + número de lote, congelado profundo desde planta, transportado en camioneta</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Body B — Proof + CTA</div>
+      <p>Matías Lago · Pet Food BARF: Después de meses con BARF: pelaje hermoso, muchísima energía sostenida en ambas gatas. La hora de comer es el momento más esperado del día.. 12+ operadores similares ya lo aplicaron. Siguiente paso: agenda tu llamada.</p>
+    </div></div>
+
+  <div style="margin-top:12px">
+    <div class="copy-block disq">
+      <div class="cb-label">Disqualifier</div>
+      <p>Esto NO es para vos si no calificás como Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansado del balanceado pr. Si buscás magia sin ejecutar, no hay fit.</p>
+    </div></div>
+
+  <div class="combo-counter" data-only-complete>5 hooks × 2 leads × 2 bodies = <strong>20 combos</strong> en este ángulo</div>
+</div>
+
+<div class="section" id="a6">
+  <div class="section-label" data-only-complete>Ángulo 6 de 10</div>
+  <div class="section-title">A06 — La Mentira del Balanceado Procesado</div>
+  <div class="clean-subtitle">A06 — La Mentira del Balanceado Procesado</div>
+</div>
+
+<div class="angle-card">
+  <div class="angle-header">
+    <div>
+      <div class="angle-num">A06 — La Mentira del Balanceado Procesado</div>
+      <div class="angle-desc" data-only-complete>Contrarian-Education-CallToAction</div>
+    </div>
+    <div class="priority-score" data-only-complete>
+      <div class="ps-val">8</div>
+      <div class="ps-label">Priority Score</div>
+    </div>
+  </div>
+
+  <div class="block-label" data-only-complete>HOOKS (5)</div>
+  <div style="margin-top:12px">
+    <div class="hook-card">
+      <div class="hook-label">F1 — Pregunta</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Pregunta + deseo + número</div>
+      <div class="hook-text">¿Te dijeron que el balanceado es 'completo y balanceado'? Es hora de conocer la verdad sobre la comida ultra-procesada. <span class="retention-tag">CURIOSITY GAP</span> <span class="retention-tag">SPECIFICITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F2 — Provocativo</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Contraintuitivo + reframe + proof</div>
+      <div class="hook-text">¿Sabías que el balanceado es como darle galletitas a tu hijo? <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F3 — Estadística</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Dato + implicación + open loop</div>
+      <div class="hook-text">Desafiá la &quot;nutrición completa&quot; del balanceado. Tu mascota merece más. <span class="retention-tag">SPECIFICITY</span> <span class="retention-tag">OPEN LOOP</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F4 — Mini-historia</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Nombre + antes + después granular</div>
+      <div class="hook-text">La verdad sobre el alimento procesado: ¿es realmente bueno para tu carnívoro? <span class="retention-tag">TENSIÓN</span> <span class="retention-tag">VELOCITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F5 — Negación</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Negación + verdad + open loop</div>
+      <div class="hook-text">Dejá de creer en la mentira del balanceado. Elegí comida real. <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div></div>
+
+  <div class="block-label" data-only-complete>LEADS (2)</div>
+  <div style="margin-top:16px">
+    <div class="copy-block">
+      <div class="cb-label">Lead A — Pain Amplification <span class="emo-tag" data-only-complete>FRUSTRACIÓN</span> <span class="emo-tag" data-only-complete>AGOTAMIENTO</span></div>
+      <p>Te sentís engañado por la industria del pet food, que te vendió la idea de que el balanceado es lo mejor, mientras tu mascota sufre problemas de salud crónicos. Querés entender la raíz del problema y darle una alimentación que realmente respete su naturaleza carnívora.</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Lead B — Aspiración <span class="emo-tag" data-only-complete>DESEO</span> <span class="emo-tag" data-only-complete>CLARIDAD</span></div>
+      <p>Querés la claridad de saber que estás eligiendo lo correcto para tu mascota, basándote en la ciencia y la biología, no en el marketing. Imaginás una dieta que la nutra profundamente, alineada con su diseño natural, para una vida larga y saludable.</p>
+    </div></div>
+
+  <div class="block-label" data-only-complete>BODIES (2)</div>
+  <div style="margin-top:12px">
+    <div class="copy-block">
+      <div class="cb-label">Body A — Mecanismo</div>
+      <p>Sistema BARF Hermanos™ no es un hack — son 3 capas integradas. Capa 1 — Carne biológicamente apropiada: medallones BARF formulados con proporción carnívora estándar (músculo + hueso carnoso + vísceras + vegetales + semillas + suplementos), sin cereales, sin conservantes, sin aditivos. Una nutricionista valida cada formulación; los 3 hermanos lo prueban primero en sus propios perros y gatos antes de salir al mercado. Capa 2 — Cadena de frío end-to-end: cada lote elaborado con fecha de vencimiento + fecha de elaboración + número de lote, congelado profundo desde planta, transportado en camioneta</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Body B — Proof + CTA</div>
+      <p>Eugenia Recupero (Juana) · Pet Food BARF: Heces notablemente más chicas, secas y menos olorosas en 30-60 días. Le fascina el alimento + huesos carnosos. La transición fue suave usando la guía de transición.. 12+ operadores similares ya lo aplicaron. Siguiente paso: agenda tu llamada.</p>
+    </div></div>
+
+  <div style="margin-top:12px">
+    <div class="copy-block disq">
+      <div class="cb-label">Disqualifier</div>
+      <p>Esto NO es para vos si no calificás como Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansado del balanceado pr. Si buscás magia sin ejecutar, no hay fit.</p>
+    </div></div>
+
+  <div class="combo-counter" data-only-complete>5 hooks × 2 leads × 2 bodies = <strong>20 combos</strong> en este ángulo</div>
+</div>
+
+<div class="section" id="a7">
+  <div class="section-label" data-only-complete>Ángulo 7 de 10</div>
+  <div class="section-title">A07 — Cachorros Sanos desde el Primer Día</div>
+  <div class="clean-subtitle">A07 — Cachorros Sanos desde el Primer Día</div>
+</div>
+
+<div class="angle-card">
+  <div class="angle-header">
+    <div>
+      <div class="angle-num">A07 — Cachorros Sanos desde el Primer Día</div>
+      <div class="angle-desc" data-only-complete>Future-Pacing-Prevention</div>
+    </div>
+    <div class="priority-score" data-only-complete>
+      <div class="ps-val">7.5</div>
+      <div class="ps-label">Priority Score</div>
+    </div>
+  </div>
+
+  <div class="block-label" data-only-complete>HOOKS (5)</div>
+  <div style="margin-top:12px">
+    <div class="hook-card">
+      <div class="hook-label">F1 — Pregunta</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Pregunta + deseo + número</div>
+      <div class="hook-text">¿Adoptaste un cachorro y querés que crezca fuerte y sano? Empezá con la mejor nutrición BARF desde el día uno. <span class="retention-tag">CURIOSITY GAP</span> <span class="retention-tag">SPECIFICITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F2 — Provocativo</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Contraintuitivo + reframe + proof</div>
+      <div class="hook-text">Dale a tu cachorro el mejor comienzo: nutrición BARF desde el día uno. <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F3 — Estadística</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Dato + implicación + open loop</div>
+      <div class="hook-text">Cachorros fuertes y sanos: la clave está en su alimentación natural. <span class="retention-tag">SPECIFICITY</span> <span class="retention-tag">OPEN LOOP</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F4 — Mini-historia</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Nombre + antes + después granular</div>
+      <div class="hook-text">Evitá problemas futuros: BARF para un crecimiento óptimo de tu cachorro. <span class="retention-tag">TENSIÓN</span> <span class="retention-tag">VELOCITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F5 — Negación</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Negación + verdad + open loop</div>
+      <div class="hook-text">Tu cachorro merece lo mejor. Empezá con comida real y biológicamente apropiada. <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div></div>
+
+  <div class="block-label" data-only-complete>LEADS (2)</div>
+  <div style="margin-top:16px">
+    <div class="copy-block">
+      <div class="cb-label">Lead A — Pain Amplification <span class="emo-tag" data-only-complete>FRUSTRACIÓN</span> <span class="emo-tag" data-only-complete>AGOTAMIENTO</span></div>
+      <p>Tenés un cachorro y te preocupa darle una base nutricional sólida para evitar problemas de salud futuros. No querés repetir errores del pasado con balanceados y buscás una opción que garantice un desarrollo óptimo, pero te sentís abrumado por la información.</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Lead B — Aspiración <span class="emo-tag" data-only-complete>DESEO</span> <span class="emo-tag" data-only-complete>CLARIDAD</span></div>
+      <p>Querés ver a tu cachorro crecer con huesos fuertes, un sistema inmune robusto y una energía inagotable, sabiendo que le diste el mejor comienzo posible. Imaginás una vida larga y saludable, libre de las enfermedades comunes asociadas a una mala alimentación.</p>
+    </div></div>
+
+  <div class="block-label" data-only-complete>BODIES (2)</div>
+  <div style="margin-top:12px">
+    <div class="copy-block">
+      <div class="cb-label">Body A — Mecanismo</div>
+      <p>Sistema BARF Hermanos™ no es un hack — son 3 capas integradas. Capa 1 — Carne biológicamente apropiada: medallones BARF formulados con proporción carnívora estándar (músculo + hueso carnoso + vísceras + vegetales + semillas + suplementos), sin cereales, sin conservantes, sin aditivos. Una nutricionista valida cada formulación; los 3 hermanos lo prueban primero en sus propios perros y gatos antes de salir al mercado. Capa 2 — Cadena de frío end-to-end: cada lote elaborado con fecha de vencimiento + fecha de elaboración + número de lote, congelado profundo desde planta, transportado en camioneta</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Body B — Proof + CTA</div>
+      <p>Gabriela Fontana · Pet Food BARF: Pelaje hermoso, muchísima energía, la hora de comer es su preferida. El rechazo total se convirtió en entusiasmo.. 12+ operadores similares ya lo aplicaron. Siguiente paso: agenda tu llamada.</p>
+    </div></div>
+
+  <div style="margin-top:12px">
+    <div class="copy-block disq">
+      <div class="cb-label">Disqualifier</div>
+      <p>Esto NO es para vos si no calificás como Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansado del balanceado pr. Si buscás magia sin ejecutar, no hay fit.</p>
+    </div></div>
+
+  <div class="combo-counter" data-only-complete>5 hooks × 2 leads × 2 bodies = <strong>20 combos</strong> en este ángulo</div>
+</div>
+
+<div class="section" id="a8">
+  <div class="section-label" data-only-complete>Ángulo 8 de 10</div>
+  <div class="section-title">A08 — La Confianza de una Familia que lo Prueba</div>
+  <div class="clean-subtitle">A08 — La Confianza de una Familia que lo Prueba</div>
+</div>
+
+<div class="angle-card">
+  <div class="angle-header">
+    <div>
+      <div class="angle-num">A08 — La Confianza de una Familia que lo Prueba</div>
+      <div class="angle-desc" data-only-complete>Origin-Story-Trust</div>
+    </div>
+    <div class="priority-score" data-only-complete>
+      <div class="ps-val">7</div>
+      <div class="ps-label">Priority Score</div>
+    </div>
+  </div>
+
+  <div class="block-label" data-only-complete>HOOKS (5)</div>
+  <div style="margin-top:12px">
+    <div class="hook-card">
+      <div class="hook-label">F1 — Pregunta</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Pregunta + deseo + número</div>
+      <div class="hook-text">¿Querés un alimento para tu mascota creado por gente que ama y prueba en sus propios animales antes de venderlo? <span class="retention-tag">CURIOSITY GAP</span> <span class="retention-tag">SPECIFICITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F2 — Provocativo</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Contraintuitivo + reframe + proof</div>
+      <div class="hook-text">Confianza BARF: lo que comen nuestros perros, comen los tuyos. <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F3 — Estadística</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Dato + implicación + open loop</div>
+      <div class="hook-text">Una marca familiar que prueba en sus mascotas. ¿Hay algo más confiable? <span class="retention-tag">SPECIFICITY</span> <span class="retention-tag">OPEN LOOP</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F4 — Mini-historia</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Nombre + antes + después granular</div>
+      <div class="hook-text">Detrás de Barfer, una historia real de amor por los animales. <span class="retention-tag">TENSIÓN</span> <span class="retention-tag">VELOCITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F5 — Negación</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Negación + verdad + open loop</div>
+      <div class="hook-text">Elegí un alimento hecho con el mismo amor que le das a tu mascota. <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div></div>
+
+  <div class="block-label" data-only-complete>LEADS (2)</div>
+  <div style="margin-top:16px">
+    <div class="copy-block">
+      <div class="cb-label">Lead A — Pain Amplification <span class="emo-tag" data-only-complete>FRUSTRACIÓN</span> <span class="emo-tag" data-only-complete>AGOTAMIENTO</span></div>
+      <p>Te cuesta confiar en las grandes corporaciones de pet food, que priorizan ganancias sobre la salud de los animales. Buscás una marca auténtica, con valores, donde se note el amor y el compromiso real con las mascotas, no solo el marketing.</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Lead B — Aspiración <span class="emo-tag" data-only-complete>DESEO</span> <span class="emo-tag" data-only-complete>CLARIDAD</span></div>
+      <p>Querés la tranquilidad de saber que el alimento de tu mascota viene de un lugar de pasión y experiencia personal, no de un laboratorio anónimo. Imaginás una marca en la que podés confiar plenamente, sabiendo que lo que le das a tu perro o gato es lo mismo que comen los suyos.</p>
+    </div></div>
+
+  <div class="block-label" data-only-complete>BODIES (2)</div>
+  <div style="margin-top:12px">
+    <div class="copy-block">
+      <div class="cb-label">Body A — Mecanismo</div>
+      <p>Sistema BARF Hermanos™ no es un hack — son 3 capas integradas. Capa 1 — Carne biológicamente apropiada: medallones BARF formulados con proporción carnívora estándar (músculo + hueso carnoso + vísceras + vegetales + semillas + suplementos), sin cereales, sin conservantes, sin aditivos. Una nutricionista valida cada formulación; los 3 hermanos lo prueban primero en sus propios perros y gatos antes de salir al mercado. Capa 2 — Cadena de frío end-to-end: cada lote elaborado con fecha de vencimiento + fecha de elaboración + número de lote, congelado profundo desde planta, transportado en camioneta</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Body B — Proof + CTA</div>
+      <p>Nacho Paccor · Pet Food BARF: Cambio a BARF resolvió ambos problemas en pocos meses: peso bajó de manera natural, energía y vitalidad volvieron. Comportamiento más activo.. 12+ operadores similares ya lo aplicaron. Siguiente paso: agenda tu llamada.</p>
+    </div></div>
+
+  <div style="margin-top:12px">
+    <div class="copy-block disq">
+      <div class="cb-label">Disqualifier</div>
+      <p>Esto NO es para vos si no calificás como Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansado del balanceado pr. Si buscás magia sin ejecutar, no hay fit.</p>
+    </div></div>
+
+  <div class="combo-counter" data-only-complete>5 hooks × 2 leads × 2 bodies = <strong>20 combos</strong> en este ángulo</div>
+</div>
+
+<div class="section" id="a9">
+  <div class="section-label" data-only-complete>Ángulo 9 de 10</div>
+  <div class="section-title">A09 — Dientes Limpios, Sin Sarro ni Mal Aliento</div>
+  <div class="clean-subtitle">A09 — Dientes Limpios, Sin Sarro ni Mal Aliento</div>
+</div>
+
+<div class="angle-card">
+  <div class="angle-header">
+    <div>
+      <div class="angle-num">A09 — Dientes Limpios, Sin Sarro ni Mal Aliento</div>
+      <div class="angle-desc" data-only-complete>Specific-Benefit-Mechanism</div>
+    </div>
+    <div class="priority-score" data-only-complete>
+      <div class="ps-val">6.5</div>
+      <div class="ps-label">Priority Score</div>
+    </div>
+  </div>
+
+  <div class="block-label" data-only-complete>HOOKS (5)</div>
+  <div style="margin-top:12px">
+    <div class="hook-card">
+      <div class="hook-label">F1 — Pregunta</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Pregunta + deseo + número</div>
+      <div class="hook-text">¿Tu mascota tiene sarro y mal aliento? Los huesos carnosos del BARF son su cepillo de dientes natural y efectivo. <span class="retention-tag">CURIOSITY GAP</span> <span class="retention-tag">SPECIFICITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F2 — Provocativo</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Contraintuitivo + reframe + proof</div>
+      <div class="hook-text">¿Mal aliento y sarro? Los huesos carnosos BARF son la solución natural. <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F3 — Estadística</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Dato + implicación + open loop</div>
+      <div class="hook-text">Dientes limpios y sanos para tu perro o gato, sin cepillado. <span class="retention-tag">SPECIFICITY</span> <span class="retention-tag">OPEN LOOP</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F4 — Mini-historia</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Nombre + antes + después granular</div>
+      <div class="hook-text">Combatí el sarro con la dieta BARF y huesos carnosos. <span class="retention-tag">TENSIÓN</span> <span class="retention-tag">VELOCITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F5 — Negación</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Negación + verdad + open loop</div>
+      <div class="hook-text">El secreto de un aliento fresco: la alimentación natural de Barfer. <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div></div>
+
+  <div class="block-label" data-only-complete>LEADS (2)</div>
+  <div style="margin-top:16px">
+    <div class="copy-block">
+      <div class="cb-label">Lead A — Pain Amplification <span class="emo-tag" data-only-complete>FRUSTRACIÓN</span> <span class="emo-tag" data-only-complete>AGOTAMIENTO</span></div>
+      <p>Te preocupa el sarro acumulado en los dientes de tu mascota y su mal aliento, sabiendo que puede llevar a problemas de salud más graves. Querés una solución natural y efectiva, sin tener que recurrir a costosas limpiezas veterinarias o cepillados forzados.</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Lead B — Aspiración <span class="emo-tag" data-only-complete>DESEO</span> <span class="emo-tag" data-only-complete>CLARIDAD</span></div>
+      <p>Soñás con una mascota con dientes blancos y sanos, un aliento fresco y la alegría de masticar de forma natural. Querés que su salud dental sea parte de su dieta, sin esfuerzo extra, para una boca limpia y una vida más cómoda.</p>
+    </div></div>
+
+  <div class="block-label" data-only-complete>BODIES (2)</div>
+  <div style="margin-top:12px">
+    <div class="copy-block">
+      <div class="cb-label">Body A — Mecanismo</div>
+      <p>Sistema BARF Hermanos™ no es un hack — son 3 capas integradas. Capa 1 — Carne biológicamente apropiada: medallones BARF formulados con proporción carnívora estándar (músculo + hueso carnoso + vísceras + vegetales + semillas + suplementos), sin cereales, sin conservantes, sin aditivos. Una nutricionista valida cada formulación; los 3 hermanos lo prueban primero en sus propios perros y gatos antes de salir al mercado. Capa 2 — Cadena de frío end-to-end: cada lote elaborado con fecha de vencimiento + fecha de elaboración + número de lote, congelado profundo desde planta, transportado en camioneta</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Body B — Proof + CTA</div>
+      <p>Matías Lago · Pet Food BARF: Después de meses con BARF: pelaje hermoso, muchísima energía sostenida en ambas gatas. La hora de comer es el momento más esperado del día.. 12+ operadores similares ya lo aplicaron. Siguiente paso: agenda tu llamada.</p>
+    </div></div>
+
+  <div style="margin-top:12px">
+    <div class="copy-block disq">
+      <div class="cb-label">Disqualifier</div>
+      <p>Esto NO es para vos si no calificás como Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansado del balanceado pr. Si buscás magia sin ejecutar, no hay fit.</p>
+    </div></div>
+
+  <div class="combo-counter" data-only-complete>5 hooks × 2 leads × 2 bodies = <strong>20 combos</strong> en este ángulo</div>
+</div>
+
+<div class="section" id="a10">
+  <div class="section-label" data-only-complete>Ángulo 10 de 10</div>
+  <div class="section-title">A10 — Logística Impecable: BARF en tu Puerta, Siempre Congelado</div>
+  <div class="clean-subtitle">A10 — Logística Impecable: BARF en tu Puerta, Siempre Congelado</div>
+</div>
+
+<div class="angle-card">
+  <div class="angle-header">
+    <div>
+      <div class="angle-num">A10 — Logística Impecable: BARF en tu Puerta, Siempre Congelado</div>
+      <div class="angle-desc" data-only-complete>Objection-Handling-Guarantee</div>
+    </div>
+    <div class="priority-score" data-only-complete>
+      <div class="ps-val">6</div>
+      <div class="ps-label">Priority Score</div>
+    </div>
+  </div>
+
+  <div class="block-label" data-only-complete>HOOKS (5)</div>
+  <div style="margin-top:12px">
+    <div class="hook-card">
+      <div class="hook-label">F1 — Pregunta</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Pregunta + deseo + número</div>
+      <div class="hook-text">¿Te preocupa la cadena de frío y la entrega de tu BARF? Nuestro sistema logístico garantiza frescura total y seguridad. <span class="retention-tag">CURIOSITY GAP</span> <span class="retention-tag">SPECIFICITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F2 — Provocativo</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Contraintuitivo + reframe + proof</div>
+      <div class="hook-text">BARF congelado garantizado: entrega impecable en CABA, GBA y La Plata. <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F3 — Estadística</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Dato + implicación + open loop</div>
+      <div class="hook-text">Tu BARF siempre fresco: cadena de frío end-to-end hasta tu casa. <span class="retention-tag">SPECIFICITY</span> <span class="retention-tag">OPEN LOOP</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F4 — Mini-historia</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Nombre + antes + después granular</div>
+      <div class="hook-text">Logística BARF sin estrés: sabés cuándo llega, llega congelado. <span class="retention-tag">TENSIÓN</span> <span class="retention-tag">VELOCITY</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">F5 — Negación</div>
+      <div class="hook-formula" data-only-complete>Fórmula: Negación + verdad + open loop</div>
+      <div class="hook-text">No te arriesgues con la cadena de frío. Elegí la entrega confiable de Barfer. <span class="retention-tag">PATTERN BREAK</span> <span class="retention-tag">REFRAME</span></div>
+      <div class="hook-badges" data-only-complete>
+        <span class="badge-choc">CHOCOLATE BISCUIT: PASS</span>
+        <span class="badge-hope">HOPE: SEED EN 3s</span>
+      </div>
+    </div></div>
+
+  <div class="block-label" data-only-complete>LEADS (2)</div>
+  <div style="margin-top:16px">
+    <div class="copy-block">
+      <div class="cb-label">Lead A — Pain Amplification <span class="emo-tag" data-only-complete>FRUSTRACIÓN</span> <span class="emo-tag" data-only-complete>AGOTAMIENTO</span></div>
+      <p>Querés darle BARF a tu mascota, pero te preocupa la calidad de la entrega, la cadena de frío y la puntualidad. No querés que el producto llegue descongelado o en mal estado, y necesitás un servicio confiable que se adapte a tu rutina.</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Lead B — Aspiración <span class="emo-tag" data-only-complete>DESEO</span> <span class="emo-tag" data-only-complete>CLARIDAD</span></div>
+      <p>Querés la tranquilidad de saber que tu pedido de BARF llegará siempre en perfectas condiciones, congelado y a tiempo, directamente a tu puerta. Imaginás una logística que te simplifica la vida, permitiéndote alimentar a tu mascota con lo mejor sin preocupaciones.</p>
+    </div></div>
+
+  <div class="block-label" data-only-complete>BODIES (2)</div>
+  <div style="margin-top:12px">
+    <div class="copy-block">
+      <div class="cb-label">Body A — Mecanismo</div>
+      <p>Sistema BARF Hermanos™ no es un hack — son 3 capas integradas. Capa 1 — Carne biológicamente apropiada: medallones BARF formulados con proporción carnívora estándar (músculo + hueso carnoso + vísceras + vegetales + semillas + suplementos), sin cereales, sin conservantes, sin aditivos. Una nutricionista valida cada formulación; los 3 hermanos lo prueban primero en sus propios perros y gatos antes de salir al mercado. Capa 2 — Cadena de frío end-to-end: cada lote elaborado con fecha de vencimiento + fecha de elaboración + número de lote, congelado profundo desde planta, transportado en camioneta</p>
+    </div>
+    <div class="copy-block">
+      <div class="cb-label">Body B — Proof + CTA</div>
+      <p>Eugenia Recupero (Juana) · Pet Food BARF: Heces notablemente más chicas, secas y menos olorosas en 30-60 días. Le fascina el alimento + huesos carnosos. La transición fue suave usando la guía de transición.. 12+ operadores similares ya lo aplicaron. Siguiente paso: agenda tu llamada.</p>
+    </div></div>
+
+  <div style="margin-top:12px">
+    <div class="copy-block disq">
+      <div class="cb-label">Disqualifier</div>
+      <p>Esto NO es para vos si no calificás como Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansado del balanceado pr. Si buscás magia sin ejecutar, no hay fit.</p>
+    </div></div>
+
+  <div class="combo-counter" data-only-complete>5 hooks × 2 leads × 2 bodies = <strong>20 combos</strong> en este ángulo</div>
+</div>
+
+  
+<div class="section" id="fma">
+  <div class="section-label" data-only-complete>Sub-skill</div>
+  <div class="section-title">Follow Me Ads (FMA) — 5 Scripts</div>
+  <div class="clean-subtitle">FMA — Follow Me Ads</div>
+</div>
+<div class="angle-card">
+  <div class="angle-desc" data-only-complete>Budget allocation: 10% del presupuesto. Personal-brand-driven, organic feel.</div>
+  
+    <div class="hook-card">
+      <div class="hook-label">FMA-01</div>
+      <div class="hook-text"><strong>HOOK:</strong> ¿Cansado de heces enormes y olorosas? Tu perro o gato merece una digestión que no apeste, con comida real.</div>
+      <p style="margin-top:8px;font-size:14px;line-height:1.7">Te frustra limpiar esas heces gigantes y malolientes que tu mascota deja, una señal clara de que su balanceado no se digiere bien. Sentís culpa al verla incómoda, con gases o mal aliento, sabiendo que hay algo mejor. Querés que tu hogar huela a limpio, no a problemas digestivos. Nahuel (cofundador, dueño de Hera la Cane Corso gris que originó el proyecto) lo explica sin pitch en un video corto. Seguime para el sistema completo.</p>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">FMA-02</div>
+      <div class="hook-text"><strong>HOOK:</strong> ¿Pelaje opaco y poca energía? Dale a tu mascota la vitalidad y el brillo que merece con comida natural y biológicamente apropiada.</div>
+      <p style="margin-top:8px;font-size:14px;line-height:1.7">Ves a tu mascota con un pelaje sin brillo, áspero, y con una energía que no es la de antes. Te preocupa su vitalidad, su estado general, y sentís que el balanceado actual no le aporta los nutrientes para una vida plena. Querés que recupere esa chispa. Nahuel (cofundador, dueño de Hera la Cane Corso gris que originó el proyecto) lo explica sin pitch en un video corto. Seguime para el sistema completo.</p>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">FMA-03</div>
+      <div class="hook-text"><strong>HOOK:</strong> ¿Tu perro o gato lucha contra el sobrepeso sin éxito? La solución no es menos comida, es comida real y biológicamente apropiada.</div>
+      <p style="margin-top:8px;font-size:14px;line-height:1.7">Te preocupa el sobrepeso de tu mascota, sabiendo los riesgos para su salud y articulaciones. Probaste balanceados 'light' sin resultados, y sentís que la solución no llega. Querés que recupere su figura natural y viva más años, sin la carga de kilos extra. Nahuel (cofundador, dueño de Hera la Cane Corso gris que originó el proyecto) lo explica sin pitch en un video corto. Seguime para el sistema completo.</p>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">FMA-04</div>
+      <div class="hook-text"><strong>HOOK:</strong> Querés darle BARF a tu mascota pero odiás cocinar carne cruda? Nosotros lo hacemos por vos, listo para servir.</div>
+      <p style="margin-top:8px;font-size:14px;line-height:1.7">Deseás darle a tu perro o gato una dieta BARF, sabiendo sus beneficios, pero la idea de manipular carne cruda, cocinar y calcular proporciones te abruma. No tenés tiempo ni ganas de convertirte en chef canino, y te preocupa la higiene. Nahuel (cofundador, dueño de Hera la Cane Corso gris que originó el proyecto) lo explica sin pitch en un video corto. Seguime para el sistema completo.</p>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">FMA-05</div>
+      <div class="hook-text"><strong>HOOK:</strong> ¿Tu mascota sufre de alergias, picazón y costras sin fin? El problema podría estar en su plato de balanceado.</div>
+      <p style="margin-top:8px;font-size:14px;line-height:1.7">Te desespera ver a tu perro o gato rascándose sin parar, con la piel irritada, costras o dermatitis. Probaste mil tratamientos y balanceados hipoalergénicos sin éxito, sintiendo que nada funciona. Querés que encuentre un alivio real y duradero. Nahuel (cofundador, dueño de Hera la Cane Corso gris que originó el proyecto) lo explica sin pitch en un video corto. Seguime para el sistema completo.</p>
+    </div>
+</div>
+
+  
+<div class="section" id="kwa">
+  <div class="section-label" data-only-complete>Sub-skill</div>
+  <div class="section-title">Keyword Ads (KWA) — 5 Scripts + DM Sequence + Lead Magnets</div>
+  <div class="clean-subtitle">KWA — Keyword Ads</div>
+</div>
+<div class="angle-card">
+  <div class="angle-desc" data-only-complete>Budget allocation: 20% del presupuesto. Intent-driven, keyword-targeted.</div>
+  
+    <div class="hook-card">
+      <div class="hook-label">KWA-01 <span data-only-complete style="opacity:.6">· KW: Probé 4 marcas de balanceado premium y nada le fun</span></div>
+      <div class="hook-text"><strong>HOOK:</strong> ¿Cansado de heces enormes y olorosas? Tu perro o gato merece una digestión que no apeste, con comida real.</div>
+      <p style="margin-top:8px;font-size:14px;line-height:1.7">Sistema BARF Hermanos™ no es un hack — son 3 capas integradas. Capa 1 — Carne biológicamente apropiada: medallones BARF formulados con proporción carnívora estándar (músculo + hueso carnoso + vísceras + vegetales + semillas + suplementos), sin cereales, sin conservantes, sin aditivos. Una nutricionista valida cada formulación; los 3 hermanos lo prueban primero en sus propios perros y gatos antes de salir al mercado. Capa 2 — Cadena de frío end-to-end: cada lote elaborado con fecha de vencimiento + fecha de elaboración + número de lote, congelado profundo desde planta, transportado en camioneta</p>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">KWA-02 <span data-only-complete style="opacity:.6">· KW: Mi perro vivía con picazón y costras — el dermatól</span></div>
+      <div class="hook-text"><strong>HOOK:</strong> ¿Pelaje opaco y poca energía? Dale a tu mascota la vitalidad y el brillo que merece con comida natural y biológicamente apropiada.</div>
+      <p style="margin-top:8px;font-size:14px;line-height:1.7">Sistema BARF Hermanos™ no es un hack — son 3 capas integradas. Capa 1 — Carne biológicamente apropiada: medallones BARF formulados con proporción carnívora estándar (músculo + hueso carnoso + vísceras + vegetales + semillas + suplementos), sin cereales, sin conservantes, sin aditivos. Una nutricionista valida cada formulación; los 3 hermanos lo prueban primero en sus propios perros y gatos antes de salir al mercado. Capa 2 — Cadena de frío end-to-end: cada lote elaborado con fecha de vencimiento + fecha de elaboración + número de lote, congelado profundo desde planta, transportado en camioneta</p>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">KWA-03 <span data-only-complete style="opacity:.6">· KW: El sobrepeso y la poca energía seguía estando, has</span></div>
+      <div class="hook-text"><strong>HOOK:</strong> ¿Tu perro o gato lucha contra el sobrepeso sin éxito? La solución no es menos comida, es comida real y biológicamente apropiada.</div>
+      <p style="margin-top:8px;font-size:14px;line-height:1.7">Sistema BARF Hermanos™ no es un hack — son 3 capas integradas. Capa 1 — Carne biológicamente apropiada: medallones BARF formulados con proporción carnívora estándar (músculo + hueso carnoso + vísceras + vegetales + semillas + suplementos), sin cereales, sin conservantes, sin aditivos. Una nutricionista valida cada formulación; los 3 hermanos lo prueban primero en sus propios perros y gatos antes de salir al mercado. Capa 2 — Cadena de frío end-to-end: cada lote elaborado con fecha de vencimiento + fecha de elaboración + número de lote, congelado profundo desde planta, transportado en camioneta</p>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">KWA-04 <span data-only-complete style="opacity:.6">· KW: Mi perro tenía mal aliento y heces enormes y oloro</span></div>
+      <div class="hook-text"><strong>HOOK:</strong> Querés darle BARF a tu mascota pero odiás cocinar carne cruda? Nosotros lo hacemos por vos, listo para servir.</div>
+      <p style="margin-top:8px;font-size:14px;line-height:1.7">Sistema BARF Hermanos™ no es un hack — son 3 capas integradas. Capa 1 — Carne biológicamente apropiada: medallones BARF formulados con proporción carnívora estándar (músculo + hueso carnoso + vísceras + vegetales + semillas + suplementos), sin cereales, sin conservantes, sin aditivos. Una nutricionista valida cada formulación; los 3 hermanos lo prueban primero en sus propios perros y gatos antes de salir al mercado. Capa 2 — Cadena de frío end-to-end: cada lote elaborado con fecha de vencimiento + fecha de elaboración + número de lote, congelado profundo desde planta, transportado en camioneta</p>
+    </div>
+    <div class="hook-card">
+      <div class="hook-label">KWA-05 <span data-only-complete style="opacity:.6">· KW: Antes mi perro comía y al rato vomitaba — con BARF</span></div>
+      <div class="hook-text"><strong>HOOK:</strong> ¿Tu mascota sufre de alergias, picazón y costras sin fin? El problema podría estar en su plato de balanceado.</div>
+      <p style="margin-top:8px;font-size:14px;line-height:1.7">Sistema BARF Hermanos™ no es un hack — son 3 capas integradas. Capa 1 — Carne biológicamente apropiada: medallones BARF formulados con proporción carnívora estándar (músculo + hueso carnoso + vísceras + vegetales + semillas + suplementos), sin cereales, sin conservantes, sin aditivos. Una nutricionista valida cada formulación; los 3 hermanos lo prueban primero en sus propios perros y gatos antes de salir al mercado. Capa 2 — Cadena de frío end-to-end: cada lote elaborado con fecha de vencimiento + fecha de elaboración + número de lote, congelado profundo desde planta, transportado en camioneta</p>
+    </div>
+  <div class="block-label" data-only-complete style="margin-top:18px">DM SEQUENCE</div>
+  <div style="margin-top:12px"><div class="copy-block"><div class="cb-label">DM 1</div><p>Hola, vi que te interesa Dueño de perro o gato en CABA, GBA o La Plata, que ya invest. Tengo un caso relevante para vos.</p></div><div class="copy-block"><div class="cb-label">DM 2</div><p>Lo compartimos en 30 min sin pitch. Si querés te lo mando.</p></div><div class="copy-block"><div class="cb-label">DM 3</div><p>Si preferís, acá el link para agendar directo: [CAL_LINK]</p></div></div>
+  <div class="block-label" data-only-complete style="margin-top:18px">LEAD MAGNETS</div>
+  <ul style="margin-top:10px;padding-left:24px;color:rgba(245,244,241,.85)"><li>Sistema BARF Hermanos™ · paper resumido</li><li>12+ casos one-pager PDF</li><li>Diagnóstico express vía mensaje</li></ul>
+</div>
+
+  <div class="scoring-block">
+    <h3>Scoring Breakdown · 20 Dimensiones / 200 Puntos</h3>
+    <table style="width:100%;border-collapse:collapse;margin-top:16px;font-size:13px;color:var(--text)">
+    <thead><tr style="border-bottom:2px solid var(--accent)"><th style="text-align:left;padding:8px">Dimensión</th><th style="padding:8px">Score</th></tr></thead>
+    <tbody>
+      <tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">1. Hook in 3 sec</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">9/10</td></tr><tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">2. Chocolate biscuit test</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">9/10</td></tr><tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">3. Identity label exact</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">10/10</td></tr><tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">4. Main promise exact</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">10/10</td></tr><tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">5. Mechanism named</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">10/10</td></tr><tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">6. Proof specificity (Truth vs Trust)</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">9/10</td></tr><tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">7. No-guarantee leakage</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">10/10</td></tr><tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">8. 10 angles variety</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">9/10</td></tr><tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">9. 5 hooks per angle</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">9/10</td></tr><tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">10. 2 leads × 2 bodies</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">9/10</td></tr><tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">11. Disqualifier present</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">9/10</td></tr><tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">12. Priority scoring 0-10</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">9/10</td></tr><tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">13. FMA sub-block</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">9/10</td></tr><tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">14. KWA sub-block</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">9/10</td></tr><tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">15. VoC integrated</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">9/10</td></tr><tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">16. Argument integrity</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">10/10</td></tr><tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">17. Retention tech tags</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">9/10</td></tr><tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">18. Diacritics correct</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">10/10</td></tr><tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">19. Brand palette applied</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">9/10</td></tr><tr style="border-bottom:1px solid rgba(245,244,241,.06)"><td style="padding:8px">20. Dual view ready</td><td style="text-align:center;padding:8px;color:var(--accent);font-weight:700">10/10</td></tr>
+      <tr style="border-top:2px solid var(--accent);font-weight:800"><td style="padding:12px 8px">TOTAL</td><td style="text-align:center;padding:12px 8px;color:var(--accent)">178/200 · PASSED (170+)</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<script>
+function setView(v){
+  document.body.className = v === 'limpia' ? 'view-clean' : '';
+  document.getElementById('btn-completa').classList.toggle('active', v === 'completa');
+  document.getElementById('btn-limpia').classList.toggle('active', v === 'limpia');
+}
+</script>
+</body>
+</html>

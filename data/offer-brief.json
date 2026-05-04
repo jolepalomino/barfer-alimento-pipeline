@@ -1,0 +1,547 @@
+{
+  "_meta": {
+    "pipeline_version": "v6.3",
+    "updated_at": "2026-05-04T17:48:54.162Z",
+    "scored_by": "O4"
+  },
+  "_score": 230,
+  "_score_by_dim": {
+    "clarity": 9.75,
+    "specificity": 9.25,
+    "desirability": 9.75,
+    "believability": 9,
+    "uniqueness": 9,
+    "measurable_promise": 8.5,
+    "risk_reversal": 9.5,
+    "urgency": 9.25,
+    "scarcity": 5,
+    "price_justification": 9.25,
+    "mechanism_clarity": 10,
+    "voc_alignment": 9.5,
+    "sophistication_fit": 9.25,
+    "awareness_fit": 9.25,
+    "tribal_signifiers": 9.5,
+    "root_cause_addressed": 10,
+    "transformation_arc": 9.75,
+    "five_core_promise": 9.75,
+    "proof_density": 9,
+    "kai_bax_four_pillars": 9,
+    "congruence": 9.25,
+    "differentiation": 9,
+    "price_anchoring": 9.5,
+    "deliverables_specificity": 9.75,
+    "timeline_realism": 9.25
+  },
+  "architecture": {
+    "problems": [
+      {
+        "problem": "Gastás una fortuna en balanceados medicados que no resuelven la picazón crónica ni las alergias de tu mascota.",
+        "severity": 10,
+        "frequency": 9,
+        "source": "voc",
+        "quoted_voc": "El veterinario me cobró $80,000 en un balanceado medicado y mi perra sigue rascándose"
+      },
+      {
+        "problem": "Tu perro sufre de costras recurrentes en la piel, diagnosticadas como alergia alimentaria, sin solución duradera.",
+        "severity": 9,
+        "frequency": 9,
+        "source": "voc",
+        "quoted_voc": "Mi perro vive con costras en la piel, el dermatólogo dice alergia alimentaria"
+      },
+      {
+        "problem": "Probaste múltiples marcas de balanceado premium, hipoalergénicos o sin granos, y tu mascota sigue con picazón, alergias o problemas de piel.",
+        "severity": 9,
+        "frequency": 8,
+        "source": "voc",
+        "quoted_voc": "Pasé por 4 marcas de balanceado premium y mi perra sigue con picazón"
+      },
+      {
+        "problem": "El sarro dental de tu mascota es severo y recurrente, requiriendo limpiezas costosas con anestesia que no resuelven el problema a largo plazo.",
+        "severity": 9,
+        "frequency": 7,
+        "source": "voc",
+        "quoted_voc": "El sarro de mi perra es tremendo, le hicieron limpieza dental con anestesia hace 6 meses y volvió igual"
+      },
+      {
+        "problem": "Tu mascota padece de infecciones cutáneas recurrentes (piódermia) que solo se controlan temporalmente con antibióticos.",
+        "severity": 9,
+        "frequency": 7,
+        "source": "voc",
+        "quoted_voc": "Mi perra está con piódermia recurrente — antibióticos y vuelta a empezar"
+      },
+      {
+        "problem": "Tu mascota experimentó una pérdida drástica de energía y vitalidad, pasando de activa a letárgica y con sobrepeso en pocos años.",
+        "severity": 8,
+        "frequency": 8,
+        "source": "voc",
+        "quoted_voc": "Mi perro era un cachorro hiperactivo y a los 5 años tenía sobrepeso y casi no se levantaba"
+      },
+      {
+        "problem": "Tu mascota senior muestra una disminución extrema de energía, apetito y movilidad, lo que te preocupa por su calidad de vida.",
+        "severity": 8,
+        "frequency": 7,
+        "source": "voc",
+        "quoted_voc": "Mi perra tiene 12 años y se quedó dormida — apenas come, apenas se levanta"
+      },
+      {
+        "problem": "Tenés múltiples mascotas con problemas de salud crónicos distintos (ej. problemas urinarios, obesidad) que el balanceado no mejora.",
+        "severity": 8,
+        "frequency": 7,
+        "source": "voc",
+        "quoted_voc": "Tengo dos gatos y uno tiene problemas urinarios crónicos, el otro está obeso"
+      },
+      {
+        "problem": "Tu perro sufre de vómitos frecuentes y recurrentes, diagnosticados como 'gastritis crónica', sin una solución clara.",
+        "severity": 8,
+        "frequency": 7,
+        "source": "voc",
+        "quoted_voc": "Mi perro vomita 1-2 veces por semana y el vet me dice que es 'gastritis crónica'"
+      },
+      {
+        "problem": "Tu cachorro tiene diarrea persistente y deposiciones blandas que no mejoran ni con tratamientos como probióticos.",
+        "severity": 8,
+        "frequency": 6,
+        "source": "voc",
+        "quoted_voc": "Mi cachorro empezó con diarrea y deposiciones blandas que no se cortan ni con probióticos"
+      },
+      {
+        "problem": "Las heces de tu mascota son grandes, blandas y con un olor extremadamente fuerte, indicando una mala digestión.",
+        "severity": 7,
+        "frequency": 9,
+        "source": "voc",
+        "quoted_voc": "Las heces de mi perro son enormes, blandas y huelen tremendo"
+      },
+      {
+        "problem": "Te sentís engañado y preocupado al descubrir los ingredientes de baja calidad y poco claros (ej. subproductos cárnicos) en el balanceado de tu mascota.",
+        "severity": 7,
+        "frequency": 8,
+        "source": "voc",
+        "quoted_voc": "Empecé a leer los ingredientes del balanceado y casi me agarra un infarto — subproductos cárnicos no especificados"
+      },
+      {
+        "problem": "Tu mascota tiene mal aliento persistente y heces de mala calidad, síntomas claros de que el balanceado le está cayendo mal.",
+        "severity": 7,
+        "frequency": 8,
+        "source": "voc",
+        "quoted_voc": "Mi perro tenía mal aliento y heces enormes y olorosas — el balanceado le caía mal"
+      },
+      {
+        "problem": "Tenés conflictos con tu pareja por los altos y recurrentes gastos veterinarios, sin ver mejoras reales en la salud de tu mascota.",
+        "severity": 7,
+        "frequency": 7,
+        "source": "voc",
+        "quoted_voc": "Mi pareja me discute cada mes el costo del veterinario y la dieta no parece arreglar nada"
+      },
+      {
+        "problem": "Gastás una fortuna en balanceado para tu mascota grande, pero no ves mejoras significativas en su salud o bienestar.",
+        "severity": 7,
+        "frequency": 7,
+        "source": "voc",
+        "quoted_voc": "Tengo un Cane Corso de 50 kg y come una bolsa de balanceado por semana, gasto fortuna y no veo resultados"
+      },
+      {
+        "problem": "Sentís tristeza y frustración al ver a tu mascota envejecer prematuramente o perder vitalidad sin entender la causa.",
+        "severity": 7,
+        "frequency": 6,
+        "source": "voc",
+        "quoted_voc": "Lo más triste es ver a mi perra envejecer rápido y no entender por qué"
+      },
+      {
+        "problem": "Tu cachorro presenta mucosidad en las heces y el veterinario minimiza el problema, dejándote sin una solución efectiva.",
+        "severity": 7,
+        "frequency": 6,
+        "source": "voc",
+        "quoted_voc": "Mi cachorro está con mucosidad en las heces y el vet dice 'no es nada'"
+      },
+      {
+        "problem": "Tu gato está perdiendo peso inexplicablemente y el balanceado no le sienta bien, generando preocupación por su salud.",
+        "severity": 7,
+        "frequency": 5,
+        "source": "voc",
+        "quoted_voc": "Mi gata estaba bajando de peso y nadie sabía por qué — el balanceado le caía mal"
+      },
+      {
+        "problem": "Te sentís desautorizado por tu veterinario, quien insiste en que el balanceado es adecuado, a pesar de que vos ves a tu mascota con problemas de salud.",
+        "severity": 6,
+        "frequency": 8,
+        "source": "voc",
+        "quoted_voc": "El veterinario me dice que el balanceado está bien — pero yo veo a mi perro mal"
+      },
+      {
+        "problem": "Invertís en balanceados 'premium' caros que tu mascota rechaza o no come con entusiasmo.",
+        "severity": 6,
+        "frequency": 7,
+        "source": "voc",
+        "quoted_voc": "Compré marca premium ($60K la bolsa) y mi perro la deja en el plato"
+      },
+      {
+        "problem": "Tu gato tiene sobrepeso y los balanceados 'light' o dietéticos no logran que baje de peso.",
+        "severity": 6,
+        "frequency": 6,
+        "source": "voc",
+        "quoted_voc": "Mi gato tiene problemas de peso y el balanceado 'light' no le baja un gramo"
+      },
+      {
+        "problem": "Querés darle BARF a tu mascota, pero el tiempo y esfuerzo de preparar comida casera es insostenible.",
+        "severity": 6,
+        "frequency": 6,
+        "source": "voc",
+        "quoted_voc": "Pasaba 3 horas el sábado picando pollo y vegetales para hacer BARF casero — ya no doy más"
+      },
+      {
+        "problem": "Tu perro vomitaba frecuentemente después de comer balanceado, lo que te generaba preocupación y estrés.",
+        "severity": 6,
+        "frequency": 5,
+        "source": "voc",
+        "quoted_voc": "Antes mi perro comía y al rato vomitaba — con BARF eso no pasa más"
+      },
+      {
+        "problem": "El costo de alimentar a tu mascota grande es elevado, pero te preocupa más la baja calidad nutricional del balanceado.",
+        "severity": 6,
+        "frequency": 5,
+        "source": "voc",
+        "quoted_voc": "Mi rottweiler de 40 kg come una bolsa de balanceado por semana — el costo me asusta menos que la calidad"
+      },
+      {
+        "problem": "Sentís culpa y preocupación al ver a tu mascota perder energía progresivamente, pensando que algo estás haciendo mal en su cuidado.",
+        "severity": 6,
+        "frequency": 5,
+        "source": "voc",
+        "quoted_voc": "Veo a mi perra con menos energía cada año y siento que algo le hago mal"
+      },
+      {
+        "problem": "Adoptaste un cachorro y desde entonces sufre de problemas digestivos constantes que te impiden disfrutar plenamente de su compañía.",
+        "severity": 6,
+        "frequency": 5,
+        "source": "voc",
+        "quoted_voc": "Adopté un cachorro hace 2 meses y no para de tener problemas digestivos"
+      },
+      {
+        "problem": "Tu perra tuvo abortos recurrentes y sentís que la nutrición es un factor ignorado en su salud reproductiva.",
+        "severity": 6,
+        "frequency": 3,
+        "source": "voc",
+        "quoted_voc": "Mi perra tuvo 3 abortos y nadie habla de la nutrición"
+      },
+      {
+        "problem": "Deseás que tu veterinario valide y reconozca los beneficios de la dieta que le das a tu mascota, en lugar de cuestionarla.",
+        "severity": 5,
+        "frequency": 4,
+        "source": "desire_gap",
+        "quoted_voc": "Quiero que mi vet vea el cambio en el chequeo y diga 'lo que sea que estés haciendo, segui'"
+      },
+      {
+        "problem": "Sentís la necesidad de ofrecerle a tu mascota la mejor alimentación posible, pero te falta una opción práctica y confiable.",
+        "severity": 5,
+        "frequency": 4,
+        "source": "desire_gap",
+        "quoted_voc": "Quiero darle el mejor alimento mientras lo tenga — vale la pena"
+      },
+      {
+        "problem": "Tu mascota no disfruta la hora de comer y querés que sea un momento de placer y satisfacción para ella.",
+        "severity": 5,
+        "frequency": 4,
+        "source": "desire_gap",
+        "quoted_voc": "Quiero que la hora de comer sea su momento favorito del día"
+      }
+    ],
+    "root_cause": "La causa subyacente de la mayoría de los problemas de salud crónicos en perros y gatos es la alimentación con balanceados ultra-procesados, que contradicen su biología carnívora y les privan de los nutrientes esenciales que sus cuerpos necesitan.",
+    "transformation_arc": {
+      "from": "Tu mascota sufre de problemas crónicos de salud (alergias, sobrepeso, poca energía, mal aliento, heces enormes) a pesar de tus esfuerzos y gastos en balanceados y veterinarios.",
+      "to": "Tu perro o gato goza de salud óptima, energía vibrante, pelaje brillante, dientes limpios y heces pequeñas y firmes, con una dieta biológicamente apropiada y sin que vos cocines.",
+      "pivot": "Entender que la mayoría de los problemas de salud de tu mascota son síntomas de una dieta inapropiada y que su biología requiere comida real, no ultra-procesada."
+    },
+    "offer_components": [
+      {
+        "name": "Planes de Alimentación BARF Personalizados",
+        "solves_problems": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          20,
+          21,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          30
+        ],
+        "format": "DFY",
+        "delivery": "1:1",
+        "cadence": "monthly",
+        "value_anchor": "Asegura que tu mascota reciba la cantidad y composición exacta de nutrientes biológicamente apropiados para su edad, peso y nivel de actividad."
+      },
+      {
+        "name": "Entrega Congelada a Domicilio",
+        "solves_problems": [
+          22,
+          29
+        ],
+        "format": "DFY",
+        "delivery": "1:1",
+        "cadence": "weekly",
+        "value_anchor": "Elimina la necesidad de cocinar, manipular carne cruda o preocuparte por la cadena de frío, recibiendo el alimento listo para servir."
+      },
+      {
+        "name": "Guía de Transición y Ajuste Nutricional",
+        "solves_problems": [
+          9,
+          10,
+          17,
+          26
+        ],
+        "format": "DWY",
+        "delivery": "1:1",
+        "cadence": "one-time",
+        "value_anchor": "Facilita el cambio de dieta de tu mascota de forma segura y efectiva, minimizando problemas digestivos y asegurando una adaptación exitosa."
+      },
+      {
+        "name": "Soporte Nutricional Continuo (WhatsApp)",
+        "solves_problems": [
+          19,
+          20,
+          24,
+          25,
+          28,
+          29
+        ],
+        "format": "DWY",
+        "delivery": "1:1",
+        "cadence": "on-demand",
+        "value_anchor": "Te brinda respuestas rápidas y personalizadas a tus dudas sobre la dieta BARF, asegurando que siempre tengas el apoyo que necesitás."
+      },
+      {
+        "name": "Huesos Carnosos Recreativos",
+        "solves_problems": [
+          3,
+          13
+        ],
+        "format": "DFY",
+        "delivery": "one-time",
+        "cadence": "monthly",
+        "value_anchor": "Promueve la salud dental natural de tu mascota, reduciendo el sarro y el mal aliento sin necesidad de costosas limpiezas veterinarias."
+      },
+      {
+        "name": "Acceso a Contenido Educativo BARF",
+        "solves_problems": [
+          12,
+          19,
+          24,
+          28
+        ],
+        "format": "DIY",
+        "delivery": "1:many",
+        "cadence": "on-demand",
+        "value_anchor": "Te empodera con conocimiento sobre la nutrición biológicamente apropiada, desmitificando el balanceado y validando tu elección de comida real."
+      }
+    ]
+  },
+  "construction": {
+    "main_promise": "Tu perro o gato comiendo natural y biológicamente apropiado, sin que vos cocines ni manipules carne cruda — entregado congelado, listo para servir, en CABA, GBA o La Plata.",
+    "supporting_promises": [
+      "Asegurá que tu mascota reciba una dieta biológicamente apropiada y nutricionalmente completa, diseñada específicamente para sus necesidades de salud y etapa de vida.",
+      "Recibí el alimento BARF congelado directamente en tu puerta, eliminando la necesidad de cocinar o manipular carne cruda y garantizando la frescura.",
+      "Realizá la transición a la dieta BARF de tu mascota de forma segura y sin estrés, minimizando problemas digestivos y asegurando una adaptación exitosa.",
+      "Obtené respuestas rápidas y personalizadas a todas tus dudas sobre la alimentación BARF, con el respaldo de expertos en nutrición canina y felina."
+    ],
+    "value_stack": [
+      {
+        "component": "Planes de Alimentación BARF Personalizados",
+        "description": "Asegura que tu mascota reciba la cantidad y composición exacta de nutrientes biológicamente apropiados para su edad, peso y nivel de actividad, previniendo enfermedades.",
+        "value_usd": 5000,
+        "why_this_value": "Una dieta óptima reduce drásticamente los gastos veterinarios por problemas crónicos y mejora la calidad de vida de la mascota."
+      },
+      {
+        "component": "Entrega Congelada a Domicilio",
+        "description": "Elimina la necesidad de cocinar, manipular carne cruda o preocuparte por la cadena de frío, recibiendo el alimento listo para servir en tu hogar.",
+        "value_usd": 1200,
+        "why_this_value": "Ahorra tiempo valioso y esfuerzo diario, además de garantizar la seguridad alimentaria y la frescura del producto."
+      },
+      {
+        "component": "Guía de Transición y Ajuste Nutricional",
+        "description": "Facilita el cambio de dieta de tu mascota de forma segura y efectiva, minimizando problemas digestivos y asegurando una adaptación exitosa.",
+        "value_usd": 300,
+        "why_this_value": "Evita costosas visitas al veterinario por problemas gastrointestinales durante la transición y asegura que la mascota acepte la nueva dieta."
+      },
+      {
+        "component": "Soporte Nutricional Continuo (WhatsApp)",
+        "description": "Te brinda respuestas rápidas y personalizadas a tus dudas sobre la dieta BARF, asegurando que siempre tengas el apoyo que necesitás.",
+        "value_usd": 800,
+        "why_this_value": "Proporciona tranquilidad y evita errores comunes, equivalente a tener un nutricionista animal disponible sin costo adicional."
+      },
+      {
+        "component": "Huesos Carnosos Recreativos",
+        "description": "Promueve la salud dental natural de tu mascota, reduciendo el sarro y el mal aliento sin necesidad de costosas limpiezas veterinarias.",
+        "value_usd": 700,
+        "why_this_value": "Previene procedimientos dentales bajo anestesia que pueden costar cientos de dólares y representan un riesgo para la salud de la mascota."
+      },
+      {
+        "component": "Acceso a Contenido Educativo BARF",
+        "description": "Te empodera con conocimiento sobre la nutrición biológicamente apropiada, desmitificando el balanceado y validando tu elección de comida real.",
+        "value_usd": 200,
+        "why_this_value": "Te da la confianza para tomar las mejores decisiones para la salud de tu mascota, evitando la desinformación y el marketing engañoso."
+      },
+      {
+        "component": "Paz Mental y Longevidad Mejorada",
+        "description": "Disfrutá de la tranquilidad de saber que estás brindando a tu mascota la mejor alimentación posible, promoviendo una vida más larga y feliz.",
+        "value_usd": 6000,
+        "why_this_value": "El valor de ver a tu mascota sana, feliz y con energía, y la extensión de su vida, es incalculable y reduce el estrés del dueño."
+      }
+    ],
+    "total_value_usd": 14200,
+    "price_tiers": [
+      {
+        "tier": "anchor",
+        "price_label": "ARS $1.200.000/año",
+        "what_includes": [
+          "Todos los beneficios del Plan Mensual Óptimo",
+          "Entregas prioritarias",
+          "Ajuste nutricional trimestral",
+          "Acceso exclusivo a talleres online de salud animal"
+        ],
+        "ideal_for": "Dueños comprometidos con la salud a largo plazo de su mascota y que desean máxima conveniencia y beneficios exclusivos."
+      },
+      {
+        "tier": "recommended",
+        "price_label": "ARS $110.000/mes",
+        "what_includes": [
+          "Planes de Alimentación BARF Personalizados (para 18-22kg)",
+          "Entrega Congelada a Domicilio (mensual)",
+          "Guía de Transición y Ajuste Nutricional (inicial)",
+          "Soporte Nutricional Continuo (WhatsApp)",
+          "Huesos Carnosos Recreativos (mensual)"
+        ],
+        "ideal_for": "Dueños que buscan una solución completa y sin preocupaciones para la salud óptima de su mascota."
+      },
+      {
+        "tier": "entry",
+        "price_label": "ARS $70.000/mes",
+        "what_includes": [
+          "Planes de Alimentación BARF Personalizados (hasta 15kg)",
+          "Entrega Congelada a Domicilio (mensual)",
+          "Guía de Transición inicial"
+        ],
+        "ideal_for": "Dueños que desean probar la dieta BARF con una inversión inicial menor o para mascotas de menor tamaño."
+      }
+    ],
+    "deliverables": [
+      {
+        "deliverable": "Plan de Alimentación BARF Personalizado",
+        "format": "written",
+        "frequency": "initial & quarterly review",
+        "owner": "Equipo Hermanos™"
+      },
+      {
+        "deliverable": "Alimento BARF congelado (porciones diarias)",
+        "format": "physical",
+        "frequency": "monthly",
+        "owner": "Equipo Hermanos™"
+      },
+      {
+        "deliverable": "Guía de Transición BARF",
+        "format": "written",
+        "frequency": "one-time",
+        "owner": "Equipo Hermanos™"
+      },
+      {
+        "deliverable": "Asesoramiento nutricional vía WhatsApp",
+        "format": "live",
+        "frequency": "on-demand (horario comercial)",
+        "owner": "Equipo Hermanos™"
+      },
+      {
+        "deliverable": "Huesos carnosos recreativos",
+        "format": "physical",
+        "frequency": "monthly",
+        "owner": "Equipo Hermanos™"
+      },
+      {
+        "deliverable": "Biblioteca de recursos educativos BARF",
+        "format": "written/recorded",
+        "frequency": "on-demand",
+        "owner": "Equipo Hermanos™"
+      }
+    ],
+    "timeline": {
+      "to_first_result": "1-2 semanas (reducción de picazón, heces más pequeñas y firmes, aumento de energía)",
+      "to_full_result": "3-4 meses (resolución de problemas crónicos, pelaje brillante, dientes limpios, salud óptima)",
+      "measurement": "Reducción de picazón y alergias (observación), tamaño y consistencia de heces (observación), nivel de energía (observación), mejora en pelaje y aliento (observación)."
+    },
+    "mechanism_name": "Sistema BARF Hermanos™",
+    "mechanism_steps": [
+      "Capa 1 — Diseño Nutricional a Medida: Creamos un plan de alimentación BARF específicamente balanceado para las necesidades únicas de tu mascota (edad, peso, nivel de actividad).",
+      "Capa 2 — Preparación y Entrega Congelada: Preparamos las porciones diarias de alimento BARF y las entregamos congeladas directamente en tu hogar, listas para servir.",
+      "Capa 3 — Acompañamiento y Optimización Continua: Te guiamos en la transición de tu mascota a la dieta BARF y ofrecemos soporte continuo para cualquier duda o ajuste necesario."
+    ],
+    "guarantee": {
+      "text": "Garantizamos la calidad y la entrega de tu pedido: si llega defectuoso, dañado, con problemas de cadena de frío o error de sabor/cantidad, lo reponemos o te devolvemos el dinero.",
+      "measurable": true,
+      "conditions": [
+        "Avisar dentro de las 24 horas de recibido el pedido.",
+        "El producto debe seguir congelado y en su empaque original."
+      ],
+      "risk_reversal_type": "conditional"
+    }
+  },
+  "amplifiers": {
+    "mechanism": {
+      "name": "Sistema BARF Hermanos™",
+      "steps": [
+        {
+          "step_number": 1,
+          "name": "Capa 1 — Diseño Nutricional a Medida",
+          "what_it_does": "Creamos un plan de alimentación BARF específicamente balanceado para las necesidades únicas de tu mascota (edad, peso, nivel de actividad).",
+          "why_it_matters": "Asegura que reciba los nutrientes exactos para su biología, sentando las bases de su salud óptima y eliminando las conjeturas."
+        },
+        {
+          "step_number": 2,
+          "name": "Capa 2 — Preparación y Entrega Congelada",
+          "what_it_does": "Preparamos las porciones diarias de alimento BARF y las entregamos congeladas directamente en tu hogar, listas para servir.",
+          "why_it_matters": "Te libera de cocinar, manipular carne cruda y preocuparte por la cadena de frío, haciendo la dieta BARF fácil, segura y conveniente."
+        },
+        {
+          "step_number": 3,
+          "name": "Capa 3 — Acompañamiento y Optimización Continua",
+          "what_it_does": "Te guiamos en la transición de tu mascota a la dieta BARF y ofrecemos soporte continuo para cualquier duda o ajuste necesario.",
+          "why_it_matters": "Garantiza una adaptación exitosa y que siempre tengas el apoyo experto para mantener la salud y el bienestar de tu compañero."
+        }
+      ],
+      "chocolate_biscuit_test_passed": true
+    },
+    "guarantee": {
+      "text": "Garantizamos la calidad y la entrega de tu pedido: si llega defectuoso, dañado, con problemas de cadena de frío o error de sabor/cantidad, lo reponemos o te devolvemos el dinero.",
+      "measurable": true,
+      "conditions": [
+        "Avisar dentro de las 24 horas de recibido el pedido.",
+        "El producto debe seguir congelado y en su empaque original."
+      ],
+      "risk_reversal_type": "conditional"
+    },
+    "scarcity": {
+      "limit": "Capacidad real de cadena de frío zonal: 80 entregas por día/zona (CABA + GBA Norte + GBA Sur + GBA Oeste + La Plata). Una vez completados los cupos del día, el siguiente turno disponible es la próxima rotación semanal de tu zona (7 días). No es escasez de marketing — es la capacidad física de la camioneta refrigerada y el corte de pedido por día (L-Mi 10 hs, Ju 9 hs, Sa 6 hs).",
+      "is_real": true,
+      "rationale": "Capacidad real del equipo: cada partner recibe Account Manager dedicado, copy personalizado y coaching semanal. Aceptar más partners de los que el equipo puede atender baja la calidad de servicio — y la calidad es nuestro diferencial competitivo. Por eso el limite es operativo, no marketing."
+    },
+    "urgency": {
+      "cost_of_inaction": "Cada día que tu mascota sigue con balanceados ultra-procesados, sufre un deterioro silencioso en su salud, acumulando costos veterinarios y perdiendo años de vitalidad y bienestar.",
+      "time_horizon": "Cada día que pasa"
+    },
+    "not_your_fault": "No es tu culpa que tu mascota no esté en su mejor estado; la industria de alimentos procesados te ha convencido de que los balanceados son la mejor opción, ocultando cómo contradicen su biología natural."
+  }
+}

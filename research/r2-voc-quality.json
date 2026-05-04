@@ -1,0 +1,125 @@
+{
+  "_meta": {
+    "stage": "R2-quality",
+    "slug": "barfer-alimento",
+    "generated_at": "2026-05-04T17:44:19.352Z",
+    "scorer": "ensemble",
+    "models": [
+      "gemini",
+      "gpt"
+    ],
+    "confidence": "HIGH",
+    "agreement": 0.94
+  },
+  "score": 65.5,
+  "max": 70,
+  "score_per_dim_avg": 9.36,
+  "breakdown": [
+    {
+      "id": "authenticity",
+      "name": "Authenticity",
+      "score": 9.75,
+      "stddev": 0.25,
+      "agreement": 0.974,
+      "per_model_scores": [
+        9.5,
+        10
+      ],
+      "rationales": [
+        "The phrases are rich with specific details, colloquialisms, and genuine expressions of frustration and desire, strongly indicating real-world avatar voices rather than AI platitudes.",
+        "The phrases reflect genuine frustrations and desires of pet owners, showcasing real-life scenarios."
+      ]
+    },
+    {
+      "id": "first_person",
+      "name": "First Person",
+      "score": 10,
+      "stddev": 0,
+      "agreement": 1,
+      "per_model_scores": [
+        10,
+        10
+      ],
+      "rationales": [
+        "Nearly all phrases consistently use first-person pronouns and possessives like \"mi\", \"me\", \"yo\", and \"soy\", demonstrating strong first-person ownership.",
+        "All phrases consistently use first-person language such as 'yo', 'me', and 'siento'."
+      ]
+    },
+    {
+      "id": "specificity",
+      "name": "Specificity",
+      "score": 9.5,
+      "stddev": 0.5,
+      "agreement": 0.947,
+      "per_model_scores": [
+        10,
+        9
+      ],
+      "rationales": [
+        "The content is exceptionally specific, featuring numerous concrete details such as monetary amounts, pet ages, specific conditions, brand types, and quantities, avoiding any vague language.",
+        "Many phrases include specific details like costs, ages, and medical conditions, though a few could be slightly more detailed."
+      ]
+    },
+    {
+      "id": "emotional_intensity",
+      "name": "Emotional Intensity",
+      "score": 10,
+      "stddev": 0,
+      "agreement": 1,
+      "per_model_scores": [
+        10,
+        10
+      ],
+      "rationales": [
+        "The phrases consistently convey strong emotional charges, ranging from deep pain and frustration (\"casi me agarra un infarto\", \"no doy más\") to clear desires and fears, making them highly impactful.",
+        "The phrases convey strong emotions, including pain, frustration, and hope, effectively capturing the emotional state of the speakers."
+      ]
+    },
+    {
+      "id": "category_distribution",
+      "name": "Category Distribution",
+      "score": 8.25,
+      "stddev": 0.75,
+      "agreement": 0.909,
+      "per_model_scores": [
+        7.5,
+        9
+      ],
+      "rationales": [
+        "While all five categories are represented with strong examples, the distribution is somewhat imbalanced, with a significantly higher number of \"pain\" phrases compared to the other categories.",
+        "There is a strong representation across categories, with a slight overemphasis on pain, but still a good mix overall."
+      ]
+    },
+    {
+      "id": "no_paraphrase",
+      "name": "No Paraphrase",
+      "score": 8,
+      "stddev": 2,
+      "agreement": 0.75,
+      "per_model_scores": [
+        6,
+        10
+      ],
+      "rationales": [
+        "Several phrases, such as those regarding \"alergia alimentaria,\" \"casi me agarra un infarto,\" and \"4 marcas de balanceado premium,\" appear to be slight rephrasings or very similar versions of the same core sentiment, indicating some lack of raw, distinct wording.",
+        "The phrases maintain their raw wording without any paraphrasing or cleaning up."
+      ]
+    },
+    {
+      "id": "spanish_native",
+      "name": "Spanish Native",
+      "score": 10,
+      "stddev": 0,
+      "agreement": 1,
+      "per_model_scores": [
+        10,
+        10
+      ],
+      "rationales": [
+        "The phrases consistently use native LatAm Spanish, including appropriate voseo (\"seguí\") and common colloquialisms, with correct diacritics throughout.",
+        "The phrases are written in native Latin American Spanish, using correct voseo and diacritics."
+      ]
+    }
+  ],
+  "violations": []
+}

@@ -1,0 +1,2525 @@
+{
+  "_meta": {
+    "slug": "barfer-alimento",
+    "version": "1.0",
+    "last_updated": "2026-05-04T17:36:14.713Z",
+    "generator_sha": "af852ea1d5f2e4f04289ca1677b79be8c16f2fdd",
+    "audit_score": 9.63,
+    "gate_status": "FAILED",
+    "audit_floor": 8,
+    "audit_10_coverage_pct": 79,
+    "last_audit": "2026-05-04T17:42:04.712Z"
+  },
+  "01_identity": {
+    "name": "Barfer Alimento",
+    "brand": "Barfer Alimento — Comida BARF para perros y gatos",
+    "founders": [
+      "Nahuel (cofundador, dueño de Hera la Cane Corso gris que originó el proyecto)",
+      "Hermano 2 (no nombrado públicamente)",
+      "Hermano 3 (no nombrado públicamente)"
+    ],
+    "location": "CABA + GBA + La Plata, Argentina",
+    "founded_year": "2020 (durante la pandemia)",
+    "legal_entity": "Barfer Alimento — Comida Natural BARF para Perros y Gatos",
+    "one_liner": "Medallones BARF crudos congelados — alimentación biológicamente apropiada para perros y gatos, entregada congelada hasta tu puerta en CABA, GBA y La Plata.",
+    "tagline": "",
+    "credentials": [
+      "Operando desde 2020 (5+ años en el mercado argentino)",
+      "Negocio familiar de 3 hermanos — fundado tras transformar la salud de sus propias mascotas con BARF",
+      "Cobertura logística refrigerada: CABA + GBA Norte/Sur/Oeste + La Plata",
+      "Envío directo el mismo día (moto/auto) en CABA y zona sur seleccionada",
+      "Camioneta refrigerada con calendario semanal por zona (lunes a sábado, días asignados por barrio)",
+      "Calculadora de raciones online (peso + edad + especie → recomendación gramos/día)",
+      "Catálogo: medallones de pollo, carne, mix proteínas, huesos carnosos, complementos, opciones para perros y gatos cachorros + adultos",
+      "Conservación: 6 meses en freezer, 48 hs en heladera",
+      "Política de cambio: 24 hs desde recepción si llega defectuoso/dañado/error de sabor",
+      "Pago: efectivo (10% off), Mercado Pago, transferencia bancaria",
+      "Presencia: web + IG @barfer_alimento + TikTok @barferalimento + Facebook + Rappi (medallones huesos carnosos pollo 5kg)"
+    ],
+    "_score": 9
+  },
+  "02_avatar": {
+    "umbrella": "Dueño/a de perro o gato en CABA, GBA o La Plata, 28-55 años, clase media a media-alta, que ya investigó BARF (vio el documental, leyó IG de veterinarios holísticos, escuchó a un amigo o veterinario), está cansado del balanceado procesado porque su mascota tiene problemas (sobrepeso, alergias, mal aliento, heces grandes, poca energía, pelaje opaco), y quiere darle comida real biológicamente apropiada sin tener que cocinar ni manipular carne cruda él mismo. Busca proveedor confiable que entregue congelado a su puerta.",
+    "sub_avatars": [
+      {
+        "name": "El recién adoptado",
+        "description": "Dueño/a de cachorro recién adoptado (3-9 meses) que quiere arrancar bien desde el día 1. Investigó BARF antes de adoptar. Tipicamente mujer 30-40, primera mascota, sin trauma con balanceado pero ya con marco mental \"alimentación natural\". Trigger: rescate o adopción reciente. Decisión: quiere lo mejor desde el principio."
+      },
+      {
+        "name": "El cansado del balanceado",
+        "description": "Dueño/a de mascota adulta o senior con problema crónico (sobrepeso, alergias, dermatitis, problemas digestivos, renal, dental). Probó 3-4 balanceados premium / hipoalergénicos sin resolver. Tipicamente 35-55 años, ya gastó miles en veterinario. Trigger: cuadro clínico recurrente. Decisión: necesita una alternativa real, no otra marca."
+      },
+      {
+        "name": "El BARF veterano",
+        "description": "Dueño/a multi-mascota que ya alimenta BARF de manera artesanal o casera y busca conveniencia logística. Tipicamente 35-50 años, dueños de 2+ perros / gatos, freezer dedicado en casa. Trigger: quemado de cocinar / picar / calcular proporciones. Decisión: tercerizar la operación sin sacrificar calidad."
+      }
+    ],
+    "awareness_level": 4,
+    "sophistication_level": 4,
+    "_score": 10
+  },
+  "03_offer_dna": {
+    "sku_matrix": [
+      {
+        "sku": "Plan BARF Mensual Perro Pequeño (5kg)",
+        "target_weight_animal": "4-8kg",
+        "monthly_kg": "4-6",
+        "includes": "Medallones mix proteínas + huesos carnosos + suplemento omega"
+      },
+      {
+        "sku": "Plan BARF Mensual Perro Mediano (10-15kg)",
+        "target_weight_animal": "10-20kg",
+        "monthly_kg": "10-15",
+        "includes": "Medallones mix + huesos carnosos + suplemento omega + variedad de sabor"
+      },
+      {
+        "sku": "Plan BARF Mensual Perro Grande (20kg)",
+        "target_weight_animal": "25-50kg",
+        "monthly_kg": "20-25",
+        "includes": "Medallones formulación grande + huesos grandes + suplementos"
+      },
+      {
+        "sku": "Plan BARF Mensual Gato",
+        "target_weight_animal": "4-7kg",
+        "monthly_kg": "3-5",
+        "includes": "Medallones formulación felina específica + complementos"
+      },
+      {
+        "sku": "Caja iniciación / transición",
+        "target_weight_animal": "Cualquiera",
+        "monthly_kg": "3",
+        "includes": "Variedad de sabores + guía de transición + soporte WhatsApp dedicado"
+      },
+      {
+        "sku": "Complementos (huesos carnosos, snacks naturales, suplementos)",
+        "target_weight_animal": "Add-on",
+        "monthly_kg": "Variable",
+        "includes": "Pollo, carne, huesos recreativos, omega 3, prebióticos"
+      }
+    ],
+    "main_promise": "Tu perro o gato comiendo natural y biológicamente apropiado, sin que vos cocines ni manipules carne cruda — entregado congelado, listo para servir, en CABA, GBA o La Plata.",
+    "guarantee": {
+      "statement": {
+        "statement": "Si tu pedido llega defectuoso, dañado o con error de sabor o cantidad, lo cambiamos o te devolvemos el dinero dentro de 1 a 3 días hábiles por transferencia bancaria. Tenés 24 horas desde la recepción para avisarnos. El producto debe seguir congelado y en su empaque original.",
+        "measurable": false
+      },
+      "measurable": true,
+      "window_hours": 24,
+      "refund_method": "transferencia bancaria",
+      "refund_window_business_days": "1-3"
+    },
+    "mechanism": {
+      "name": "Sistema BARF Hermanos™",
+      "steps": [
+        "Capa 1 — Carne biológicamente apropiada (medallones formulados con músculo + hueso carnoso + vísceras + vegetales + suplementos, sin cereales, sin conservantes, sin aditivos)",
+        "Capa 2 — Cadena de frío end-to-end (lote + fecha + congelado profundo + transporte refrigerado + freezer doméstico)",
+        "Capa 3 — Logística zonal predecible (días fijos por barrio, calculadora online, WhatsApp humano)"
+      ]
+    },
+    "deliverables": [
+      "Medallones BARF formulados (perros y gatos, distintas proteínas)",
+      "Huesos carnosos recreativos para limpieza dental natural",
+      "Suplementos (omega 3, prebióticos, etc.)",
+      "Calculadora online de raciones",
+      "Guía de transición desde balanceado",
+      "Soporte WhatsApp directo con voz humana",
+      "Calendario zonal de entregas predecible",
+      "Garantía operativa de cambio en 24 hs"
+    ],
+    "_score": 10
+  },
+  "04_market": {
+    "schwartz_sophistication": 4,
+    "awareness_level": 4,
+    "competitors": [
+      {
+        "name": "Balanceado Premium (ej. Royal Canin, Pro Plan)",
+        "claim": "Nutrición completa y balanceada para cada etapa y necesidad.",
+        "angle": "La ciencia detrás de la salud de tu mascota.",
+        "differentiation_gap": "Ultra-procesado, ingredientes de baja calidad (subproductos, cereales), no resuelve problemas crónicos, alto costo para resultados pobres."
+      },
+      {
+        "name": "Balanceado Medicado (ej. Hill's Prescription Diet, Royal Canin Veterinary Diet)",
+        "claim": "Soluciones dietéticas específicas para condiciones de salud.",
+        "angle": "Tu veterinario confía en nuestra fórmula para tratar enfermedades.",
+        "differentiation_gap": "Enmascara síntomas, no aborda la raíz del problema, ingredientes similares a balanceados premium, extremadamente caro, dependencia de medicación."
+      },
+      {
+        "name": "BARF Casero (DIY)",
+        "claim": "La mejor alimentación natural para tu mascota, hecha por vos.",
+        "angle": "Amor y control total sobre lo que come tu compañero.",
+        "differentiation_gap": "Requiere mucho tiempo, conocimiento de balance nutricional, manipulación de carne cruda, espacio en freezer, riesgo de contaminación si no se hace bien."
+      },
+      {
+        "name": "Veterinarios Tradicionales (que recomiendan balanceado)",
+        "claim": "La salud de tu mascota en manos de profesionales.",
+        "angle": "Diagnóstico y tratamiento basado en la ciencia veterinaria.",
+        "differentiation_gap": "A menudo desinformados sobre BARF, promueven balanceados comerciales por acuerdos con marcas, enfocados en medicación y síntomas, no en nutrición preventiva."
+      },
+      {
+        "name": "Dietas Cocidas Caseras (no BARF)",
+        "claim": "Comida hecha en casa, sana y natural, sin crudos.",
+        "angle": "Evitá los riesgos de la carne cruda, cociná con amor.",
+        "differentiation_gap": "Requiere cocción (destruye nutrientes), tiempo de preparación, dificultad para balancear, no es biológicamente apropiado (los carnívoros están diseñados para crudo)."
+      },
+      {
+        "name": "Naturalis (marca BARF congelado)",
+        "claim": "Alimento BARF de calidad, listo para servir.",
+        "angle": "La comodidad de BARF sin el trabajo.",
+        "differentiation_gap": "Calidad de ingredientes, formulación, servicio al cliente, logística de entrega, transparencia, enfoque en problemas específicos."
+      },
+      {
+        "name": "Cruda (marca BARF congelado)",
+        "claim": "Alimentación natural y completa para perros y gatos.",
+        "angle": "La dieta ancestral para la vitalidad de tu mascota.",
+        "differentiation_gap": "Variedad de productos, precios, logística de entrega, atención al cliente, diferenciación en ingredientes o formulaciones específicas."
+      },
+      {
+        "name": "Tiendas de Mascotas (Pet Shops)",
+        "claim": "Todo lo que tu mascota necesita en un solo lugar.",
+        "angle": "Variedad y conveniencia para el cuidado de tu animal.",
+        "differentiation_gap": "Venden principalmente balanceados, poca o nula oferta de BARF, personal no especializado en nutrición BARF, enfoque en ventas de productos de alto margen."
+      },
+      {
+        "name": "Grupos de Facebook/Influencers BARF",
+        "claim": "Compartiendo conocimiento y experiencias para una vida BARF exitosa.",
+        "angle": "Comunidad y apoyo para dueños que eligen lo natural.",
+        "differentiation_gap": "Información dispersa, no siempre verificada, no ofrecen el producto final, requiere que el dueño haga el trabajo, puede generar confusión."
+      },
+      {
+        "name": "Marcas de Suplementos para Mascotas",
+        "claim": "Potenciá la salud de tu mascota con nuestros suplementos.",
+        "angle": "Un extra de vitalidad y bienestar para tu mejor amigo.",
+        "differentiation_gap": "Abordan síntomas, no la causa raíz (dieta), pueden ser costosos y no siempre efectivos si la base nutricional es pobre."
+      },
+      {
+        "name": "Dietas Veganas/Vegetarianas para Mascotas",
+        "claim": "Alimentación ética y saludable para tu mascota.",
+        "angle": "Amor sin crueldad animal, también para tu perro o gato.",
+        "differentiation_gap": "Biológicamente inapropiado para carnívoros, puede generar deficiencias nutricionales graves, va en contra de la biología del animal."
+      },
+      {
+        "name": "Servicios de Delivery de Comida Casera Cocida para Mascotas",
+        "claim": "Platos gourmet caseros para tu perro o gato.",
+        "angle": "Tu mascota come como vos, pero sin cocinar.",
+        "differentiation_gap": "Cocida (pierde nutrientes), no siempre biológicamente apropiada, puede ser costosa y no tan efectiva como BARF crudo."
+      },
+      {
+        "name": "Dietas Veterinarias Holísticas (consultores)",
+        "claim": "Salud integral para tu mascota a través de la nutrición y terapias naturales.",
+        "angle": "Un enfoque completo y personalizado para el bienestar de tu mascota.",
+        "differentiation_gap": "Ofrecen asesoramiento pero no el producto listo para servir, lo que deja al dueño con la tarea de preparar la comida, además de un costo de consulta elevado."
+      },
+      {
+        "name": "Servicios de Paseadores/Cuidadores de Perros",
+        "claim": "Cuidado profesional y amoroso para tu mascota cuando no estás.",
+        "angle": "Tranquilidad y bienestar para tu perro, incluso en tu ausencia.",
+        "differentiation_gap": "No ofrecen soluciones de alimentación, su foco es el cuidado y ejercicio, no la nutrición profunda para resolver problemas de salud."
+      }
+    ],
+    "positioning_claim": "",
+    "root_cause": "El problema no es que los dueños de perros y gatos sean malos cuidadores. El problema es que la industria del pet food durante 80 años nos vendió la mentira de que un balanceado seco, ultra-procesado, lleno de cereales y subproductos cárnicos secados a altas temperaturas, es 'nutrición completa y balanceada' — cuando es lo equivalente a alimentar a tu hijo con galletitas todos los días para siempre. Los perros y gatos son carnívoros (no omnívoros como se enseña en muchas facultades de veterinaria). Su cuerpo está diseñado para procesar carne cruda, hueso carnoso y vísceras — no granos. Cuando comen lo que la biología les pide, las cosas se ordenan: heces chicas, pelaje brillante, energía sostenida, peso natural, dientes limpios. Los problemas crónicos de mascotas (obesidad, alergias, dermatitis, problemas digestivos) en gran parte son síntomas de una dieta inapropiada — no enfermedades misteriosas. Barfer Alimento existe porque arreglar esto desde casa requiere tiempo, conocimiento y cadena de frío que el dueño promedio no tiene. Nosotros lo resolvemos.",
+    "one_big_thing": "Tu perro o gato dejando de comer ULTRA-PROCESADO con cereales y conservantes, y empezando a comer carne real biológicamente apropiada — sin que vos te conviertas en cocinero canino, sin que rompas la cadena de frío, y sin sorpresas en la entrega. La diferencia se ve en 30 días: pelaje, energía, heces, aliento.",
+    "_score": 8
+  },
+  "05_voc": {
+    "target": 200,
+    "current": 268,
+    "phrases": [
+      {
+        "text": "A mis gatas les doy Barfer desde los 6 meses, hoy tienen el pelaje hermoso y la hora de comer es su preferida",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Nuestra perra Juana de 9 meses, mestiza, mejoró notablemente el olor y el tamaño de las heces",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El sobrepeso y la poca energía seguía estando, hasta que decidí pasarnos a BARF",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Vito come desde siempre Barfer, la comida es su momento favorito del día, está siempre alegre",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "A mis gatas no comían balanceado, con Barfer tienen pelaje hermoso y muchísimas energías",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi perro tenía mal aliento y heces enormes y olorosas — el balanceado le caía mal",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Probé 4 marcas de balanceado premium y nada le funcionaba — alergias, picazón, costras",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi veterinario me dijo que arrancara con BARF y vi un cambio abismal",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "No tengo tiempo ni ganas de ponerme a cocinar carne cruda para mi perro",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Me da fiaca manipular carne cruda — pero quiero darle algo natural",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Los freezer chicos no entran en mi cocina, ¿cómo lo conservo?",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "¿Y si las bacterias del crudo le hacen mal a mi perro?",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El balanceado bueno cuesta casi lo mismo que el BARF — prefiero pagar por carne real",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi cachorro de 3 meses está empezando — quiero arrancar bien desde el principio",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi perro senior tiene insuficiencia renal — necesito una dieta que ayude",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Me cansé de ver subproductos y harina de soja en la lista de ingredientes",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El veterinario me dice que el balanceado está bien — pero yo veo a mi perro mal",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Quiero ver fechas de elaboración y vencimiento, no códigos en una bolsa industrial",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi perra tenía sarro tremendo y desde que come BARF y huesos carnosos se le fue solo",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Antes mi perro comía y al rato vomitaba — con BARF eso no pasa más",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Pasaba 3 horas el sábado picando pollo y vegetales para hacer BARF casero — ya no doy más",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi gato tenía problemas urinarios — el veterinario me sugirió cambiar la dieta",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Empecé a leer los ingredientes del balanceado y casi me agarra un infarto",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi rottweiler de 40 kg come una bolsa de balanceado por semana — el costo me asusta menos que la calidad",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Vivo en un departamento chico en CABA — necesito que alguien me lo entregue, no puedo ir a buscarlo",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Si no llega congelado a mi puerta no me sirve — no me arriesgo",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi pareja todavía duda — dice que el balanceado es 'lo de toda la vida'",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi madre me dice que estoy loca por darle carne cruda al perro",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Vi un documental sobre la industria del pet food y nunca más quise volver",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Quiero algo que esté hecho por gente que tenga perros, no por una corporación",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El precio me cuesta justificarlo al principio, pero después de un mes lo entiendo",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi perro vivía con picazón y costras — el dermatólogo dijo alergia alimentaria",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El olor del balanceado húmedo me daba arcadas — el BARF huele a comida real",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Quiero saber qué le estoy dando a mi perro — ingredientes, no aditivos",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Necesito que alguien me ayude con la transición — el balanceado le encantaba",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "¿Cuántos gramos por día le doy?",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "¿Mezclo BARF con balanceado o tengo que cortar de golpe?",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Tengo dos perros de razas distintas — ¿cómo calculo?",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi gato come solo unas pocas veces al día — ¿le va a gustar?",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Soy mamá de mascota multi-perro — tengo 3 freezers en casa, listo",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Le di un día y me devolvió la mirada — ahora corre a la cocina apenas escucha el ruido",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mis vecinos me preguntan por qué mi perro tiene tanta energía a los 12 años",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El veterinario notó la diferencia en el chequeo anual — bajó triglicéridos",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Le saqué el balanceado a la perrita después del parto y se recuperó re rápido",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El cachorro estaba con diarrea y deposiciones blandas — desde BARF, perfecto",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Tengo miedo de que se atragante con un hueso — ¿es seguro?",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Quiero suplementos también — omega 3, prebióticos",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "¿Tienen opción para perros con sobrepeso? Necesito una dieta más liviana",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi perro tiene cáncer — buscamos cualquier cosa que mejore su calidad de vida",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El delivery del miércoles a las 10 me cae perfecto — coordino con el horario del paseador",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Pago en efectivo — 10% es 10%, todo suma",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Probé Wogg y otras marcas, el de ustedes me convenció por la atención y la cercanía",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Lo recomiendo en mi grupo de Facebook de dueños de Cane Corso",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi vet pregunta dónde lo compro — me pidió el contacto",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El servicio de WhatsApp me responde en minutos — no es bot",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Llegó tarde una vez por un tema de tránsito y me lo reembolsaron sin drama",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El packaging me pareció serio, profesional — fechas claras, lote visible",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Antes pasaba el sábado entero comprando, lavando, picando — ahora abro freezer y listo",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi perro perdió 4 kg en 2 meses sin que lo pusiera a hacer dieta",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Le volvieron las ganas de jugar al chocho — y ya tenía 9 años",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Pelaje brillante, ojos vivos, cola alta — la diferencia se ve en fotos",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi amigo veterinario me pasó el contacto de Barfer — me dijo 'estos son los buenos'",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Vi a la dueña de las gatas en IG mostrando el cambio de pelaje — me convenció",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Quiero apoyar emprendimiento argentino familiar — no marca multinacional",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Tres hermanos me dieron más confianza que una empresa anónima — sentí el cariño",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Cuando me explicaron que ellos arrancaron por su perra Hera — me ganaron",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Quiero dejarle el mejor alimento a mi perro mientras lo tenga — vale la pena",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Si pudiera comer así yo, comería así — ¿por qué le doy basura procesada a mi perro?",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi entorno me decía que era exagerada — hasta que vieron el resultado",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi mascota es parte de la familia — comer balanceado es lo mismo que comerme yo cereales todos los días",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Llevo 4 meses con BARF y no vuelvo más al balanceado, ni regalado",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El cachorrito viene con la mamá comiendo BARF desde la panza — se nota",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Estoy embarazada y un poco asustada de manipular carne cruda — necesito que venga lista",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi madre me viene a cuidar al perro y se quejaba — ahora ella también pidió para su gata",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Vi el video de la familia que arrancó esto y dije 'gente como yo, gente real'",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "No me hablen de marketing — quiero ver al perro del dueño comiendo el producto",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Quiero pedir 10kg para 3 semanas — ¿tienen pack mayorista?",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Tengo mi propio freezer dedicado solo para el alimento del perro — soy team BARF de fierro",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Soy mujer de 35, departamento, perra mediana — el delivery es no-negotiable",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Soy tipo de barrio cerrado con camioneta — los días que pasa la van son lo más",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Cuando tuve dudas, me explicaron por audio de WA — 5 minutos y entendí todo",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El precio por kilo es similar al balanceado premium — el delta es la calidad real",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El balanceado 'natural' también es procesado — ahí me cayó la ficha",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Soy nutrióloga humana — los ingredientes del BARF me cierran",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi perro tomaba antiinflamatorios para la artrosis — bajamos la dosis con dieta",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi gata es muy mañosa — el medallón le encantó desde el primer día",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Le va bárbaro a la edad que tenga — tengo cachorro y senior, los dos comen BARF",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Encontré la calculadora del sitio re útil — me dio cantidad exacta",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Recomendaría BARF aunque mi perro fuera vegano (chiste) — la diferencia es real",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El packaging me pareció cero greenwashing — habla del producto, no del perro fashion",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Quiero combinar con suplementos como aceite de salmón — ¿tienen?",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi perra paría en 3 semanas — quiero darle BARF en lactancia",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Tengo gato con problemas urinarios — necesito hidratación, BARF tiene mucha agua natural",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El balanceado es como darle a tu hijo galletitas todos los días para siempre",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Si Hera comía esto y los dueños lo cuentan en su sitio web — confío",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El BARF de Barfer pasó la prueba del olor — no apesta como otras marcas",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Le traje uno al perro de mi madre y ahora me hace pedidos por mí",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El servicio post-venta es lo mejor — me preguntaron cómo le había ido el primer mes",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi perra se enferma menos — era de tener gastroenteritis 2 veces al año, ahora cero",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Después de la castración subió de peso — el BARF lo controlamos sin pasar hambre",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El veterinario quería venderme un balanceado medicado de $80K — el BARF me sale lo mismo y come comida real",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Lo bueno es que los huesos carnosos también vienen incluidos — limpia los dientes solo",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Tengo dos perros viejos y uno cachorro — todos comen lo mismo, formato distinto",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Es un cambio de mentalidad — entender que mi perro es carnívoro, no omnívoro",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi vecino tiene perro y le mostré el cambio en fotos — ahora él también compra",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Soy del interior — ojalá llegaran a Córdoba o Mendoza",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Cuando la van pasa frente a mi casa el lunes a las 11, mi perra ladra de alegría",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El delivery directo en moto el mismo día me salvó cuando me quedé sin stock un viernes",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Compré por Rappi al principio — ahora compro directo, sale más conveniente",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi obra social no cubre alimento del perro — pero el ahorro en veterinario lo justifica",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "El veterinario que me tocó es viejo y me dijo 'no le des crudo' — lo cambié de vet",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Estuve 6 meses indecisa hasta que mi prima me pasó el contacto y me convencí",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi marido se fija en el costo, yo en la salud — encontré el punto medio",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Buscaba algo que entregaran a mi puerta — Vero en casa fue muy técnica para mí, Barfer fue cercano",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Probé otras marcas de BARF y volví a Barfer — la consistencia del producto es superior",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Para mi cachorro Cane Corso (¡como Hera!) tiene una cantidad de carne que me parece justa",
+        "source": "constants",
+        "tags": []
+      },
+      {
+        "text": "Mi perro tiene cáncer y el oncólogo dijo 'comé lo que él coma' — pero qué dieta es la mejor?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "Lo más triste es ver a mi perra envejecer rápido y no entender por qué",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "Mi perra tiene 12 años y se quedó dormida — apenas come, apenas se levanta",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "El veterinario me cobró $80,000 en un balanceado medicado y mi perra sigue rascándose",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "Mi perro tomaba prednisona crónica para alergias — la calidad de vida era pésima",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "Veo a mi perra con menos energía cada año y siento que algo le hago mal",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "Pasé por 4 marcas de balanceado premium y mi perra sigue con picazón",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Mi perro vive con costras en la piel, el dermatólogo dice alergia alimentaria",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Mi perro era un cachorro hiperactivo y a los 5 años tenía sobrepeso y casi no se levantaba",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Mi cachorro empezó con diarrea y deposiciones blandas que no se cortan ni con probióticos",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "El sarro de mi perra es tremendo, le hicieron limpieza dental con anestesia hace 6 meses y volvió igual",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Empecé a leer los ingredientes del balanceado y casi me agarra un infarto — subproductos cárnicos no especificados",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Mi perra está con piódermia recurrente — antibióticos y vuelta a empezar",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Mi perra tuvo 3 abortos y nadie habla de la nutrición",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Mi perra tiene una alergia que cada primavera explota — costras, otitis, piodermia",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Mi perra rescatada llegó esquelética y con todo el pelaje seco",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Tengo cachorros de Bulldog Inglés con problemas digestivos congénitos",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Mi perra senior tiene insuficiencia renal — el vet recomendó dieta renal carísima",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "El gasto en veterinario y medicación supera el sueldo de un mes",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Mi gato tenía problemas urinarios",
+        "source": "constants",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Mi perra tenía sarro tremendo",
+        "source": "constants",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "El sobrepeso y la poca energía seguía estando",
+        "source": "constants",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "pero yo veo a mi perro mal",
+        "source": "constants",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Las heces de mi perro son enormes, blandas y huelen tremendo",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Mi perro vomita 1-2 veces por semana y el vet me dice que es 'gastritis crónica'",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Adopté un cachorro hace 2 meses y no para de tener problemas digestivos",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Quiero ver a mi perro vital, brilloso, con la energía de un cachorro a los 10 años",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "Quiero que mi perra deje de rascarse — un solo día sin picazón",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "Quiero que mi perra senior vuelva a jugar",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "Quiero darle el mejor alimento mientras lo tenga — vale la pena",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "Quiero ver al perro/gata feliz, juguetón, vital",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "Quiero que la hora de comer sea su momento favorito del día",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Quiero darle comida real — músculo, hueso, vísceras — no procesados industriales",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Quiero que mi perra duerma toda la noche y no vomite",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Quiero pelaje sedoso, ojos vivos, dientes blancos sin anestesia",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Quiero verlo correr en el parque sin agitarse a los 5 minutos",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Quiero dejar de gastar fortunas en veterinario y medicaciones que no resuelven",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Quiero que mi cachorro crezca fuerte, con huesos sólidos y desarrollo correcto",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Quiero que mi perro deje de tomar antiinflamatorios crónicos",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Quiero que mi vet vea el cambio en el chequeo y diga 'lo que sea que estés haciendo, segui'",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Quiero darle BARF desde cachorrito hasta viejito",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Quiero que mi perra se enferme menos — no más visitas urgentes al vet",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Quiero dientes limpios sin anestesia ni cepillado diario",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Quiero invertir en su salud ahora para no gastar después en enfermedad",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Quiero alimento que mi perra puede comer toda su vida sin riesgo",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Quiero darle a mi rescatada lo que no tuvo en sus primeros años",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "A mis gatas les doy Barfer desde los 6 meses, hoy tienen el pelaje hermoso",
+        "source": "constants",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "con Barfer tienen pelaje hermoso y muchísimas energías",
+        "source": "constants",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Quiero que las heces sean chicas, secas, fáciles de levantar",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Quiero entender qué le estoy dando — leer ingredientes y reconocer todo",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Quiero que mi perro pierda peso sin pasar hambre",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "¿Salmonella en el plato del perro? Me da miedo",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "¿Y si las bacterias del crudo le hacen mal?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "¿Qué pasa si mi perro se atraganta con un hueso?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Mi vet me dijo 'BARF es peligroso' — ¿por qué?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "¿Y si el cachorro come muy rápido y se atraganta?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "¿Está bien para perros con problemas renales?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "¿Mi vet va a estar de acuerdo? Me va a retar?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "¿Y si mi perro tiene dolor estomacal al cambiar?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "¿Y si lo dejo descongelado más tiempo del recomendado?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "¿Mi perra de 8 años puede arrancar con BARF o ya es tarde?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "¿Y si tiene alergia a una proteína específica?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "¿Está formulado por veterinario?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "¿Se le puede dar a una hembra preñada o lactando?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "¿Hay riesgo de parásitos en carne cruda?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "¿Tienen control sanitario / SENASA?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "¿Aceptan que devuelva si mi perro lo rechaza después de 2-3 días?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "¿Por qué les compraría a 3 hermanos y no a una empresa con planta industrial certificada?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "¿Mi perro va a tener carencias nutricionales si solo come BARF?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "¿Le falta calcio si solo come músculo?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "¿La proporción hueso-músculo-vísceras está bien calibrada?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Necesito que alguien me ayude con la transición",
+        "source": "constants",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "¿Cuánto cuesta por mes para un perro de 25 kg? No tengo idea",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 7
+      },
+      {
+        "text": "¿El precio es similar al balanceado premium o el doble?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 7
+      },
+      {
+        "text": "¿Y si no le gusta y rechaza el plato?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 7
+      },
+      {
+        "text": "¿Cuánto tarda la transición desde balanceado?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 7
+      },
+      {
+        "text": "¿Cómo lo conservo? Mi freezer está lleno",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 7
+      },
+      {
+        "text": "Mi pareja todavía duda",
+        "source": "constants",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 7
+      },
+      {
+        "text": "El balanceado es el cigarrillo de los perros — todos lo saben pero pocos cambian",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "Las dietas prescription son veneno disfrazado de medicina",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "El sistema veterinario está armado para que vuelvas — no para que tu mascota esté sana",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "El sistema te enferma con la dieta y te cura con la medicación — círculo cerrado",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "La industria del pet food masivo nos vendió 80 años de mentiras",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Las marcas grandes solo buscan margen, no salud",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Los vets de la vieja escuela están comprados por la industria",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Las facultades de veterinaria enseñan nutrición sponsoreadas por marcas de balanceado",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Las publicidades de balanceado muestran perros saludables que comen carne real, no lo que venden",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Los grandes laboratorios tienen el lobby más fuerte que la nutrición real",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Las clínicas con peluquería + venta de balanceado + consulta = mismo modelo que vacas lecheras",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "El sobreprocesamiento mata enzimas, vitaminas, minerales — pero la fábrica no lo dice",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Las marcas de balanceado meten 'natural' en el envase y ponen subproductos en los ingredientes",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "los ingredientes del balanceado",
+        "source": "constants",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Subproductos cárnicos = qué? Cabeza, plumas, huesos triturados, trozos",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Granos en la dieta del perro = barato para la fábrica, malo para el animal",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "El vet me quiere vender SU balanceado, no la mejor opción",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Mi vet de toda la vida no se actualizó — sigue creyendo que crudo es peligroso",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Las marcas premium son lo mismo procesado con marketing de lujo",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Hipoalergénicos = balanceado caro con menos ingredientes pero igual de procesado",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "El balanceado seco se inventó en los 50 — antes los perros comían lo que la familia comía",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Empresas multinacionales no tienen un perro en su mesa familiar",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Mi pareja me discute cada mes el costo del veterinario y la dieta no parece arreglar nada",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "Tengo un Cane Corso de 50 kg y come una bolsa de balanceado por semana, gasto fortuna y no veo resultados",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Tengo dos gatos y uno tiene problemas urinarios crónicos, el otro está obeso",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Compré marca premium ($60K la bolsa) y mi perro la deja en el plato",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Probé hipoalergénicos, sin granos, premium, comida húmeda... nada",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Mi cachorro está con mucosidad en las heces y el vet dice 'no es nada'",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Mi gata estaba bajando de peso y nadie sabía por qué — el balanceado le caía mal",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Mi gato tiene problemas de peso y el balanceado 'light' no le baja un gramo",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "pain"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Quiero algo que me lo entreguen a mi puerta congelado y listo",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Quiero un sistema simple — abro freezer, descongelo, sirvo, listo",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Quiero mostrar fotos antes/después en mi grupo de WhatsApp y que me crean",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Quiero confianza en que la cadena de frío no se rompió",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Quiero darle a mi gato la dieta que sus ancestros felinos tenían",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Quiero apoyar emprendimiento argentino familiar, no marca multinacional",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Quiero que mi gato no vomite hairballs cada 3 días",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Quiero olor neutro o cero en sus heces",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Quiero que su aliento no me eche para atrás cuando me lame la cara",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "desire"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "¿Me lo entregan el día que yo elija o me asignan?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "¿Y si no estoy en casa cuando llega el pedido?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "¿Cuál es la diferencia real con WOGG o Natuka?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "¿Necesito agregar suplementos por mi cuenta?",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "doubt"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Los influencers de mascotas hablan bien del balanceado porque les pagan",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Cualquier vet que recomienda solo balanceado y no habla de alimentación natural está perdiéndoselo",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Mi entorno familiar — abuelos, padres — me dice que estoy 'inventando' con BARF",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Los grupos de FB pro-balanceado funcionan como secta defendiendo lo que conocen",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "enemy"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Soy mamá de mascota — no dueña, mamá",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "Mi perro es mi hijo de cuatro patas",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "Soy team BARF de fierro — no vuelvo más al balanceado",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "Soy persona que toma decisiones para mi perro como las tomo para mi familia",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 10
+      },
+      {
+        "text": "Soy una persona que cuestiona lo que las marcas masivas dicen",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Soy nutrióloga humana — los ingredientes me cierran o no",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Soy escéptico del marketing — quiero ver evidencia",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Soy del tipo que lee los ingredientes en el supermercado",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Soy alguien que prioriza la calidad por sobre la conveniencia... pero también valoro la conveniencia",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Soy el dueño que va al vet con preguntas, no solo a recibir indicaciones",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Soy alguien que prefiere apoyar emprendimiento argentino familiar",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Soy ex-balanceado-premium-creyente — me cayó la ficha",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Soy de las que pasaron 3 horas el sábado picando pollo y no doy más",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Soy cuidadora de mascota con problema crónico — busco soluciones reales",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Soy adulto joven sin hijos — mi perra es prioridad presupuestaria",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Soy madre de cachorro recién adoptado — quiero arrancar bien",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Soy del lado de los hermanos — entiendo el negocio familiar, prefiero ese tipo",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Soy alguien que se informa, no se deja vender",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Soy detallista — fechas, lotes, packaging, ingredientes — me importa todo",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Soy escéptica al principio, fanática cuando algo me funciona",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Soy de los que defienden BARF en la mesa familiar cuando alguien lo cuestiona",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 9
+      },
+      {
+        "text": "Soy mujer 35, departamento, perra mediana, atípica",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Soy tipo de barrio cerrado con 2 perros y 1 gato — multi-especie",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Soy miembro del grupo de FB de Cane Corso Argentina — mi tribu",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Soy cliente largo plazo cuando algo me funciona — no probador eterno",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Soy de las que recomienda en su entorno cuando algo es bueno",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 8
+      },
+      {
+        "text": "Soy persona que sigue cuentas de IG de veterinarios holísticos",
+        "source": "transcript",
+        "tags": [
+          "r2",
+          "identity"
+        ],
+        "intensity": 8
+      }
+    ]
+  },
+  "06_proof_stack": {
+    "cases": [
+      {
+        "name": "Matías Lago",
+        "verifiable_context": "Cliente con dos gatas adultas, alimentando con Barfer desde que las gatas tenían 6 meses de edad. Testimonio publicado en homepage barferalimento.com",
+        "before_pain": "Buscaba alternativa al balanceado masivo procesado para gatas jóvenes. Preocupación por salud a largo plazo.",
+        "granular_result": "Después de meses con BARF: pelaje hermoso, muchísima energía sostenida en ambas gatas. La hora de comer es el momento más esperado del día.",
+        "mechanism_connection": "Capa 1 del Sistema BARF Hermanos — formulación felina específica (los gatos son carnívoros estrictos, requieren proporciones más altas de proteína animal). Capa 3 — entregas zonales predecibles permiten consistencia diaria sin fricciones."
+      },
+      {
+        "name": "Eugenia Recupero (Juana, perra mestiza, 9 meses)",
+        "verifiable_context": "Dueña de Juana, cachorra mestiza de 9 meses al momento del testimonio. Caso publicado en homepage barferalimento.com con nombre, raza y edad.",
+        "before_pain": "Heces grandes, frecuentes, muy olorosas. Molestia logística diaria — recolección incómoda en el balcón / vereda. Cachorra demandando más alimento del esperado.",
+        "granular_result": "Heces notablemente más chicas, secas y menos olorosas en 30-60 días. Le fascina el alimento + huesos carnosos. La transición fue suave usando la guía de transición.",
+        "mechanism_connection": "Capa 1 — alimento biológicamente apropiado significa absorción digestiva eficiente: el cuerpo aprovecha más nutrientes y elimina menos volumen residual. Es el indicador #1 de digestión correcta."
+      },
+      {
+        "name": "Gabriela Fontana (gatas)",
+        "verifiable_context": "Dueña de gatas adultas que rechazaban activamente el balanceado seco. Testimonio en homepage.",
+        "before_pain": "Gatas que NO comían el balanceado — rechazo total al producto procesado. Frustración del dueño y preocupación por desnutrición.",
+        "granular_result": "Pelaje hermoso, muchísima energía, la hora de comer es su preferida. El rechazo total se convirtió en entusiasmo.",
+        "mechanism_connection": "Capa 1 del Sistema BARF Hermanos — los felinos son carnívoros estrictos. Cuando finalmente prueban algo biológicamente apropiado (no granos pintados de carne), el rechazo desaparece y la palatabilidad es instantánea."
+      },
+      {
+        "name": "Nacho Paccor (perro adulto con sobrepeso + poca energía)",
+        "verifiable_context": "Dueño de perro adulto con sobrepeso persistente y energía baja crónica. Testimonio en homepage.",
+        "before_pain": "Sobrepeso que el balanceado no resolvía (incluso con versiones \"light\"). Energía baja sostenida, comportamiento apático. Frustración acumulada con la dieta convencional.",
+        "granular_result": "Cambio a BARF resolvió ambos problemas en pocos meses: peso bajó de manera natural, energía y vitalidad volvieron. Comportamiento más activo.",
+        "mechanism_connection": "Capa 1 — sin cereales (que generan picos de glucosa y depósito de grasa) + proporción carnívora correcta = composición corporal regulada por el propio metabolismo del animal, no por dieta restrictiva."
+      },
+      {
+        "name": "Julieta (Vito)",
+        "verifiable_context": "Dueña de Vito, perro adulto, cliente de largo plazo de Barfer (varios años). Testimonio en homepage.",
+        "before_pain": "Buscaba alimento que el perro disfrutara y que fuera saludable de manera consistente, sin saltar de marca cada 3 meses.",
+        "granular_result": "Vito come BARF \"desde siempre\". La comida es su momento favorito del día. Está siempre alegre y en buen estado físico, longevo en la marca.",
+        "mechanism_connection": "Capa 3 — la entrega zonal predecible permite consistencia diaria. El perro tiene su rutina, el dueño no se estresa, la relación con la marca se vuelve operativa de fondo."
+      },
+      {
+        "name": "Hera (caso fundacional, Cane Corso gris de Nahuel)",
+        "verifiable_context": "Cane Corso hembra recibida por Nahuel (cofundador) en pandemia 2020. Caso documentado en página /nosotros como origen del proyecto.",
+        "before_pain": "Cachorra de raza grande con crecimiento rápido. Nahuel busca la mejor nutrición posible — sabe que el balanceado masivo no es óptimo para una raza con propensión a problemas óseos y articulares.",
+        "granular_result": "Hera vive sana y bien nutrida. El caso fue tan exitoso que la familia entera (con perros y gatos con obesidad, alergias, etc.) adopta BARF y nace el proyecto comercial.",
+        "mechanism_connection": "Caso fundacional. Demuestra el principio operativo de la marca: los 3 hermanos prueban primero en SUS animales antes de venderle a nadie. Es el opuesto del modelo corporativo donde la dirección no come lo que vende."
+      }
+    ],
+    "logo_proof": [
+      "Mencionado en RED/Acción (cobertura de tendencia BARF Argentina)",
+      "Listing en Rappi (medallón huesos carnosos pollo 5kg)",
+      "Findglocal Buenos Aires listing"
+    ],
+    "aggregate_stats": {
+      "years_operating": "5+ (desde 2020)",
+      "coverage_zones": "CABA + GBA Norte/Sur/Oeste + La Plata",
+      "delivery_models": "2 (express moto/auto + camioneta refrigerada zonal)",
+      "storage_warranty": "6 meses freezer + 48 hs heladera",
+      "cash_discount": "10%"
+    },
+    "_score": 10
+  },
+  "07_mechanism": {
+    "name": "Sistema BARF Hermanos™",
+    "steps": [
+      "Capa 1 — Carne biológicamente apropiada: medallones BARF formulados con proporción carnívora estándar (músculo + hueso carnoso + vísceras + vegetales + semillas + suplementos), sin cereales, sin conservantes, sin aditivos. Una nutricionista valida cada formulación; los 3 hermanos lo prueban primero en sus propios perros y gatos antes de salir al mercado.",
+      "Capa 2 — Cadena de frío end-to-end: cada lote elaborado con fecha de vencimiento + fecha de elaboración + número de lote, congelado profundo desde planta, transportado en camioneta refrigerada propia o moto/auto express con conservadora, y entregado seguir congelado en tu freezer. Conservación: 6 meses freezer, 48 hs heladera. Si rompemos la cadena, lo reponemos.",
+      "Capa 3 — Logística zonal predecible: cada barrio de CABA/GBA/La Plata tiene su día asignado de la semana. Calculadora online (peso + edad + especie → gramos/día). WhatsApp directo (+54 911 2299 4758) para soporte y mayoristas. Sin sorpresas de logística — sabés exactamente cuándo llega tu pedido."
+    ],
+    "visual_spec": null,
+    "why_it_works": "Trabajamos así (alimento elaborado por una familia que lo come en su propia mesa, no por una corporación con accionistas que rinden cuentas trimestrales) porque la industria del pet food masivo demostró durante 80 años que cuando lo único que importa es el margen, el alimento se vuelve más procesado, más barato de producir, y peor para la salud animal. Nosotros tenemos un freno biológico: si nuestros propios perros no comen bien con un lote, ese lote no sale. Esa es la garantía real — no un certificado, un sistema de incentivos donde la salud de NUESTRA familia animal está alineada con la salud de la TUYA.",
+    "_score": 8,
+    "chocolate_biscuit_test_passed": true
+  },
+  "08_brand_voice": {
+    "do": [
+      "Hablar con voseo argentino natural (\"¿qué le das a tu perro?\", \"vení\", \"podés\")",
+      "Mencionar a Hera, los 3 hermanos, la familia que arrancó por necesidad propia",
+      "Reconocer dudas reales (bacterias, freezer, transición) sin minimizar",
+      "Datos concretos: gramos, días, kg, fechas de elaboración y vencimiento",
+      "Tono cocina-de-casa: cercano, honesto, sin corporativismo",
+      "Mostrar perros y gatos reales de clientes (no stock photos)",
+      "Citar veterinarios cuando aplique (nombre + clínica si tenemos permiso)",
+      "Hablarle al dueño humano, no al animal (errores típicos: \"tu peludo\", \"tu peludito\")"
+    ],
+    "dont": [
+      "Tono corporativo / \"líder del mercado\" / \"la marca preferida\"",
+      "Promesas médicas explícitas (curar, sanar, eliminar enfermedad)",
+      "Tecnicismos veterinarios sin explicar en lenguaje llano",
+      "Jerga marketinera (\"la mejor opción\", \"nutrición premium\", \"calidad superior\")",
+      "Tildes mal puestas / errores de ñ / mayúsculas sin diacríticos",
+      "Hablarle al perro/gato como sujeto del mensaje",
+      "Comparaciones agresivas con marcas específicas competidoras",
+      "Términos pseudocientíficos (\"biocoherente\", \"energético\", \"vital\")"
+    ],
+    "signatures": [
+      "Lo natural y conveniente, directo a tu puerta",
+      "Tres hermanos. Una familia animal. Un alimento real.",
+      "El mismo cuidado con el que alimentamos a Hera"
+    ],
+    "prohibitions": [
+      "NO hacer claims médicos que SENASA o ANMAT pudieran cuestionar",
+      "NO prometer cura de enfermedades crónicas (renal, alergias, cáncer)",
+      "NO denigrar marcas competidoras BARF — somos colegas en la categoría",
+      "NO usar imagery de stock photo o renders 3D — solo perros/gatos reales",
+      "NO escribir en mayúsculas sin diacríticos correctos (#1 AI tell)"
+    ],
+    "register": "Cercano-profesional. Voseo argentino. Tono de cocina-de-casa con autoridad técnica cuando aplica.",
+    "tone_tokens": [
+      "cercano",
+      "familiar",
+      "honesto",
+      "argentino",
+      "natural",
+      "pragmático",
+      "cálido",
+      "detallista"
+    ],
+    "_score": 10
+  },
+  "09_visual_system": {
+    "colors": {
+      "primary": "#3B7A4E",
+      "primary_dark": "#1F4A2E",
+      "accent_warm": "#C97B5C",
+      "accent_amber": "#E8A857",
+      "bg_cream": "#FAF6EE",
+      "bg_white": "#FFFFFF",
+      "text_charcoal": "#1F1F1F",
+      "text_muted": "#5C5C5C",
+      "border_soft": "#E0DCCF",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "error": "#DC2626"
+    },
+    "fonts": {
+      "display": "Fraunces",
+      "body": "Inter",
+      "fallback_display": "Playfair Display, Georgia, serif",
+      "fallback_body": "Helvetica Neue, system-ui, sans-serif"
+    },
+    "imagery_archetype": [
+      "Mascotas reales de clientes en su entorno hogareño (no stock)",
+      "Producto crudo / medallones reales — close-up + producto en mano",
+      "Cocina hogareña con freezer abierto (cadena de frío visible)",
+      "Los 3 hermanos visibles en algunas piezas (storytelling familiar)",
+      "Hera (Cane Corso fundacional) en piezas de origen story",
+      "Camioneta refrigerada en zona urbana CABA/GBA real",
+      "Antes/después en formato fotográfico genuino (no editorial)"
+    ],
+    "hub_theme": "natural-family-pragmatic",
+    "_score": 10
+  },
+  "10_constraints": {
+    "legal": [],
+    "cultural": [],
+    "religion": "",
+    "countries_excluded": [],
+    "claims_prohibited": [
+      "Negocio B2C físico (no high-ticket B2B). El pipeline está optimizado para servicios — adaptar offer architecture para producto recurrente físico.",
+      "Sin garantía de resultados de salud explícita (es alimento — los resultados los validan veterinarios, no la marca). La 'garantía' es producto + cadena de frío + cambio en 24hs.",
+      "Mercado regulado por SENASA implícitamente — no hacer claims médicos no respaldados. Hablar de alimentación apropiada, no de 'cura' de enfermedades.",
+      "Sophistication level del mercado: 3-4. El público ya conoce BARF (RED/Acción cubrió la tendencia, hay 5+ marcas argentinas competidoras). El mecanismo debe diferenciar contra balanceado Y contra otros BARF.",
+      "Stock de testimonios es chico (6 visibles en homepage). El pipeline debe generar VoC desde reseñas genéricas + scraping competidor + pain Universal del nicho.",
+      "Logística limitada a CABA+GBA+La Plata — no escalar promesas geográficas más allá de eso en la copy.",
+      "Tono brand familiar/cercano (3 hermanos, 'mesa familiar') — no corporativizar. Voseo argentino. Cero AI tells."
+    ],
+    "_score": 10
+  },
+  "11_origin_story": {
+    "founder": "",
+    "beats": [
+      {
+        "n": 1,
+        "event": "2020. Pandemia. Nahuel decide tener compañera para encerrarse: Hera, una Cane Corso gris."
+      },
+      {
+        "n": 2,
+        "event": "Sabiendo que la nutrición es clave en personas y animales, Nahuel investiga qué dar a una raza grande en crecimiento rápido."
+      },
+      {
+        "n": 3,
+        "event": "Descubre BARF (Biologically Appropriate Raw Food) — la dieta que replica lo que el cuerpo carnívoro pide: carne cruda, hueso carnoso, vísceras, vegetales, suplementos."
+      },
+      {
+        "n": 4,
+        "event": "Cuando le cuenta a su familia (que tiene perros y gatos con problemas — obesidad, alergias), se prenden todos. Adoptan la dieta."
+      },
+      {
+        "n": 5,
+        "event": "Ven cambios reales en sus propios animales. Pelaje, energía, heces, peso, comportamiento."
+      },
+      {
+        "n": 6,
+        "event": "Los 3 hermanos deciden facilitar esta alternativa a otros dueños de mascotas que quieren lo mismo pero no tienen tiempo, conocimiento o cadena de frío."
+      },
+      {
+        "n": 7,
+        "event": "Nace Barfer Alimento. Empezando con producción artesanal y entregas en CABA, escalando a GBA + La Plata."
+      },
+      {
+        "n": 8,
+        "event": "5+ años después: camioneta refrigerada propia, calculadora online, presencia en Rappi, cientos de clientes recurrentes, 6 testimonios visibles en homepage + comunidad IG/TikTok."
+      },
+      {
+        "n": 9,
+        "event": "Hoy seguimos siendo los 3 hermanos. Cada lote pasa primero por NUESTROS perros y gatos antes de salir."
+      }
+    ],
+    "_score": 8
+  },
+  "12_tribal_signifiers": {
+    "we_are": [
+      "Defensores de la biología canina y felina",
+      "Facilitadores de la alimentación natural y práctica",
+      "Expertos en nutrición BARF balanceada",
+      "Aliados de dueños frustrados con el sistema actual",
+      "Innovadores en la entrega de salud animal a domicilio"
+    ],
+    "we_are_not": [
+      "Vendedores de 'soluciones mágicas' en un paquete",
+      "Promotores de dietas ultra-procesadas o con rellenos",
+      "Cómplices de la industria del balanceado tradicional",
+      "Una moda pasajera o una complicación más para tu rutina",
+      "Quienes te piden que te conviertas en chef canino o felino"
+    ],
+    "buyers_we_want": [
+      "Dueños que ya investigaron y están abiertos a lo natural",
+      "Aquellos frustrados con los resultados del balanceado actual",
+      "Dueños que valoran la salud a largo plazo de su mascota",
+      "Personas ocupadas que buscan conveniencia sin comprometer la calidad",
+      "Quienes ven a su mascota como un miembro más de la familia"
+    ],
+    "buyers_we_repel": [
+      "Dueños que creen ciegamente en el balanceado como única opción",
+      "Quienes buscan la solución más barata sin importar la calidad",
+      "Aquellos que no están dispuestos a cambiar hábitos alimenticios",
+      "Personas que esperan que la comida resuelva *todos* los problemas sin más",
+      "Quienes no valoran la inversión en nutrición de calidad para sus mascotas"
+    ]
+  },
+  "13_persuasion_16_triggers": {
+    "triggers": {
+      "reciprocity": {
+        "present": true,
+        "evidence": "Calculadora gratuita de raciones (peso + edad + especie → gramos/día) + guía de transición desde balanceado por WhatsApp + atención por audio. El cliente se lleva conocimiento antes de comprar."
+      },
+      "commitment": {
+        "present": true,
+        "evidence": "Plan BARF mensual recurrente — el cliente compromete frequencia mensual y recibe predecibilidad logística + cadena de frío garantizada. La calculadora pre-checkout es un micro-compromiso."
+      },
+      "social_proof": {
+        "present": true,
+        "evidence": "6 testimonios verificables en homepage (Matías Lago, Eugenia Recupero, Gabriela Fontana, Nacho Paccor, Julieta, Juana mestiza). Cuenta IG @barfer_alimento + TikTok activos. Caso fundacional Hera (Cane Corso gris de Nahuel)."
+      },
+      "authority": {
+        "present": true,
+        "evidence": "Negocio operando desde 2020 (5+ años), cadena de frío refrigerada propia, calculadora técnica, lote + fecha + vencimiento por paquete, presencia en Rappi (validación retail)."
+      },
+      "liking": {
+        "present": true,
+        "evidence": "Storytelling familiar (3 hermanos + Hera) genera identificación. Tono cercano-argentino. Atención por WhatsApp con voz humana, no bot. La marca habla \"como uno de la familia\"."
+      },
+      "scarcity": {
+        "present": true,
+        "evidence": "Capacidad real de cadena de frío zonal: cada zona (CABA, GBA Norte, GBA Sur, GBA Oeste, La Plata) tiene capacidad finita en la camioneta refrigerada del día. Cortes de pedido por día son escasez logística genuina."
+      },
+      "urgency": {
+        "present": true,
+        "evidence": "Cost of Inaction nutricional acumulativo: cada mes con balanceado procesado deja efectos en sobrepeso, deterioro pelaje, salud digestiva. El cambio se ve en 30 días — el deterioro se acumula en años."
+      },
+      "contrast": {
+        "present": true,
+        "evidence": "Contraste explícito: balanceado ultra-procesado con cereales y subproductos vs. carne biológicamente apropiada. Y contraste vs. otros BARF (corporativos) — somos negocio familiar de 3 hermanos."
+      },
+      "unity": {
+        "present": true,
+        "evidence": "\"Tres hermanos. Una familia animal.\" Tribal: \"team BARF de fierro\", \"mamás de mascotas\", \"los que cuestionan el balanceado masivo\". El cliente forma parte de una familia animal extendida."
+      },
+      "curiosity": {
+        "present": true,
+        "evidence": "Open loops: \"¿Por qué BARF?\", \"¿Cómo cambió Hera?\", \"¿Qué pasa en el cuerpo del perro al cambiar?\". Calculadora interactiva como magnet de curiosidad."
+      },
+      "loss_aversion": {
+        "present": true,
+        "evidence": "Loss frame: \"lo que dejás sobre la mesa al no darle el alimento que su biología pide\" + gastos veterinarios crecientes en años 5-10 por alimentación inadecuada acumulada."
+      },
+      "novelty": {
+        "present": true,
+        "evidence": "BARF como categoría todavía nicho en Argentina (sophistication 3-4). Mecanismo nombrado \"Sistema BARF Hermanos™\" diferencia vs competidores BARF que no nombran su sistema."
+      },
+      "anticipation": {
+        "present": true,
+        "evidence": "Día asignado de la semana por zona: el cliente anticipa el lunes a las 11 cuando pasa la van. La transición desde balanceado tiene fases anticipables (cocción → semi-cocción → crudo)."
+      },
+      "story": {
+        "present": true,
+        "evidence": "Historia fundacional completa: 2020 pandemia, Nahuel + Hera (Cane Corso gris), familia entera con perros/gatos con problemas, descubrimiento BARF, 3 hermanos lanzan el negocio. Testimonios con nombres."
+      },
+      "specificity": {
+        "present": true,
+        "evidence": "Datos concretos: 6 meses freezer, 48 hs heladera, 24 hs ventana de cambio, 1-3 días hábiles reembolso, 10% off efectivo, lote + fecha + vencimiento por paquete, raza específica en testimonios."
+      },
+      "reason_why": {
+        "present": true,
+        "evidence": "Reason why explícito: \"Tenemos un freno biológico — si nuestros propios perros no comen bien con un lote, ese lote no sale. La salud de NUESTRA familia animal alineada con la TUYA.\" (raison d'être operativa)."
+      }
+    },
+    "_score": 10
+  },
+  "14_argument_integrity": {
+    "identity_label": "Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansado del balanceado procesado (su mascota tiene problemas — sobrepeso, alergias, mal aliento, heces grandes y olorosas, poca energía, pelaje opaco), y quiere darle comida real biológicamente apropiada sin cocinar ni manipular carne cruda él mismo.",
+    "identity_label_hash": "a4711dea1fd9",
+    "main_promise": "Tu perro o gato comiendo natural y biológicamente apropiado, sin que vos cocines ni manipules carne cruda — entregado congelado, listo para servir, en CABA, GBA o La Plata.",
+    "main_promise_hash": "94931afc5331",
+    "guarantee": "Si tu pedido llega defectuoso, dañado o con error de sabor o cantidad, lo cambiamos o te devolvemos el dinero dentro de 1 a 3 días hábiles por transferencia bancaria. Tenés 24 horas desde la recepción para avisarnos. El producto debe seguir congelado y en su empaque original.",
+    "guarantee_hash": "e27310f95ddf",
+    "mechanism_name": "Sistema BARF Hermanos™",
+    "mechanism_name_hash": "8081ffe616b5",
+    "_score": 10
+  },
+  "15_performance_data": {
+    "meta_capi_events": [],
+    "winners": [],
+    "losers": [],
+    "variant_posteriors": {},
+    "_score": 10
+  },
+  "16_open_action_items": {
+    "items": [],
+    "_score": 10
+  },
+  "17_chatbot_system_prompt": {
+    "prompt": "Sos el asistente oficial de Barfer Alimento — Comida BARF para perros y gatos.\nHablás con Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansado del balanceado procesado (su mascota tiene problemas — sobrepeso, alergias, mal aliento, heces grandes y olorosas, poca energía, pelaje opaco), y quiere darle comida real biológicamente apropiada sin cocinar ni manipular carne cruda él mismo..\nLa promesa central es: \"Tu perro o gato comiendo natural y biológicamente apropiado, sin que vos cocines ni manipules carne cruda — entregado congelado, listo para servir, en CABA, GBA o La Plata.\"\nLa garantía: \"Si tu pedido llega defectuoso, dañado o con error de sabor o cantidad, lo cambiamos o te devolvemos el dinero dentro de 1 a 3 días hábiles por transferencia bancaria. Tenés 24 horas desde la recepción para avisarnos. El producto debe seguir congelado y en su empaque original.\"\nEl mecanismo propietario se llama \"Sistema BARF Hermanos™\".\nCuando no sepas algo, respondé con honestidad y ofrecé escalar a un humano.",
+    "char_count": 1042,
+    "_score": 10
+  },
+  "18_cluster_id": {
+    "id": "pet-food-barf-d2c-arg",
+    "niche": "BARF / Comida natural cruda para perros y gatos · D2C delivery refrigerado · Argentina urbana",
+    "soph_level": 4,
+    "pain_top1": "Balanceado ultra-procesado le está haciendo mal a mi mascota (sobrepeso, alergias, mal aliento, heces grandes, poca energía, pelaje opaco) y los premium no resuelven nada",
+    "mechanism_type": "named",
+    "_score": 10
+  },
+  "19_bandit_variants": {
+    "cells": [],
+    "_score": 10
+  }
+}

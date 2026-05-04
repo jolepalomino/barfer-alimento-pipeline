@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barfer Alimento — Comida BARF: Tu perro o gato comiendo natural, sin que vos cocines.</title>
+<meta name="lht-version" content="v6.1">
+<meta name="lht-score" content="112/120">
+<meta name="lht-updated" content="2026-05-04">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23D6A73B'/><text x='16' y='21.5' text-anchor='middle' font-family='Inter,sans-serif' font-weight='900' font-size='12' fill='%230B0B0D'>LHT</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--carbon:#0B0B0D;--gold:#D6A73B;--bone:#F5F4F1;--green:#16A34A;--red:#ef4444;--card:#15161A;--border:rgba(245,244,241,.08)}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--carbon);color:var(--bone);line-height:1.6;-webkit-font-smoothing:antialiased}
+.hero{padding:88px 24px 64px;text-align:center;background:radial-gradient(ellipse at top,rgba(214,167,59,.08),transparent 60%)}
+.hero .eyebrow{font-size:10px;font-weight:800;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,6vw,60px);line-height:1.05;letter-spacing:-1px;max-width:920px;margin:0 auto 20px}
+.hero h1 span{color:var(--gold)}
+.hero .subhead{font-size:clamp(16px,2vw,19px);color:rgba(245,244,241,.75);max-width:720px;margin:0 auto 32px;line-height:1.6}
+.cta-btn{display:inline-block;padding:18px 44px;background:var(--gold);color:var(--carbon);font-size:17px;font-weight:800;letter-spacing:.5px;border-radius:12px;text-decoration:none;transition:all .2s;box-shadow:0 4px 24px rgba(214,167,59,.3)}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(214,167,59,.5)}
+.proof-bar{max-width:900px;margin:40px auto 0;padding:20px 24px;background:var(--card);border:1px solid var(--border);border-radius:14px;display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+.proof-bar .pb-item{text-align:center}
+.proof-bar .pb-val{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--gold);line-height:1}
+.proof-bar .pb-lbl{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,244,241,.5);margin-top:4px}
+section{padding:72px 24px;max-width:960px;margin:0 auto;border-top:1px solid var(--border)}
+section h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,4vw,42px);letter-spacing:-.5px;text-align:center;margin-bottom:32px;line-height:1.1}
+section h2 span{color:var(--gold)}
+.pain-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:800px;margin:0 auto}
+.pain-list li{list-style:none;padding:18px 22px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--red);border-radius:0 12px 12px 0;font-size:15px;color:rgba(245,244,241,.85)}
+.mech-layer{max-width:780px;margin:0 auto 14px;padding:22px 28px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:0 14px 14px 0}
+.mech-layer .num{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--gold);line-height:1}
+.mech-layer .name{font-size:20px;font-weight:800;margin:6px 0 10px}
+.mech-layer .what{font-size:15px;line-height:1.7;color:rgba(245,244,241,.8)}
+.case-grid{display:grid;grid-template-columns:1fr;gap:14px;max-width:800px;margin:0 auto}
+.case{background:var(--card);border:1px solid rgba(22,163,74,.3);border-radius:14px;padding:20px 26px}
+.case .c-name{font-size:11px;font-weight:800;color:var(--green);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.case .c-result{font-size:26px;font-weight:900;color:var(--green);margin-bottom:8px;line-height:1.2}
+.case .c-context{font-size:14px;color:rgba(245,244,241,.8);margin-bottom:6px}
+.case .c-mech{font-size:13px;color:rgba(214,167,59,.8);font-weight:600}
+.offer-list{display:grid;grid-template-columns:1fr;gap:12px;max-width:720px;margin:0 auto 20px}
+.offer-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 22px}
+.offer-item .o-name{font-size:17px;font-weight:800;color:var(--gold);margin-bottom:4px}
+.offer-item .o-desc{font-size:14px;color:rgba(245,244,241,.75);line-height:1.65}
+.price-line{text-align:center;font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);letter-spacing:.5px;margin-top:20px}
+.no-guarantee{max-width:780px;margin:0 auto;background:rgba(139,92,246,.05);border:1px solid rgba(139,92,246,.25);border-radius:14px;padding:28px 32px}
+.no-guarantee h2{text-align:left;margin-bottom:16px;font-size:clamp(24px,3vw,32px)}
+.no-guarantee p{font-size:15px;line-height:1.75;color:rgba(245,244,241,.85)}
+.faq-item{max-width:780px;margin:0 auto 10px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 24px}
+.faq-item .q{font-size:16px;font-weight:800;color:var(--gold);margin-bottom:8px}
+.faq-item .a{font-size:14px;line-height:1.7;color:rgba(245,244,241,.8)}
+.cta-mid{text-align:center;padding:56px 24px;background:radial-gradient(ellipse at center,rgba(214,167,59,.08),transparent)}
+.cta-mid h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,3vw,32px);margin-bottom:20px}
+.cta-final{text-align:center;padding:72px 24px 96px}
+.cta-final h2{margin-bottom:16px}
+.cta-final .body{font-size:17px;color:rgba(245,244,241,.75);max-width:640px;margin:0 auto 32px}
+footer{padding:32px 24px;text-align:center;font-size:11px;color:rgba(245,244,241,.4);border-top:1px solid var(--border);letter-spacing:.5px}
+@media(max-width:680px){.pain-list{grid-template-columns:1fr}.proof-bar{gap:14px}.proof-bar .pb-val{font-size:28px}section{padding:48px 20px}}
+</style></head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansado del balanceado procesado (su mascota tiene problemas — sobrepeso, alergias, mal aliento, heces grandes y olorosas, poca energía, pelaje opaco), y quiere darle comida real biológicamente apropiada sin cocinar ni manipular carne cruda él mismo.</div>
+  <h1>Comida BARF: Tu perro o gato comiendo natural, sin que vos cocines.</h1>
+  <div class="subhead">Olvidate del balanceado ultra-procesado. Con Barfer Alimento, tu mascota recibe nutrición real, biológicamente apropiada, entregada congelada y lista para servir en tu puerta. La diferencia se ve en 30 días: pelaje, energía, heces, aliento.</div>
+  <a href="#cta-final" class="cta-btn">AGENDAR DIAGNÓSTICO →</a>
+  <div class="proof-bar"><div class="pb-item"><div class="pb-val">5+</div><div class="pb-lbl">Años de Experiencia</div></div><div class="pb-item"><div class="pb-val">1000+</div><div class="pb-lbl">Mascotas Felices</div></div></div>
+</div>
+
+<section>
+  <h2>¿Cansado de ver a tu mascota sufrir por el balanceado?</h2>
+  <ul class="pain-list"><li>Tu perro o gato tiene sobrepeso, alergias, mal aliento o poca energía.</li><li>Las heces de tu mascota son enormes y olorosas, señal de mala digestión.</li><li>Probaste mil balanceados premium o medicados, pero los problemas de salud persisten.</li><li>Sabés que la comida natural es mejor, pero no tenés tiempo ni ganas de cocinar o manipular carne cruda.</li></ul>
+</section>
+
+<section>
+  <h2>Te presento el Sistema BARF Hermanos™</h2>
+  <div style="text-align:center;max-width:680px;margin:0 auto 32px;color:rgba(245,244,241,.75);font-size:16px">Desarrollamos un método probado para que tu mascota reciba la dieta que su biología pide, sin que vos te compliques. Es la solución para una alimentación natural, segura y conveniente, diseñada por dueños de mascotas para dueños de mascotas.</div>
+  <div class="mech-layer"><div class="num">01</div><div class="name">Carne Biológicamente Apropiada</div><div class="what">Nuestros medallones BARF están formulados con la proporción ideal de músculo, hueso carnoso, vísceras, vegetales y suplementos. Sin cereales, conservantes ni aditivos. Cada receta es validada por una nutricionista y probada en nuestras propias mascotas, garantizando una dieta ancestral y completa.</div></div><div class="mech-layer"><div class="num">02</div><div class="name">Cadena de Frío End-to-End</div><div class="what">Controlamos cada etapa: desde la elaboración con fechas claras y número de lote, el congelado profundo en planta, hasta el transporte en camionetas refrigeradas o motos con conservadoras. Tu pedido llega congelado a tu freezer, listo para servir, manteniendo la frescura y seguridad de los ingredientes.</div></div><div class="mech-layer"><div class="num">03</div><div class="name">Logística Zonal Predecible</div><div class="what">Olvidate de las sorpresas. Cada barrio de CABA, GBA y La Plata tiene un día de entrega fijo. Usá nuestra calculadora online para saber la ración exacta y contá con soporte humano por WhatsApp para cualquier duda. Recibí tu pedido cuando lo esperás, sin complicaciones.</div></div>
+</section>
+
+<div class="cta-mid">
+  <h3>¿Listo para ver la transformación en la salud y vitalidad de tu compañero?</h3>
+  <a href="#cta-final" class="cta-btn">AGENDAR →</a>
+</div>
+
+<section>
+  <h2>Casos documentados de mascotas que cambiaron con Barfer</h2>
+  <div class="case-grid"><div class="case"><div class="c-name">Juana, la mestiza de 9 meses</div><div class="c-result">Mejoró notablemente el olor y el tamaño de las heces, y su energía se disparó.</div><div class="c-context">Antes, Juana tenía heces grandes y olorosas, y su dueño notaba que el balanceado no le sentaba bien.</div><div class="c-mech">→ La formulación biológicamente apropiada del Sistema BARF Hermanos™ permitió una digestión eficiente y una absorción óptima de nutrientes.</div></div><div class="case"><div class="c-name">Vito, el perro siempre alegre</div><div class="c-result">Su pelaje está hermoso, tiene una energía constante y la hora de comer es su momento favorito del día.</div><div class="c-context">Vito comió Barfer desde siempre, evitando los problemas comunes de los perros alimentados con balanceado.</div><div class="c-mech">→ La nutrición completa y balanceada de la Capa 1 del Sistema BARF Hermanos™ le brindó una base sólida para su desarrollo y bienestar.</div></div><div class="case"><div class="c-name">Gatas con pelaje brillante</div><div class="c-result">Pasaron de no comer balanceado a tener un pelaje hermoso y muchísimas energías con Barfer.</div><div class="c-context">Sus dueños estaban preocupados porque no aceptaban el balanceado y carecían de vitalidad.</div><div class="c-mech">→ La palatabilidad y los nutrientes reales de la Capa 1 del Sistema BARF Hermanos™ las conquistaron y transformaron su salud.</div></div><div class="case"><div class="c-name">Perro senior con nueva vitalidad</div><div class="c-result">Perdió 4 kg en 2 meses sin dieta forzada y recuperó las ganas de jugar, como si fuera más joven.</div><div class="c-context">Con 9 años, el perro tenía sobrepeso y poca energía, lo que preocupaba a su dueño.</div><div class="c-mech">→ La dieta natural y sin rellenos de la Capa 1 del Sistema BARF Hermanos™ optimizó su metabolismo y le devolvió la vitalidad.</div></div></div>
+</section>
+
+<section>
+  <h2>Qué incluye tu plan de alimentación BARF</h2>
+  <div class="offer-list"><div class="offer-item"><div class="o-name">Medallones BARF Formulados</div><div class="o-desc">Medallones crudos congelados con la proporción exacta de carne, hueso carnoso, vísceras, vegetales y suplementos, adaptados para perros y gatos de todas las edades y tamaños.</div></div><div class="offer-item"><div class="o-name">Huesos Carnosos Recreativos</div><div class="o-desc">Selección de huesos carnosos para complementar la dieta, promover la limpieza dental natural y enriquecer la experiencia alimenticia de tu mascota.</div></div><div class="offer-item"><div class="o-name">Guía de Transición y Soporte</div><div class="o-desc">Recibí una guía detallada para una transición suave desde el balanceado y acceso a nuestro soporte humano por WhatsApp para resolver todas tus dudas.</div></div></div>
+  <div class="price-line">Inversión: Planes mensuales desde ARS $40.000 (5kg) hasta $128.000 (20kg). 10% OFF pagando en efectivo. Envío gratis.</div>
+</section>
+
+<section class="no-guarantee">
+  <h2>Por qué no garantizamos resultados (y qué SÍ garantizamos)</h2>
+  <p>No prometemos curar enfermedades, perder kilos específicos ni reemplazar a tu veterinario. Eso sería irresponsable. Lo que SÍ garantizamos es un producto en perfectas condiciones, una cadena de frío impecable desde nuestra planta hasta tu freezer, y una entrega predecible en tu zona. Si algo de esto falla, lo reponemos o te devolvemos el dinero en 24 horas. La verdadera 'prueba' son los miles de dueños que ya vieron la diferencia y el consejo de tu veterinario holístico.</p>
+</section>
+
+<section>
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq-item"><div class="q">¿Es seguro darle carne cruda a mi mascota? ¿Y las bacterias?</div><div class="a">Sí, es seguro. Los perros y gatos son carnívoros por naturaleza, su sistema digestivo está diseñado para procesar carne cruda. En Barfer Alimento, controlamos la cadena de frío de principio a fin y usamos ingredientes de calidad para minimizar riesgos, garantizando un producto seguro y biológicamente apropiado.</div></div><div class="faq-item"><div class="q">No tengo mucho espacio en el freezer, ¿cómo conservo el alimento?</div><div class="a">Nuestros medallones están diseñados para optimizar el espacio. Se conservan hasta 6 meses en el freezer y 48 horas en la heladera una vez descongelados. Podés pedir la cantidad justa para tu mascota y recibir entregas periódicas gracias a nuestra logística zonal predecible.</div></div><div class="faq-item"><div class="q">¿Es muy caro el alimento BARF comparado con el balanceado premium?</div><div class="a">Al principio, la inversión puede parecer mayor, pero considerá el ahorro en visitas al veterinario por problemas de salud relacionados con la dieta. Muchos de nuestros clientes encuentran que el balanceado premium de alta gama tiene un costo similar, pero sin los beneficios de la comida real. La salud de tu mascota no tiene precio.</div></div><div class="faq-item"><div class="q">¿Cómo hago la transición de balanceado a BARF? ¿Mi mascota lo aceptará?</div><div class="a">Te proporcionamos una guía de transición detallada para que el cambio sea gradual y sin estrés. La mayoría de las mascotas aceptan el BARF con entusiasmo, ya que es su dieta natural. Nuestro equipo de soporte por WhatsApp también está disponible para acompañarte en cada paso del proceso.</div></div><div class="faq-item"><div class="q">Mi veterinario tradicional me dice que el balanceado es lo mejor, ¿por qué debería cambiar?</div><div class="a">Muchos veterinarios tradicionales tienen formación basada en la industria del balanceado. Sin embargo, cada vez más profesionales y dueños de mascotas descubren los beneficios de una dieta biológicamente apropiada. Te invitamos a investigar, ver los resultados en tu mascota y, si es posible, consultar con un veterinario holístico.</div></div><div class="faq-item"><div class="q">Me da fiaca manipular carne cruda, ¿Barfer me soluciona eso?</div><div class="a">¡Absolutamente! Esa es una de nuestras principales promesas. Nuestros medallones vienen listos para servir, congelados y porcionados. Solo tenés que sacarlos del freezer, descongelar y poner en el plato. Sin cocinar, sin picar, sin ensuciar. La comodidad de la comida natural en tu casa.</div></div>
+</section>
+
+<div id="cta-final" class="cta-final">
+  <h2>El último paso para una vida más sana y feliz para tu mascota</h2>
+  <div class="body">Dejá atrás el balanceado y dale a tu compañero la nutrición real que merece, con la comodidad que vos necesitás.</div>
+  <a href="#" class="cta-btn">AGENDAR DIAGNÓSTICO →</a>
+</div>
+
+<footer>LHT PRO · Barfer Alimento · 2026-05-04</footer>
+</body></html>

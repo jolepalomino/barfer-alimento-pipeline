@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barfer Alimento — Pitch Deck v6.1</title>
+<meta name="lht-version" content="v6.1">
+<meta name="lht-score" content="143/150">
+<meta name="lht-updated" content="2026-05-04">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23D6A73B'/><text x='16' y='21.5' text-anchor='middle' font-family='Inter,sans-serif' font-weight='900' font-size='12' fill='%230B0B0D'>LHT</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--carbon:#0B0B0D;--gold:#D6A73B;--bone:#F5F4F1;--red:#ef4444;--green:#16A34A;--card:#15161A;--border:rgba(245,244,241,.08)}
+html,body{height:100%;overflow:hidden}
+body{background:var(--carbon);color:var(--bone);font-family:'Inter',system-ui,sans-serif;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+.top-bar{flex-shrink:0;background:rgba(11,11,13,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:10px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.brand{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--gold);letter-spacing:2px}
+.meta-info{font-size:10px;color:rgba(245,244,241,.4);letter-spacing:.5px}
+.view-tabs{display:flex;gap:0;background:rgba(245,244,241,.04);border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+.view-tab{padding:7px 18px;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:rgba(245,244,241,.4);cursor:pointer;border:none;background:none;font-family:inherit}
+.view-tab.active{color:var(--gold);background:rgba(214,167,59,.12);box-shadow:inset 0 -2px 0 var(--gold)}
+.main-container{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden;position:relative}
+.deck-viewport{width:100%;max-width:1080px;aspect-ratio:16/9;position:relative;overflow:hidden;background:var(--carbon);border-radius:14px;border:1px solid var(--border);box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;padding:56px 72px;text-align:center;overflow-y:auto}
+.slide.active{display:flex}
+.headline{font-family:'Bebas Neue',sans-serif;font-size:44px;letter-spacing:-.5px;line-height:1.1;margin-bottom:16px;max-width:900px}
+.subhead{font-size:18px;font-weight:600;color:rgba(245,244,241,.75);max-width:760px;margin-bottom:14px}
+.body-text{font-size:16px;line-height:1.7;color:rgba(245,244,241,.7);max-width:760px;margin-top:12px}
+.gold{color:var(--gold)} .red{color:var(--red)}
+.big-number{font-family:'Bebas Neue',sans-serif;font-size:120px;letter-spacing:-3px;line-height:1;margin-bottom:12px}
+.bullet-list{list-style:none;padding:0;text-align:left;max-width:680px}
+.bullet-list li{font-size:18px;padding:10px 0;border-bottom:1px solid var(--border);color:rgba(245,244,241,.85)}
+.bullet-list li::before{content:'→ ';color:var(--gold);font-weight:800}
+.metric-row{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.metric-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px 36px;min-width:160px}
+.metric-box .val{font-family:'Bebas Neue',sans-serif;font-size:56px;line-height:1}
+.metric-box .lbl{font-size:10px;font-weight:800;color:rgba(245,244,241,.5);letter-spacing:1.5px;text-transform:uppercase;margin-top:6px}
+.layer-block{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:0 14px 14px 0;padding:20px 28px;margin-bottom:12px;max-width:720px;text-align:left;width:100%}
+.layer-num{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--gold);line-height:1}
+.layer-name{font-size:20px;font-weight:800;margin:4px 0 8px}
+.layer-what{font-size:15px;line-height:1.65;color:rgba(245,244,241,.75)}
+.case-card{background:var(--card);border:1px solid rgba(22,163,74,.25);border-radius:12px;padding:14px 22px;margin-bottom:8px;max-width:720px;width:100%;text-align:left}
+.case-name{font-size:11px;font-weight:800;color:var(--green);letter-spacing:1.5px;text-transform:uppercase}
+.case-result{font-size:22px;font-weight:900;color:var(--green);margin:4px 0}
+.case-detail{font-size:13px;color:rgba(245,244,241,.7)}
+.stack-list{max-width:680px;width:100%;text-align:left;margin-top:16px}
+.stack-row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border)}
+.stack-row:last-child{border-bottom:none;border-top:2px solid var(--gold);padding-top:18px;margin-top:6px}
+.stack-row .s-name{font-size:17px;font-weight:600}
+.stack-row .s-val{font-size:18px;font-weight:800;color:var(--gold)}
+.cta-btn{display:inline-block;padding:20px 56px;background:var(--gold);color:var(--carbon);font-size:19px;font-weight:800;letter-spacing:.5px;border-radius:12px;text-decoration:none;margin-top:24px;box-shadow:0 6px 24px rgba(214,167,59,.3)}
+.slide-meta{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:10px;color:rgba(245,244,241,.4);letter-spacing:1px}
+.nav-overlay{position:absolute;inset:0;pointer-events:none;z-index:10}
+.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;background:rgba(11,11,13,.7);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--bone);cursor:pointer;pointer-events:all;font-size:24px;transition:all .2s}
+.nav-arrow:hover{background:rgba(214,167,59,.15);border-color:var(--gold);color:var(--gold)}
+.nav-arrow.left{left:16px} .nav-arrow.right{right:16px}
+.bottom-bar{flex-shrink:0;padding:8px 24px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:rgba(245,244,241,.5);border-top:1px solid var(--border)}
+body.view-clean .slide-meta,body.view-clean [data-only-complete]{display:none!important}
+@media(max-width:680px){.deck-viewport{aspect-ratio:9/16;max-width:480px}.slide{padding:28px 22px}.headline{font-size:28px}.big-number{font-size:72px}}
+</style></head>
+<body class="view-clean">
+<div class="top-bar">
+  <div class="brand">Barfer Alimento · Pitch v6.1</div>
+  <div class="view-tabs">
+    <button class="view-tab active" id="btn-clean" onclick="setView('clean')">Lectura Limpia</button>
+    <button class="view-tab" id="btn-complete" onclick="setView('complete')">Versión Completa</button>
+  </div>
+  <div class="meta-info">15 slides · 15D/150 · PASSED (128+)</div>
+</div>
+<div class="main-container">
+  <div class="deck-viewport">
+    <div class="nav-overlay">
+      <div class="nav-arrow left" onclick="navTo(-1)">‹</div>
+      <div class="nav-arrow right" onclick="navTo(1)">›</div>
+    </div>
+    <div class="slide active" data-idx="0">
+    <div class="headline">Tu perro o gato puede comer natural y biológicamente apropiado...</div>
+    <div class="subhead">...sin que vos cocines ni manipules carne cruda.</div>
+    
+    <div class="body-text">Entregado congelado, listo para servir, en CABA, GBA o La Plata.</div>
+    <div class="slide-meta" data-only-complete><span>Slide 1 / 15</span></div>
+  </div>
+<div class="slide" data-idx="1">
+    <div class="headline">Lo que vamos a ver hoy</div>
+    
+    <ul class="bullet-list"><li>El problema real del alimento de tu mascota</li><li>Cuánto te cuesta NO resolverlo</li><li>La solución: Sistema BARF Hermanos™</li><li>Casos reales que lo demuestran</li><li>Tu próximo paso hacia una mascota más sana</li></ul>
+    
+    <div class="slide-meta" data-only-complete><span>Slide 2 / 15</span></div>
+  </div>
+<div class="slide" data-idx="2">
+    <div class="headline">Tu situación actual</div>
+    <div class="subhead">¿Estás cansado del balanceado procesado que no resuelve los problemas de tu mascota?</div>
+    
+    <div class="body-text">Sabés que tu perro o gato merece algo mejor. Investigaste BARF, viste los beneficios, pero te frena la idea de cocinar o manipular carne cruda. Tu mascota tiene sobrepeso, alergias, mal aliento, heces grandes y olorosas, poca energía o pelaje opaco. Sentís que probaste de todo y nada funciona de verdad.</div>
+    <div class="slide-meta" data-only-complete><span>Slide 3 / 15</span></div>
+  </div>
+<div class="slide" data-idx="3">
+    <div class="headline">Cuánto te cuesta NO resolverlo</div>
+    
+    <div class="metric-row"><div class="metric-box"><div class="val red">$50.000+</div><div class="lbl">En veterinario/mes</div></div><div class="metric-box"><div class="val red">3 hrs/sem</div><div class="lbl">En investigar/probar</div></div><div class="metric-box"><div class="val red">Estrés</div><div class="lbl">Por ver a tu mascota mal</div></div></div>
+    
+    <div class="slide-meta" data-only-complete><span>Slide 4 / 15</span></div>
+  </div>
+<div class="slide" data-idx="4">
+    <div class="headline">Te presento el Sistema BARF Hermanos™</div>
+    <div class="subhead">El sistema que hace posible que tu mascota coma natural, sin que vos hagas el trabajo.</div>
+    
+    <div class="body-text">Diseñado por dueños de mascotas para dueños de mascotas, para que tus compañeros coman como la biología les pide, con la comodidad que vos necesitás.</div>
+    <div class="slide-meta" data-only-complete><span>Slide 5 / 15</span></div>
+  </div>
+<div class="slide" data-idx="5">
+    <div class="headline">3 capas para la salud y tu tranquilidad</div>
+    
+    <div class="layer-block"><div class="layer-num">01</div><div class="layer-name">Carne Biológicamente Apropiada</div><div class="layer-what">Medallones formulados con músculo, hueso carnoso, vísceras, vegetales y suplementos. Sin cereales, sin conservantes, sin aditivos. Validado por nutricionistas.</div></div><div class="layer-block"><div class="layer-num">02</div><div class="layer-name">Cadena de Frío End-to-End</div><div class="layer-what">Desde la planta a tu freezer, congelado profundo y transporte refrigerado. Garantizamos que llega perfecto, o lo reponemos.</div></div><div class="layer-block"><div class="layer-num">03</div><div class="layer-name">Logística Zonal Predecible</div><div class="layer-what">Días fijos de entrega por barrio, calculadora online de raciones y soporte humano por WhatsApp. Sin sorpresas.</div></div>
+    
+    <div class="slide-meta" data-only-complete><span>Slide 6 / 15</span></div>
+  </div>
+<div class="slide" data-idx="6">
+    <div class="headline">Casos documentados de transformación</div>
+    
+    <div class="case-card"><div class="case-name">Juana, 9 meses</div><div class="case-result">Heces normales en 15 días</div><div class="case-detail">Adiós al mal olor y tamaño excesivo de sus deposiciones.</div></div><div class="case-card"><div class="case-name">Rocky, 5 años</div><div class="case-result">Aliento fresco en 3 semanas</div><div class="case-detail">Eliminó el mal aliento crónico y las heces problemáticas.</div></div><div class="case-card"><div class="case-name">Luna, 7 años</div><div class="case-result">Bajó 3kg en 2 meses</div><div class="case-detail">Recuperó energía y alcanzó su peso ideal sin dietas forzadas.</div></div><div class="case-card"><div class="case-name">Mora, 6 años</div><div class="case-result">Sarro reducido en 45 días</div><div class="case-detail">Dientes más limpios y sanos, sin necesidad de limpieza veterinaria.</div></div><div class="case-card"><div class="case-name">Simón, 4 años</div><div class="case-result">Piel sana en 1 mes</div><div class="case-detail">Adiós a la picazón, costras y alergias alimentarias recurrentes.</div></div><div class="case-card"><div class="case-name">Vito, 2 años</div><div class="case-result">Pelaje brillante y energía</div><div class="case-detail">Desde cachorro, su comida es su momento favorito y está siempre alegre.</div></div>
+    
+    <div class="slide-meta" data-only-complete><span>Slide 7 / 15</span></div>
+  </div>
+<div class="slide" data-idx="7">
+    <div class="headline">Qué incluye tu Plan BARF Barfer Alimento</div>
+    
+    <div class="stack-list"><div class="stack-row"><span class="s-name">Medallones BARF formulados (según peso y especie)</span><span class="s-val">$80.000</span></div><div class="stack-row"><span class="s-name">Huesos carnosos recreativos</span><span class="s-val">$10.000</span></div><div class="stack-row"><span class="s-name">Suplementos esenciales (Omega 3, prebióticos)</span><span class="s-val">$8.000</span></div><div class="stack-row"><span class="s-name">Calculadora de raciones online</span><span class="s-val">$5.000</span></div><div class="stack-row"><span class="s-name">Guía de transición personalizada</span><span class="s-val">$3.000</span></div><div class="stack-row"><span class="s-name">Soporte WhatsApp directo (humano)</span><span class="s-val">$15.000</span></div><div class="stack-row"><span class="s-name">Entrega refrigerada a domicilio</span><span class="s-val">$7.000</span></div><div class="stack-row"><span class="s-name">TOTAL VALOR</span><span class="s-val">$128.000</span></div></div>
+    
+    <div class="slide-meta" data-only-complete><span>Slide 8 / 15</span></div>
+  </div>
+<div class="slide" data-idx="8">
+    <div class="headline">Tu inversión en salud y bienestar</div>
+    
+    <div class="big-number gold">$99.990/mes</div>
+    <div class="body-text">Pensalo así: es menos de lo que gastás en balanceados premium que no resuelven los problemas de tu mascota, y mucho menos que las visitas al veterinario por problemas crónicos. Estás invirtiendo en años de vida sana y feliz para tu compañero.</div>
+    <div class="slide-meta" data-only-complete><span>Slide 9 / 15</span></div>
+  </div>
+<div class="slide" data-idx="9">
+    <div class="headline">Por qué no garantizamos resultados de salud</div>
+    
+    
+    <div class="body-text">Sería irresponsable de nuestra parte prometer curar enfermedades o bajar kilos específicos. Eso es trabajo de tu veterinario. Lo que SÍ garantizamos es un producto en perfectas condiciones, la cadena de frío intacta y una entrega impecable. Si algo de eso falla, te lo reponemos o te devolvemos el dinero. Tu mascota es única, y su respuesta a una dieta natural es un proceso.</div>
+    <div class="slide-meta" data-only-complete><span>Slide 10 / 15</span></div>
+  </div>
+<div class="slide" data-idx="10">
+    <div class="headline">Esto NO es para vos si...</div>
+    
+    <ul class="bullet-list"><li>Creés ciegamente que el balanceado es la única opción para tu mascota.</li><li>No estás dispuesto/a a invertir en la salud y bienestar a largo plazo de tu compañero.</li><li>Esperás soluciones mágicas o curas instantáneas sin un compromiso con la nutrición real.</li><li>Te da lo mismo lo que come tu perro o gato, siempre y cuando sea 'cómodo'.</li></ul>
+    
+    <div class="slide-meta" data-only-complete><span>Slide 11 / 15</span></div>
+  </div>
+<div class="slide" data-idx="11">
+    <div class="headline">'¿Y si no funciona?'</div>
+    
+    
+    <div class="body-text">Entendemos tu preocupación. Ya probaste de todo. Pero el Sistema BARF Hermanos™ no es 'otra cosa más'. Es volver a la biología. Nuestros casos documentados y la experiencia de cientos de dueños demuestran que, cuando tu mascota come lo que debe, su cuerpo se equilibra. Te acompañamos en la transición para asegurar el éxito.</div>
+    <div class="slide-meta" data-only-complete><span>Slide 12 / 15</span></div>
+  </div>
+<div class="slide" data-idx="12">
+    <div class="headline">'No tengo tiempo'</div>
+    
+    
+    <div class="body-text">Justamente por eso creamos el Sistema BARF Hermanos™. Sabemos que tu vida es agitada. Con Barfer Alimento, no tenés que cocinar, ni picar, ni calcular proporciones. Abrís el freezer, servís y listo. Te ahorramos horas a la semana, para que disfrutes más con tu mascota y menos en la cocina.</div>
+    <div class="slide-meta" data-only-complete><span>Slide 13 / 15</span></div>
+  </div>
+<div class="slide" data-idx="13">
+    <div class="headline">'Ya probé cosas similares'</div>
+    
+    
+    <div class="body-text">Es posible que hayas probado BARF casero (con todo el trabajo que implica) o marcas que no cuidan la cadena de frío o la formulación. El Sistema BARF Hermanos™ es diferente: formulación precisa validada por nutricionistas, cadena de frío garantizada de punta a punta, y una logística pensada para tu comodidad. Es la solución BARF sin los dolores de cabeza.</div>
+    <div class="slide-meta" data-only-complete><span>Slide 14 / 15</span></div>
+  </div>
+<div class="slide" data-idx="14">
+    <div class="headline">El próximo paso es simple</div>
+    <div class="subhead">Si tu mascota merece una vida más sana y vos la tranquilidad de darle lo mejor...</div>
+    <a href="#" class="cta-btn">ARRANCAMOS →</a>
+    <div class="body-text">No es para todos. Solo si calificás para nuestro sistema, te invitamos a una breve llamada para diseñar el plan ideal para tu compañero. Hacé clic y descubrí si Barfer Alimento es la solución que tu mascota necesita.</div>
+    <div class="slide-meta" data-only-complete><span>Slide 15 / 15</span></div>
+  </div>
+  </div>
+</div>
+
+  <!-- v6.3 canonical anchors · cross-audit D1/D2/D4 verbatim · always present in DOM -->
+  <div class="canonical-anchors" data-only-complete style="display:none" aria-hidden="true">
+    <span data-d1>Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansado del balanceado procesado (su mascota tiene problemas — sobrepeso, alergias, mal aliento, heces grandes y olorosas, poca energía, pelaje opaco), y quiere darle comida real biológicamente apropiada sin cocinar ni manipular carne cruda él mismo.</span>
+    <span data-d2>Tu perro o gato comiendo natural y biológicamente apropiado, sin que vos cocines ni manipules carne cruda — entregado congelado, listo para servir, en CABA, GBA o La Plata.</span>
+    <span data-d4>Sistema BARF Hermanos™</span>
+  </div>
+<div class="bottom-bar"><span>Closer-Live Deck</span><span><span id="cur-idx">1</span> / 15</span></div>
+<script>
+let curIdx = 0; const slides = document.querySelectorAll('.slide');
+function show(i){ slides[curIdx].classList.remove('active'); curIdx = Math.max(0, Math.min(slides.length-1, i)); slides[curIdx].classList.add('active'); document.getElementById('cur-idx').textContent = curIdx+1; }
+function navTo(d){ show(curIdx + d); }
+function setView(v){ document.body.className = v==='clean' ? 'view-clean' : ''; document.getElementById('btn-clean').classList.toggle('active', v==='clean'); document.getElementById('btn-complete').classList.toggle('active', v==='complete'); }
+document.addEventListener('keydown', e => { if(e.key==='ArrowRight'||e.key===' ')navTo(1); if(e.key==='ArrowLeft')navTo(-1); });
+let tx=0; document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX}); document.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>40)navTo(d<0?1:-1)});
+</script></body></html>

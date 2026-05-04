@@ -1,0 +1,346 @@
+{
+  "client_name": "Barfer Alimento",
+  "speaker_name": "Nahuel (cofundador, dueño de Hera la Cane Corso gris que originó el proyecto)",
+  "identity_label": "Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansado del balanceado procesado (su mascota tiene problemas — sobrepeso, alergias, mal aliento, heces grandes y olorosas, poca energía, pelaje opaco), y quiere darle comida real biológicamente apropiada sin cocinar ni manipular carne cruda él mismo.",
+  "main_promise": "Tu perro o gato comiendo natural y biológicamente apropiado, sin que vos cocines ni manipules carne cruda — entregado congelado, listo para servir, en CABA, GBA o La Plata.",
+  "mechanism_name": "Sistema BARF Hermanos™",
+  "whatsapp_number": "",
+  "logo_url": "https://assets.cdn.filesafe.space/L5MNZ8pUDT2M27fzgg17/media/69969822b3d5f8e7d4740b10.png",
+  "vsl_embed": {
+    "provider": "wistia",
+    "media_id": "TU_MEDIA_ID_AQUI",
+    "fallback_note": "Operador: reemplazar con el media_id real del VSL del cliente."
+  },
+  "locale": {
+    "country_order": [
+      "ar",
+      "mx",
+      "co",
+      "cl",
+      "es",
+      "pe",
+      "uy",
+      "us"
+    ],
+    "initial_country": "auto"
+  },
+  "hero": {
+    "eyebrow": "Dueño de perro o gato en CABA, GBA o La Plata, que ya invest",
+    "h1_prefix": "Te ayudamos a lograr ",
+    "h1_gold": "Tu perro o gato comiendo natural y biológicamente apropiado, sin que vos cocines",
+    "h1_suffix": ".",
+    "guarantee_sub": "SI TU PEDIDO LLEGA DEFECTUOSO, DAÑADO O ",
+    "sub_text": "Mirá el video. Si resuena, agendá. 12+ casos documentados.",
+    "cta_text": "AGENDÁ TU LLAMADA",
+    "disclaimer": "Este sitio no es parte de Facebook ni está avalado por Facebook Inc."
+  },
+  "quiz": {
+    "q1": {
+      "title": "¿En qué zona vivís?",
+      "subtitle": "Seleccioná la opción que mejor te represente.",
+      "options": [
+        {
+          "value": "opt_1",
+          "label": "Vivo en CABA",
+          "score": 4,
+          "disqualify": false
+        },
+        {
+          "value": "opt_2",
+          "label": "Vivo en GBA (Norte, Sur u Oeste)",
+          "score": 3,
+          "disqualify": false
+        },
+        {
+          "value": "opt_3",
+          "label": "Vivo en La Plata",
+          "score": 2,
+          "disqualify": false
+        },
+        {
+          "value": "opt_4",
+          "label": "Vivo en el interior del país (fuera de CABA, GBA o La Plata)",
+          "score": 1,
+          "disqualify": false
+        }
+      ]
+    },
+    "q2": {
+      "title": "¿Qué tipo de mascota tenés?",
+      "subtitle": "Nos ayuda a personalizar la propuesta.",
+      "options": [
+        {
+          "value": "opt_1",
+          "label": "Tengo perro/s",
+          "score": 4,
+          "disqualify": false
+        },
+        {
+          "value": "opt_2",
+          "label": "Tengo gato/s",
+          "score": 3,
+          "disqualify": false
+        },
+        {
+          "value": "opt_3",
+          "label": "Tengo perros y gatos",
+          "score": 2,
+          "disqualify": false
+        }
+      ]
+    },
+    "q3": {
+      "title": "¿Qué edad tiene tu mascota principal?",
+      "subtitle": "Priorizamos a quienes están listos.",
+      "options": [
+        {
+          "value": "opt_1",
+          "label": "Es un cachorro (menos de 1 año)",
+          "score": 4,
+          "disqualify": false
+        },
+        {
+          "value": "opt_2",
+          "label": "Es un adulto (1 a 7 años)",
+          "score": 3,
+          "disqualify": false
+        },
+        {
+          "value": "opt_3",
+          "label": "Es un senior (más de 7 años)",
+          "score": 2,
+          "disqualify": false
+        }
+      ]
+    },
+    "q4": {
+      "title": "¿Qué tipo de alimentación le das actualmente a tu mascota?",
+      "subtitle": "Elegí la que más te pese.",
+      "options": [
+        {
+          "value": "opt_1",
+          "label": "Solo balanceado procesado",
+          "score": 4,
+          "disqualify": false
+        },
+        {
+          "value": "opt_2",
+          "label": "Balanceado premium o 'natural'",
+          "score": 3,
+          "disqualify": false
+        },
+        {
+          "value": "opt_3",
+          "label": "Dieta BARF casera (yo la preparo)",
+          "score": 2,
+          "disqualify": false
+        },
+        {
+          "value": "opt_4",
+          "label": "Dieta BARF comprada (de otra marca)",
+          "score": 1,
+          "disqualify": false
+        },
+        {
+          "value": "opt_5",
+          "label": "Alimentación mixta (balanceado + BARF o comida casera)",
+          "score": 1,
+          "disqualify": false
+        }
+      ]
+    },
+    "q5": {
+      "title": "¿Tu mascota presenta alguno de estos problemas de salud?",
+      "subtitle": "Tu punto de partida.",
+      "options": [
+        {
+          "value": "opt_1",
+          "label": "Sobrepeso o dificultad para mantener un peso sano",
+          "score": 4,
+          "disqualify": false
+        },
+        {
+          "value": "opt_2",
+          "label": "Alergias, picazón, dermatitis o problemas de piel",
+          "score": 3,
+          "disqualify": false
+        },
+        {
+          "value": "opt_3",
+          "label": "Mal aliento, sarro o problemas dentales",
+          "score": 2,
+          "disqualify": false
+        },
+        {
+          "value": "opt_4",
+          "label": "Heces grandes, olorosas, blandas o problemas digestivos",
+          "score": 1,
+          "disqualify": false
+        },
+        {
+          "value": "opt_5",
+          "label": "Poca energía, apatía o pelaje opaco",
+          "score": 1,
+          "disqualify": false
+        },
+        {
+          "value": "opt_6",
+          "label": "Problemas renales, urinarios o articulares",
+          "score": 1,
+          "disqualify": false
+        },
+        {
+          "value": "opt_7",
+          "label": "Ninguno, mi mascota está perfecta",
+          "score": 1,
+          "disqualify": false
+        }
+      ]
+    },
+    "q6": {
+      "title": "¿Qué tan familiarizado estás con la dieta BARF (Biologically Appropriate Raw Food)?",
+      "subtitle": "Contanos brevemente qué vendés.",
+      "placeholder": "Ej: mentoría ejecutiva para CFOs...",
+      "maxlength": 300
+    },
+    "q7": {
+      "title": "¿Cuál es tu nombre completo?",
+      "subtitle": "Para dirigirnos a vos correctamente.",
+      "placeholder": "Tu nombre completo"
+    },
+    "q8": {
+      "title": "¿Cuál es tu email?",
+      "subtitle": "Te enviaremos la confirmación.",
+      "placeholder": "tu@email.com"
+    },
+    "q9": {
+      "title": "¿Cuál es tu número de WhatsApp?",
+      "subtitle": "Para enviarte recordatorios.",
+      "placeholder": "11 1234-5678"
+    },
+    "q10": {
+      "title": "¿Cuál es tu Instagram?",
+      "subtitle": "Para conocer tu presencia digital.",
+      "placeholder": "@tuinstagram"
+    },
+    "q11": {
+      "title": "Confirmación de Asistencia",
+      "subtitle": "La reunión es por Zoom y será grabada. ¿Te comprometés a estar presente?",
+      "options": [
+        {
+          "value": "si_zoom",
+          "label": "Sí, estaré en Zoom en el horario agendado",
+          "score": 2,
+          "disqualify": false
+        },
+        {
+          "value": "no_zoom",
+          "label": "No me presentaré",
+          "score": 0,
+          "disqualify": true
+        }
+      ]
+    }
+  },
+  "nocalificado": {
+    "headline": "Gracias por tu interés",
+    "body": "Nuestro programa está diseñado para Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansa. Seguinos en Instagram para contenido que te ayude a llegar.",
+    "cta_text": "Seguinos en Instagram →",
+    "ig_handle": "@jolepalomino"
+  },
+  "booking": {
+    "headline_template": "{firstName}, elegí tu horario",
+    "subline_default": "Calificación completa. El siguiente paso es agendar tu diagnóstico.",
+    "tier_messages": {
+      "hot": "Sos un match muy fuerte. Nahuel (cofundador, dueño de Hera la Cane Corso gris que originó el proyecto) te espera.",
+      "warm": "Hay potencial. Agendá para ver si hay fit mutuo.",
+      "cold": "Vemos potencial pero depende de detalles. Agendá si querés profundizar."
+    },
+    "anchor_1": {
+      "title": "El mecanismo",
+      "body": "Sistema BARF Hermanos™"
+    },
+    "anchor_2": {
+      "title": "La promesa",
+      "body": "Tu perro o gato comiendo natural y biológicamente apropiado, sin que vos cocines ni manipules carne cruda — entregado congelado, listo para servir, en CABA, GBA o La Plata."
+    },
+    "anchor_3": {
+      "title": "Qué esperar",
+      "body": "30 min · sin pitch · diagnóstico real"
+    },
+    "what_to_bring": [
+      "Tu pantalla con números reales últimos 90 días",
+      "Preguntas sobre Sistema BARF Hermanos™",
+      "30 min sin distracciones · cámara prendida"
+    ]
+  },
+  "gracias": {
+    "headline": "¡Tu llamada está agendada!",
+    "subheadline": "Recibirás confirmación por email + recordatorio 1h antes",
+    "n1_video_script": {
+      "block_1_confirmacion_0_10s": "Hola {firstName}, felicitaciones por agendar tu llamada con Nahuel (cofundador, dueño de Hera la Cane Corso gris que originó el proyecto). Tu slot está reservado.",
+      "block_2_presentacion_10_20s": "Soy Nahuel (cofundador, dueño de Hera la Cane Corso gris que originó el proyecto). Operando desde 2020 (5+ años en el mercado argentino)",
+      "block_3_que_va_a_pasar_20_35s": "En 30 min vamos a: 1) Diagnosticar tu situación actual. 2) Ver si Sistema BARF Hermanos™ te aplica. 3) Si hay fit, hablamos de trabajar juntos. Si no, te vas con plan claro.",
+      "block_4_homework_35_45s": "Antes de la llamada: traé tus números reales de los últimos 90 días y 2-3 preguntas específicas sobre Sistema BARF Hermanos™.",
+      "block_5_anticipacion_testimonial_45_55s": "El último operador similar a vos: Matías Lago (Pet Food BARF). Antes: Buscaba alternativa al balanceado masivo procesado para gatas jóvenes. Preocupación por salud a largo plazo.. Después: Después de meses con BARF: pelaje hermoso, muchísima energía sostenida en ambas gatas. La hora de comer es el momento más esperado del día..",
+      "block_6_logistica_55_65s": "Guardá mi WhatsApp. El link de Zoom llega por email 1 hora antes. Si surge algo, avisame con tiempo.",
+      "block_7_cierre_65_75s": "Nos vemos pronto. Tu perro o gato dejando de comer ULTRA-PROCESADO con cereales y conservantes, y empezando a comer carne real biológicamente apropiada — sin que vos te conviertas en cocinero canino, sin que rompas la cadena de frío, y sin sorpresas en la entrega. La diferencia se ve en 30 días: pelaje, energía, heces, aliento."
+    },
+    "whatsapp_confirm": {
+      "cta_text": "Confirmá por WhatsApp",
+      "prefilled_message": "Hola Nahuel (cofundador, dueño de Hera la Cane Corso gris que originó el proyecto), soy {first_name}. Confirmo mi llamada {date}. ¡Gracias!"
+    },
+    "stats_grid": [
+      {
+        "val": "12+",
+        "label": "Casos documentados"
+      },
+      {
+        "val": "10",
+        "label": "Ángulos validados"
+      },
+      {
+        "val": "12+",
+        "label": "Insights VoC"
+      }
+    ],
+    "nurture_schedule": [
+      {
+        "when": "Hoy",
+        "what": "Email 1: confirmación de llamada + qué esperar"
+      },
+      {
+        "when": "Mañana",
+        "what": "Video corto (3-5 min) profundizando en Sistema BARF Hermanos™"
+      },
+      {
+        "when": "Día antes",
+        "what": "Email con pre-call prep + link de Zoom confirmado"
+      },
+      {
+        "when": "1h antes",
+        "what": "Recordatorio por WhatsApp con link directo"
+      }
+    ],
+    "rewatch_vsl_label": "Ver VSL de nuevo",
+    "reschedule_label": "Reagendar llamada"
+  },
+  "ghl": {
+    "webhook_placeholder": "https://services.leadconnectorhq.com/hooks/YOUR_LOCATION_ID/webhook-trigger/YOUR_HOOK_ID",
+    "next_step_url": "/booking-page",
+    "gracias_url": "/gracias-por-agendar"
+  },
+  "_bundle_meta": {
+    "slug": "barfer-alimento",
+    "generated_at": "2026-05-04T17:52:10.406Z",
+    "brain_hash": "490e707b42fadf189414e1998dfdb4a69c014f96a646cdb2e41feed7bbe96ae2",
+    "constants_hash": "f58933e491f7ac8ec8a40001dac89a86f9a40272ff7f8ee5066237dfc323732b",
+    "combined_hash": "dd4021d7a09c59aef2e9ad2602b4f64d3dc30f64d818063f93a8fea7495cf675",
+    "cache_hit": true,
+    "cost_usd": 0.00318,
+    "latency_ms": 86600,
+    "model": "gemini-2.5-flash",
+    "prompt_tokens": 9522,
+    "candidate_tokens": 8229
+  }
+}

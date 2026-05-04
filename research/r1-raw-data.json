@@ -1,0 +1,99 @@
+{
+  "_meta": {
+    "stage": "R1",
+    "slug": "barfer-alimento",
+    "generated_at": "2026-05-04T17:42:20.921Z",
+    "brain_built_this_run": false
+  },
+  "intake": {
+    "required": 8,
+    "complete": 8,
+    "items": [
+      {
+        "field": "client_name",
+        "present": true
+      },
+      {
+        "field": "main_promise",
+        "present": true
+      },
+      {
+        "field": "target_market",
+        "present": true
+      },
+      {
+        "field": "guarantee",
+        "present": true
+      },
+      {
+        "field": "mechanism_name",
+        "present": true
+      },
+      {
+        "field": "avatar",
+        "present": true
+      },
+      {
+        "field": "proof_stack",
+        "present": true
+      },
+      {
+        "field": "assets",
+        "present": true
+      }
+    ]
+  },
+  "ingest_manifest": {
+    "sources_count": 9,
+    "total_bytes": 36569,
+    "sources": [
+      {
+        "type": "transcript",
+        "name": "raw/competitor-intel.md",
+        "bytes": 6904
+      },
+      {
+        "type": "transcript",
+        "name": "raw/scrape-faq.md",
+        "bytes": 2556
+      },
+      {
+        "type": "transcript",
+        "name": "raw/scrape-home.md",
+        "bytes": 1743
+      },
+      {
+        "type": "transcript",
+        "name": "raw/scrape-nosotros.md",
+        "bytes": 1881
+      },
+      {
+        "type": "transcript",
+        "name": "raw/scrape-politicas.md",
+        "bytes": 985
+      },
+      {
+        "type": "transcript",
+        "name": "raw/scrape-tienda.md",
+        "bytes": 1880
+      },
+      {
+        "type": "transcript",
+        "name": "raw/scrape-zonas-entrega.md",
+        "bytes": 1347
+      },
+      {
+        "type": "transcript",
+        "name": "raw/testimonials-homepage.md",
+        "bytes": 3204
+      },
+      {
+        "type": "transcript",
+        "name": "raw/voc-seed-200phrases.md",
+        "bytes": 16069
+      }
+    ]
+  },
+  "brain_present": true,
+  "audit_score": 9.63
+}

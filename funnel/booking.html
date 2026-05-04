@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barfer Alimento · Agendá tu llamada</title>
+<meta name="lht-version" content="v6.3"><meta name="lht-piece" content="funnel-booking"><meta name="lht-client" content="barfer-alimento"><meta name="lht-updated" content="2026-05-04"><meta name="lht-bundle-hash" content="dd4021d7a09c59aef2e9ad2602b4f64d3dc30f64d818063f93a8fea7495cf675">
+<meta name="lht-identity-label" content="Dueño de perro o gato en CABA, GBA o La Plata, que ya investigó BARF, está cansado del balanceado procesado (su mascota tiene problemas — sobrepeso, alergias, mal aliento, heces grandes y olorosas, poca energía, pelaje opaco), y quiere darle comida real biológicamente apropiada sin cocinar ni manipular carne cruda él mismo."><meta name="lht-main-promise" content="Tu perro o gato comiendo natural y biológicamente apropiado, sin que vos cocines ni manipules carne cruda — entregado congelado, listo para servir, en CABA, GBA o La Plata."><meta name="lht-mechanism-name" content="Sistema BARF Hermanos™">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF6EE;--text:#1F1F1F;--accent:#C97B5C;--secondary:#3B7A4E;--primary:#3B7A4E;--card:#3B7A4E26;--font-display:'Fraunces','Playfair Display',serif;--font-body:'Inter','Inter',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+.nav{position:sticky;top:0;z-index:100;padding:12px 20px;background:#FAF6EEEB;backdrop-filter:blur(20px);border-bottom:1px solid #C97B5C1A;text-align:center}
+.nav img{height:30px}
+.bk-wrap{max-width:900px;margin:0 auto;padding:32px 20px}
+.bk-header{background:linear-gradient(135deg,#C97B5C14,#C97B5C05);border:1px solid #C97B5C2E;border-radius:16px;padding:24px 28px;margin-bottom:24px}
+.bk-badge{display:inline-block;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:100px;margin-bottom:10px}
+.bk-badge.hot{background:rgba(22,163,74,.15);color:#16A34A;border:1px solid rgba(22,163,74,.3)}
+.bk-badge.warm{background:#C97B5C26;color:#C97B5C;border:1px solid #C97B5C4D}
+.bk-badge.cold{background:#1F1F1F0F;color:#1F1F1F80;border:1px solid #1F1F1F1F}
+.bk-headline{font-family:var(--font-display);font-size:clamp(26px,4vw,38px);font-weight:800;line-height:1.1;margin-bottom:8px}
+.bk-sub{font-size:14px;color:#1F1F1FA6;line-height:1.6}
+.bk-profile{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+@media(min-width:640px){.bk-profile{grid-template-columns:repeat(4,1fr)}}
+.bk-profile .pcard{background:var(--card);border:1px solid #1F1F1F0F;border-radius:10px;padding:10px 14px}
+.bk-profile .pcard .plabel{font-size:8px;font-weight:800;color:#1F1F1F66;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.bk-profile .pcard .pval{font-size:13px;color:#1F1F1F;font-weight:600}
+.anchors{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:24px}
+@media(min-width:640px){.anchors{grid-template-columns:repeat(3,1fr)}}
+.anchor{background:var(--card);border:1px solid #1F1F1F14;border-left:3px solid #C97B5C;border-radius:0 12px 12px 0;padding:14px 18px}
+.anchor .t{font-size:9px;font-weight:800;color:#C97B5C;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.anchor .b{font-size:14px;line-height:1.6;color:#1F1F1FD9}
+.calendar-slot{background:var(--card);border:2px dashed #1F1F1F1F;border-radius:16px;min-height:500px;padding:40px 24px;display:flex;align-items:center;justify-content:center;text-align:center;margin-bottom:24px}
+.calendar-slot .note{max-width:420px;color:#1F1F1F8C;font-size:13px;line-height:1.7}
+.calendar-slot .note .title{font-family:var(--font-display);font-size:22px;color:#C97B5C;margin-bottom:10px;font-weight:700}
+.bring{background:#C97B5C0A;border:1px solid #C97B5C2E;border-radius:12px;padding:20px 24px}
+.bring h3{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#C97B5C;margin-bottom:10px}
+.bring ul{list-style:none;padding:0}
+.bring li{font-size:14px;line-height:1.8;color:#1F1F1FD9;padding-left:22px;position:relative}
+.bring li::before{content:'✓';position:absolute;left:0;color:#16A34A;font-weight:800}
+.disq-block{background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.3);border-radius:14px;padding:24px;text-align:center;display:none}
+.disq-block.show{display:block}
+.disq-block h3{color:#8B5CF6;margin-bottom:10px;font-family:var(--font-display);font-size:22px}
+</style></head>
+<body>
+<nav class="nav"><img src="https://assets.cdn.filesafe.space/L5MNZ8pUDT2M27fzgg17/media/69969822b3d5f8e7d4740b10.png" alt="Barfer Alimento"></nav>
+
+<div class="bk-wrap">
+<div class="bk-header">
+  <div class="bk-badge" id="tierBadge">Calificación Completa</div>
+  <h1 class="bk-headline" id="bkHeadline">Elegí tu horario, elegí tu horario</h1>
+  <p class="bk-sub" id="bkSub">Calificación completa. El siguiente paso es agendar tu diagnóstico.</p>
+  <div class="bk-profile" id="bkProfile">
+    <div class="pcard"><div class="plabel">Negocio</div><div class="pval" id="pNegocio">—</div></div>
+    <div class="pcard"><div class="plabel">Facturación</div><div class="pval" id="pFactu">—</div></div>
+    <div class="pcard"><div class="plabel">Inversión Ads</div><div class="pval" id="pInv">—</div></div>
+    <div class="pcard"><div class="plabel">Ticket</div><div class="pval" id="pTicket">—</div></div>
+  </div>
+</div>
+
+<div id="qualifiedBlock">
+<div class="anchors">
+  <div class="anchor"><div class="t">El mecanismo</div><div class="b">Sistema BARF Hermanos™</div></div>
+  <div class="anchor"><div class="t">La promesa</div><div class="b">Tu perro o gato comiendo natural y biológicamente apropiado, sin que vos cocines ni manipules carne cruda — entregado congelado, listo para servir, en CABA, GBA o La Plata.</div></div>
+  <div class="anchor"><div class="t">Qué esperar</div><div class="b">30 min · sin pitch · diagnóstico real</div></div>
+</div>
+
+<div class="calendar-slot">
+  <div class="note">
+    <div class="title">Calendario</div>
+    <p>Operador: reemplazar este div con el iframe del calendario GHL del closer. El widget debe pasar utms + lead fields automáticamente.</p>
+    <p style="margin-top:12px;opacity:.7">&lt;!-- GHL_CALENDAR_IFRAME:START --&gt;<br>&lt;!-- Pegá aquí el iframe de GoHighLevel --&gt;<br>&lt;!-- GHL_CALENDAR_IFRAME:END --&gt;</p>
+  </div>
+</div>
+
+<div class="bring"><h3>Qué traer a la llamada</h3><ul><li>Tu pantalla con números reales últimos 90 días</li><li>Preguntas sobre Sistema BARF Hermanos™</li><li>30 min sin distracciones · cámara prendida</li></ul></div>
+</div>
+
+<div class="disq-block" id="disqBlock">
+  <h3>Por ahora no somos un fit</h3>
+  <p style="color:#1F1F1FD9;font-size:14px;line-height:1.7">Nuestro programa está diseñado para negocios con ciertos criterios. Seguinos en Instagram para contenido que te ayude a llegar.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  const raw = sessionStorage.getItem('lht_lead');
+  if (!raw) return;
+  try {
+    const lead = JSON.parse(raw);
+    const first = (lead.firstName || (lead.name||'').split(' ')[0] || '').trim();
+    const tier = (lead.leadQuality || '').toLowerCase().includes('hot') ? 'hot' :
+                 (lead.leadQuality || '').toLowerCase().includes('warm') ? 'warm' :
+                 (lead.leadQuality || '').toLowerCase().includes('cold') ? 'cold' : 'warm';
+    const tierLabels = { hot:'CALIFICACIÓN ALTA', warm:'CALIFICACIÓN MEDIA', cold:'CALIFICACIÓN BAJA' };
+    const tierMsgs = {"hot":"Sos un match muy fuerte. Nahuel (cofundador, dueño de Hera la Cane Corso gris que originó el proyecto) te espera.","warm":"Hay potencial. Agendá para ver si hay fit mutuo.","cold":"Vemos potencial pero depende de detalles. Agendá si querés profundizar."};
+    const badge = document.getElementById('tierBadge');
+    badge.className = 'bk-badge ' + tier;
+    badge.textContent = tierLabels[tier] || 'Calificación Completa';
+    if (first) document.getElementById('bkHeadline').textContent = first + ', elegí tu horario';
+    const msg = tierMsgs[tier] || '';
+    if (msg) document.getElementById('bkSub').textContent = msg.replace('{speaker_name}', 'Nahuel (cofundador, dueño de Hera la Cane Corso gris que originó el proyecto)');
+    document.getElementById('pNegocio').textContent = lead.tipoNegocioLabel || lead.tipoNegocio || '—';
+    document.getElementById('pFactu').textContent = lead.facturacionLabel || lead.facturacion || '—';
+    document.getElementById('pInv').textContent = lead.inversionAdsLabel || lead.inversionAds || '—';
+    document.getElementById('pTicket').textContent = lead.precioServicioLabel || lead.precioServicio || '—';
+    if (lead.disqualified) {
+      document.getElementById('qualifiedBlock').style.display = 'none';
+      document.getElementById('disqBlock').classList.add('show');
+    }
+  } catch(e){}
+})();
+</script>
+</body></html>
