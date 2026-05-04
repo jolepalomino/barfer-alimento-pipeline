@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Brand · Barfer Alimento · 3 Hermanos</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%233B7A4E'/><text x='16' y='21.5' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-weight='900' font-size='12' fill='%23FAF6EE'>BA</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#3B7A4E; --green-dark:#1F4A2E; --clay:#C97B5C; --amber:#E8A857;
+  --cream:#FAF6EE; --white:#FFFFFF; --charcoal:#1F1F1F; --muted:#5C5C5C; --border:#E0DCCF;
+}
+body{background:var(--cream);color:var(--charcoal);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--green);text-decoration:none}
+.container{max-width:920px;margin:0 auto;padding:60px 32px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:16px 32px;display:flex;justify-content:space-between;align-items:center}
+.topbar .brand{font-size:11px;font-weight:800;letter-spacing:3px;color:var(--green);text-transform:uppercase}
+.topbar .back{font-size:12px;color:var(--muted)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--clay);margin-bottom:16px}
+h1{font-family:'Fraunces',serif;font-size:54px;font-weight:600;line-height:1.05;letter-spacing:-1.5px;color:var(--green-dark);margin-bottom:24px}
+h1 em{font-style:italic;color:var(--clay)}
+h2{font-family:'Fraunces',serif;font-size:32px;font-weight:600;line-height:1.15;letter-spacing:-0.5px;color:var(--green-dark);margin:64px 0 20px}
+h3{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--green-dark);margin:32px 0 12px}
+.lede{font-size:19px;color:var(--muted);max-width:680px;line-height:1.5;margin-bottom:48px}
+.section{margin-bottom:56px}
+p{margin-bottom:16px}
+strong{color:var(--green-dark);font-weight:700}
+.callout{background:var(--white);border-left:4px solid var(--green);padding:24px 28px;margin:32px 0;border-radius:0 8px 8px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.callout p{font-size:17px;font-style:italic;color:var(--charcoal);line-height:1.55}
+.callout .attr{display:block;font-size:13px;font-style:normal;color:var(--muted);margin-top:8px;font-weight:600}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:24px 0}
+@media(max-width:760px){.grid-2{grid-template-columns:1fr}}
+.card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:28px}
+.card h3{margin-top:0}
+.card .label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--clay);margin-bottom:8px}
+.values{display:grid;gap:14px;margin:24px 0}
+.value-item{padding:18px 22px;background:var(--white);border-radius:10px;border:1px solid var(--border)}
+.value-item strong{color:var(--green);display:block;font-size:14px;font-weight:800;margin-bottom:4px;letter-spacing:0.5px;text-transform:uppercase}
+.tone-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:20px 0}
+.tone-grid > div{padding:20px;border-radius:10px}
+.do{background:rgba(59,122,78,.08);border-left:3px solid var(--green)}
+.dont{background:rgba(201,123,92,.08);border-left:3px solid var(--clay)}
+.tone-grid h4{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.do h4{color:var(--green-dark)}
+.dont h4{color:var(--clay)}
+.tone-grid ul{list-style:none;padding:0}
+.tone-grid li{font-size:13.5px;padding:5px 0;color:var(--charcoal)}
+.tone-grid li::before{content:'·';margin-right:8px;color:inherit;font-weight:800}
+.timeline{position:relative;padding-left:32px;margin:24px 0}
+.timeline::before{content:'';position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--border)}
+.timeline-item{position:relative;padding-bottom:24px}
+.timeline-item::before{content:'';position:absolute;left:-29px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--green);border:3px solid var(--cream)}
+.timeline-item .year{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--clay);margin-bottom:4px}
+.timeline-item .event{font-size:15px;line-height:1.5}
+.footer{margin-top:80px;padding:32px 0;border-top:1px solid var(--border);font-size:12px;color:var(--muted);text-align:center}
+@media(max-width:760px){h1{font-size:36px}h2{font-size:24px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">Barfer Alimento &middot; Personal Brand</div>
+  <a href="index.html" class="back">&larr; Hub</a>
+</div>
+
+<div class="container">
+
+  <div class="eyebrow">C1 &middot; Personal Brand &middot; Pipeline v6.3</div>
+  <h1>Tres hermanos. <em>Una familia animal.</em><br>Un alimento real.</h1>
+  <p class="lede">
+    Barfer Alimento no es una marca corporativa. Es una mesa familiar.
+    Cada formulaci&oacute;n pasa primero por nuestros propios perros y gatos antes de llegar al tuyo.
+    Ese es el contrato que tenemos con cada cliente.
+  </p>
+
+  <div class="section">
+    <h2>Nuestra historia</h2>
+    <p>
+      <strong>2020. Pandemia.</strong> Nahuel decide tener una compa&ntilde;era para encerrarse en casa: <strong>Hera</strong>, una Cane Corso gris.
+      Sabiendo que la nutrici&oacute;n es el pilar del desarrollo &mdash; en personas y en animales &mdash; investiga obsesivamente cu&aacute;l es la mejor alternativa para una raza grande de crecimiento r&aacute;pido.
+    </p>
+    <p>
+      Descubre <strong>BARF</strong> (Biologically Appropriate Raw Food): la dieta que replica lo que el cuerpo carn&iacute;voro pide. Carne cruda, hueso carnoso, v&iacute;sceras, vegetales, suplementos. Sin granos. Sin conservantes. Sin aditivos.
+    </p>
+    <p>
+      Cuando le cuenta a su familia &mdash; en la que hab&iacute;a perros y gatos con obesidad, alergias, problemas digestivos cr&oacute;nicos &mdash; se prenden todos. Adoptan la dieta. Y ven cambios reales. Pelaje, energ&iacute;a, heces, peso, comportamiento.
+    </p>
+    <p>
+      Los <strong>3 hermanos</strong> deciden facilitar esta alternativa a otros due&ntilde;os de mascotas que quieren lo mismo pero no tienen tiempo, conocimiento ni cadena de fr&iacute;o.
+      Nace <strong>Barfer Alimento</strong>.
+    </p>
+
+    <div class="callout">
+      <p>"El alimento que llega a cada uno de nuestros clientes es elaborado con la misma &eacute;tica y cuidado con que alimentamos a Hera y a todos los animales de nuestra familia."</p>
+      <span class="attr">&mdash; Nahuel, cofundador (verbatim de barferalimento.com/nosotros)</span>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="year">2020</div>
+        <div class="event">Nace Hera (Cane Corso gris). Nahuel investiga la mejor nutrici&oacute;n para razas grandes. Descubre BARF.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="year">2020-2021</div>
+        <div class="event">La familia (con perros y gatos con obesidad, alergias, etc.) adopta BARF. Resultados visibles en semanas.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="year">2021</div>
+        <div class="event">Los 3 hermanos lanzan producci&oacute;n artesanal y entregas en CABA.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="year">2022-2024</div>
+        <div class="event">Escala a GBA Norte/Sur/Oeste + La Plata. Camioneta refrigerada propia. Calculadora online. Presencia en Rappi.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="year">2026</div>
+        <div class="event">5+ a&ntilde;os de operaci&oacute;n. Cientos de clientes recurrentes. Comunidad activa en IG (@barfer_alimento) y TikTok.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Qu&eacute; nos hace distintos</h2>
+    <p>
+      Versus las marcas corporativas de pet food, versus otros BARF de delivery (WOGG, Natuka), y versus el balanceado masivo:
+      hay algo que ning&uacute;n competidor puede copiar.
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="label">Nuestro freno biol&oacute;gico</div>
+        <h3>Probamos primero en nuestra mesa</h3>
+        <p>
+          Si nuestros propios perros y gatos no comen bien con un lote, ese lote no sale a clientes.
+          Es el <strong>opuesto del modelo corporativo</strong> donde la direcci&oacute;n no come lo que vende.
+          La salud de NUESTRA familia animal est&aacute; alineada con la TUYA.
+        </p>
+      </div>
+      <div class="card">
+        <div class="label">Negocio familiar real</div>
+        <h3>Tres hermanos, no accionistas trimestrales</h3>
+        <p>
+          No tenemos que rendir cuentas a un fondo de inversi&oacute;n. No tenemos que reducir m&aacute;rgenes a costa de la calidad.
+          Nuestro c&aacute;lculo es sencillo: si el animal del cliente est&aacute; bien, vuelve. Si no, no.
+          Esa es toda la estrategia.
+        </p>
+      </div>
+      <div class="card">
+        <div class="label">Cadena de fr&iacute;o real</div>
+        <h3>Camioneta refrigerada propia</h3>
+        <p>
+          No tercerizamos la log&iacute;stica. La camioneta refrigerada es nuestra. Los d&iacute;as por zona son nuestros.
+          Si rompemos la cadena de fr&iacute;o, lo reponemos. Sin discutir, sin formularios, sin "el courier perdi&oacute; la heladera".
+        </p>
+      </div>
+      <div class="card">
+        <div class="label">WhatsApp humano</div>
+        <h3>Atenci&oacute;n por audio, no bot</h3>
+        <p>
+          Al +54 911 2299 4758 te contesta uno de los hermanos. No es chatbot, no es call center.
+          Si tienes una duda de transici&oacute;n, te explica por audio en 5 minutos.
+          Esa cercan&iacute;a no escala &mdash; pero es la raz&oacute;n por la que cada cliente vuelve.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Nuestros valores</h2>
+    <div class="values">
+      <div class="value-item">
+        <strong>Biolog&iacute;a antes que marketing</strong>
+        Los perros y gatos son carn&iacute;voros. Su cuerpo procesa carne cruda, no cereales.
+        Esa es la verdad biol&oacute;gica que la industria masiva ignor&oacute; durante 80 a&ntilde;os.
+      </div>
+      <div class="value-item">
+        <strong>Honestidad operativa</strong>
+        No prometemos curar enfermedades. No reemplazamos al veterinario.
+        Lo que hacemos es darle al cuerpo del animal lo que su biolog&iacute;a pide. Lo dem&aacute;s, lo decide el cuerpo.
+      </div>
+      <div class="value-item">
+        <strong>Cercan&iacute;a sin escala</strong>
+        Preferimos crecer despacio y mantener la atenci&oacute;n por WhatsApp humana,
+        antes que automatizar todo y perder lo que nos diferencia.
+      </div>
+      <div class="value-item">
+        <strong>Familia primero</strong>
+        Hera, los animales de la familia, nuestros perros y gatos personales: ellos validan cada lote.
+        Si ellos no comen, vos no compras.
+      </div>
+      <div class="value-item">
+        <strong>Apoyo a lo argentino</strong>
+        Somos un emprendimiento familiar argentino. Producimos local. Empleamos local.
+        Si ten&eacute;s la opci&oacute;n entre nosotros y una marca multinacional, ya sab&eacute;s d&oacute;nde queremos que est&eacute;s.
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Tono y voz de marca</h2>
+    <p>
+      C&oacute;mo hablamos en redes, en el sitio, por WhatsApp, en cada email. Nuestra voz es la cocina de casa &mdash; cercana, honesta, argentina.
+    </p>
+    <div class="tone-grid">
+      <div class="do">
+        <h4>Hacemos</h4>
+        <ul>
+          <li>Voseo argentino natural ("&iquest;qu&eacute; le das a tu perro?", "ven&iacute;", "pod&eacute;s")</li>
+          <li>Mencionar a Hera y los 3 hermanos &mdash; la historia familiar es nuestro ancla</li>
+          <li>Reconocer dudas reales (bacterias, freezer, transici&oacute;n) sin minimizar</li>
+          <li>Datos concretos: gramos, d&iacute;as, kg, fechas de elaboraci&oacute;n y vencimiento</li>
+          <li>Tono cocina-de-casa: cercano, honesto, sin corporativismo</li>
+          <li>Mostrar perros y gatos reales de clientes (no stock photos)</li>
+          <li>Hablarle al due&ntilde;o humano como un par, no como objetivo de venta</li>
+        </ul>
+      </div>
+      <div class="dont">
+        <h4>Evitamos</h4>
+        <ul>
+          <li>Tono corporativo / "l&iacute;der del mercado" / "la marca preferida"</li>
+          <li>Promesas m&eacute;dicas expl&iacute;citas (curar, sanar, eliminar enfermedad)</li>
+          <li>Tecnicismos veterinarios sin explicar en lenguaje llano</li>
+          <li>Jerga marketinera ("la mejor opci&oacute;n", "calidad superior")</li>
+          <li>Tildes mal puestas / errores de &ntilde;</li>
+          <li>Hablarle al perro/gato como sujeto del mensaje &mdash; le hablamos al due&ntilde;o</li>
+          <li>Comparaciones agresivas con competidores BARF &mdash; somos colegas en la categor&iacute;a</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>El hilo conductor</h2>
+    <div class="callout">
+      <p>
+        Empezamos por necesidad propia: una Cane Corso llamada Hera, una familia con animales con problemas, y la convicci&oacute;n de que los perros y gatos son carn&iacute;voros.
+        Lo que arranc&oacute; como una receta para nuestra cocina, hoy es la mesa familiar de cientos de clientes.
+        El motor sigue siendo el mismo: <strong>si nuestros animales no comen bien con un lote, ese lote no sale.</strong>
+      </p>
+    </div>
+  </div>
+
+  <div class="footer">
+    Personal Brand &middot; Barfer Alimento &middot; Pipeline v6.3 &middot; 2026-05-04<br>
+    <a href="index.html">&larr; Volver al hub</a>
+  </div>
+
+</div>
+
+</body>
+</html>

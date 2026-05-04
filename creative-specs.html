@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Specs &middot; Carousels + Image Ads &middot; Barfer Alimento</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%233B7A4E'/><text x='16' y='21.5' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-weight='900' font-size='12' fill='%23FAF6EE'>BA</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#3B7A4E; --green-dark:#1F4A2E; --clay:#C97B5C; --amber:#E8A857;
+  --cream:#FAF6EE; --white:#FFFFFF; --charcoal:#1F1F1F; --muted:#5C5C5C; --border:#E0DCCF;
+}
+body{background:var(--cream);color:var(--charcoal);font-family:'Inter',system-ui,sans-serif;font-size:14.5px;line-height:1.65}
+a{color:var(--green);text-decoration:none}
+.container{max-width:980px;margin:0 auto;padding:60px 32px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;justify-content:space-between;align-items:center}
+.topbar .brand{font-size:11px;font-weight:800;letter-spacing:3px;color:var(--green);text-transform:uppercase}
+.topbar .back{font-size:12px;color:var(--muted)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--clay);margin-bottom:14px}
+h1{font-family:'Fraunces',serif;font-size:48px;font-weight:600;line-height:1.05;letter-spacing:-1.2px;color:var(--green-dark);margin-bottom:18px}
+h2{font-family:'Fraunces',serif;font-size:30px;font-weight:600;line-height:1.15;color:var(--green-dark);margin:60px 0 14px;padding-top:24px;border-top:1px solid var(--border)}
+h2:first-of-type{border-top:0;padding-top:0}
+h3{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--green-dark);margin:28px 0 12px}
+h4{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--clay);margin:18px 0 10px}
+.lede{font-size:18px;color:var(--muted);max-width:720px;line-height:1.5;margin-bottom:32px}
+.archetype{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:26px 30px;margin:18px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.archetype.a1{border-left:4px solid var(--green)}
+.archetype.a2{border-left:4px solid var(--clay)}
+.archetype.a3{border-left:4px solid var(--amber)}
+.archetype.a4{border-left:4px solid #6B8E76}
+.archetype.a5{border-left:4px solid #B8694A}
+.archetype.a6{border-left:4px solid #D9A04A}
+.archetype h3{margin-top:0}
+.archetype .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;border-radius:4px;margin-bottom:10px}
+.a1 .tag{background:rgba(59,122,78,.12);color:var(--green)}
+.a2 .tag{background:rgba(201,123,92,.12);color:var(--clay)}
+.a3 .tag{background:rgba(232,168,87,.18);color:#A86F2A}
+.a4 .tag{background:rgba(107,142,118,.12);color:#3F6B53}
+.a5 .tag{background:rgba(184,105,74,.12);color:#7B4530}
+.a6 .tag{background:rgba(217,160,74,.18);color:#A06820}
+.slides{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.slide{background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:16px;font-size:13px}
+.slide .num{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--clay);margin-bottom:6px}
+.slide .copy{font-family:'Fraunces',serif;font-size:14px;line-height:1.4;color:var(--charcoal);margin-bottom:10px}
+.slide .visual{font-size:11px;color:var(--muted);font-style:italic;line-height:1.4;border-top:1px dashed var(--border);padding-top:8px}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13px;background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+table th{background:rgba(59,122,78,.08);padding:11px 14px;text-align:left;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--green-dark);border-bottom:1px solid var(--border)}
+table td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+table tr:last-child td{border-bottom:0}
+.spec-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin:14px 0}
+.spec-card h4{margin-top:0}
+.spec-card dl{display:grid;grid-template-columns:160px 1fr;gap:6px 18px;font-size:13.5px}
+@media(max-width:680px){.spec-card dl{grid-template-columns:1fr}}
+.spec-card dt{font-weight:800;color:var(--clay);font-size:11px;letter-spacing:1px;text-transform:uppercase;align-self:start;padding-top:2px}
+.note{background:rgba(232,168,87,.12);border-left:3px solid var(--amber);padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0;font-size:13.5px}
+.note strong{color:#A06820}
+.footer{margin-top:80px;padding:32px 0;border-top:1px solid var(--border);font-size:12px;color:var(--muted);text-align:center}
+@media(max-width:760px){h1{font-size:36px}h2{font-size:24px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">Barfer Alimento &middot; Creative Specs</div>
+  <a href="index.html" class="back">&larr; Hub</a>
+</div>
+
+<div class="container">
+
+  <div class="eyebrow">P5b + P5c &middot; Carousels + Image Ads &middot; Specs (sin assets visuales)</div>
+  <h1>Creative Specs</h1>
+  <p class="lede">
+    Specs de carruseles est&aacute;ticos (8 slides dual-size feed + story) y image ads para el set de Meta Ads.
+    Este documento contiene los <strong>briefs y copy</strong> &mdash; los assets visuales se generan posteriormente con el Dynamic Creative Engine usando el brand-kit.
+  </p>
+
+  <div class="note">
+    <strong>Nota:</strong> Los archivos PNG/JPG de los carousels y image ads no est&aacute;n incluidos en este bundle. Se generan ejecutando <code>node tools/gen-dce.mjs --slug barfer-alimento</code> contra los specs de este documento. El comando lee el brand-kit + los archetypes de abajo y produce 6 ads dinámicos.
+  </div>
+
+  <h2>Carruseles &middot; 6 archetypes</h2>
+
+  <div class="archetype a1">
+    <span class="tag">Archetype 01 &middot; PROOF AUTHORITY</span>
+    <h3>Antes / Despu&eacute;s &middot; 6 mascotas reales</h3>
+    <p><strong>Concepto:</strong> el lift directo de la categor&iacute;a. 6 mascotas con su nombre, raza y problema antes (heces grandes, sobrepeso, alergia, mal aliento, energ&iacute;a baja, pelaje opaco) y resultado en 30-60-90 d&iacute;as.</p>
+    <p><strong>Sub-avatar primario:</strong> A2 (cansado del balanceado).</p>
+    <div class="slides">
+      <div class="slide"><div class="num">Slide 01</div><div class="copy">"6 perros y gatos. 6 problemas distintos. Un mismo cambio."</div><div class="visual">Hero text + 6 thumbnails de mascotas reales.</div></div>
+      <div class="slide"><div class="num">Slide 02</div><div class="copy">Juana, mestiza 9 meses. Antes: heces enormes, olor insoportable.</div><div class="visual">Foto Juana antes (perfil), texto pain.</div></div>
+      <div class="slide"><div class="num">Slide 03</div><div class="copy">A los 30 d&iacute;as: heces chicas, secas, casi sin olor.</div><div class="visual">Foto Juana ahora, comparaci&oacute;n visual.</div></div>
+      <div class="slide"><div class="num">Slide 04</div><div class="copy">Vito. Comida es su momento favorito desde el d&iacute;a 1.</div><div class="visual">Foto Vito comiendo + caption Julieta.</div></div>
+      <div class="slide"><div class="num">Slide 05</div><div class="copy">Las gatas de Matias. 6 meses de BARF. Pelaje hermoso, energ&iacute;a a tope.</div><div class="visual">Foto gatas + caption Matias.</div></div>
+      <div class="slide"><div class="num">Slide 06</div><div class="copy">El perro de Nacho. Sobrepeso resuelto sin pasar hambre.</div><div class="visual">Foto perro Nacho + caption.</div></div>
+      <div class="slide"><div class="num">Slide 07</div><div class="copy">Sistema BARF Hermanos&trade; &middot; el mismo cuidado que con Hera, en tu casa.</div><div class="visual">Logo + foto Hera + 3 hermanos.</div></div>
+      <div class="slide"><div class="num">Slide 08 (CTA)</div><div class="copy">Calcul&aacute; la dieta de tu perro o gato &mdash; gratis. WhatsApp directo.</div><div class="visual">CTA + WA logo + n&uacute;mero.</div></div>
+    </div>
+  </div>
+
+  <div class="archetype a2">
+    <span class="tag">Archetype 02 &middot; ORIGIN STORY</span>
+    <h3>2020 &middot; Pandemia &middot; Hera &middot; los 3 hermanos</h3>
+    <p><strong>Concepto:</strong> el storytelling familiar como propuesta de valor. Pandemia + Hera + descubrimiento BARF + familia entera con problemas + nace Barfer.</p>
+    <p><strong>Sub-avatar primario:</strong> A1 (reci&eacute;n adoptado), A3 (BARF veterano que valora origen).</p>
+    <div class="slides">
+      <div class="slide"><div class="num">Slide 01</div><div class="copy">"2020. Pandemia. Una Cane Corso gris."</div><div class="visual">Foto Hera cachorra gris + tipograf&iacute;a Fraunces.</div></div>
+      <div class="slide"><div class="num">Slide 02</div><div class="copy">Nahuel investiga la mejor nutrici&oacute;n para una raza grande de crecimiento r&aacute;pido.</div><div class="visual">Foto Nahuel + libros / pantalla.</div></div>
+      <div class="slide"><div class="num">Slide 03</div><div class="copy">Descubre BARF. La dieta que el cuerpo carn&iacute;voro pide.</div><div class="visual">Plato BARF en cocina hogare&ntilde;a.</div></div>
+      <div class="slide"><div class="num">Slide 04</div><div class="copy">Le cuenta a su familia. Ten&iacute;an perros con obesidad. Gatos con alergias.</div><div class="visual">Familia con sus mascotas en problemas.</div></div>
+      <div class="slide"><div class="num">Slide 05</div><div class="copy">Adoptan BARF. En semanas: cambios visibles.</div><div class="visual">Antes/despu&eacute;s familiar.</div></div>
+      <div class="slide"><div class="num">Slide 06</div><div class="copy">Los 3 hermanos deciden facilitarlo a otros due&ntilde;os.</div><div class="visual">Foto 3 hermanos juntos en cocina.</div></div>
+      <div class="slide"><div class="num">Slide 07</div><div class="copy">Hoy, 5 a&ntilde;os despu&eacute;s, alimentamos a cientos de familias.</div><div class="visual">Camioneta refrigerada en zona urbana.</div></div>
+      <div class="slide"><div class="num">Slide 08 (CTA)</div><div class="copy">Sumate a la familia. WhatsApp directo con Nahuel o cualquiera de mis hermanos.</div><div class="visual">CTA + WA + n&uacute;mero.</div></div>
+    </div>
+  </div>
+
+  <div class="archetype a3">
+    <span class="tag">Archetype 03 &middot; CONTRAST</span>
+    <h3>Balanceado vs BARF &middot; lado a lado</h3>
+    <p><strong>Concepto:</strong> comparaci&oacute;n directa de ingredientes, procesado, resultado biol&oacute;gico.</p>
+    <p><strong>Sub-avatar primario:</strong> A2 (cansado del balanceado).</p>
+    <div class="slides">
+      <div class="slide"><div class="num">Slide 01</div><div class="copy">"&iquest;Sab&eacute;s qu&eacute; le est&aacute;s dando a tu perro?"</div><div class="visual">Hero question + plato cerrado.</div></div>
+      <div class="slide"><div class="num">Slide 02</div><div class="copy">Lista de ingredientes balanceado masivo: subproductos c&aacute;rnicos, ma&iacute;z, soja, conservantes, colorantes.</div><div class="visual">Etiqueta de balanceado real con highlights.</div></div>
+      <div class="slide"><div class="num">Slide 03</div><div class="copy">Lista de ingredientes BARF: m&uacute;sculo, hueso carnoso, v&iacute;sceras, vegetales, suplementos.</div><div class="visual">Plato BARF crudo con ingredientes visibles.</div></div>
+      <div class="slide"><div class="num">Slide 04</div><div class="copy">Procesamiento: balanceado a 200&deg;C destruye enzimas y vitaminas.</div><div class="visual">Diagrama procesado vs crudo.</div></div>
+      <div class="slide"><div class="num">Slide 05</div><div class="copy">BARF crudo &mdash; el cuerpo recibe lo que la biolog&iacute;a pide.</div><div class="visual">Imagen perro / gato comiendo natural.</div></div>
+      <div class="slide"><div class="num">Slide 06</div><div class="copy">Resultado: heces chicas, pelaje brillante, energ&iacute;a sostenida, peso natural.</div><div class="visual">Side-by-side antes/despu&eacute;s.</div></div>
+      <div class="slide"><div class="num">Slide 07</div><div class="copy">Sistema BARF Hermanos&trade; &middot; sin cereales, sin conservantes, sin aditivos.</div><div class="visual">Plato + sello de mecanismo.</div></div>
+      <div class="slide"><div class="num">Slide 08 (CTA)</div><div class="copy">Calcul&aacute; cu&aacute;nto necesita tu mascota. Gratis.</div><div class="visual">CTA calculadora.</div></div>
+    </div>
+  </div>
+
+  <div class="archetype a4">
+    <span class="tag">Archetype 04 &middot; OPERATIONAL TRUST</span>
+    <h3>Cadena de fr&iacute;o &middot; del freezer nuestro al tuyo</h3>
+    <p><strong>Concepto:</strong> documental visual de la cadena log&iacute;stica.</p>
+    <p><strong>Sub-avatar primario:</strong> A1 (cachorro nuevo, miedo a bacterias / problemas), A3 (BARF veterano que sabe valorar log&iacute;stica).</p>
+    <div class="slides">
+      <div class="slide"><div class="num">Slide 01</div><div class="copy">"Lo que pasa en las 48 horas entre nuestra cocina y tu freezer."</div><div class="visual">Hero + flecha temporal.</div></div>
+      <div class="slide"><div class="num">Slide 02</div><div class="copy">Producci&oacute;n &middot; cada lote con fecha + n&uacute;mero + control de calidad.</div><div class="visual">Producci&oacute;n / packaging real.</div></div>
+      <div class="slide"><div class="num">Slide 03</div><div class="copy">Congelado profundo (-22&deg;C) inmediato.</div><div class="visual">Termo / freezer industrial.</div></div>
+      <div class="slide"><div class="num">Slide 04</div><div class="copy">Camioneta refrigerada propia. Cada zona, su d&iacute;a.</div><div class="visual">Camioneta + mapa zonal.</div></div>
+      <div class="slide"><div class="num">Slide 05</div><div class="copy">Express moto/auto en CABA + zona sur. Entrega el mismo d&iacute;a.</div><div class="visual">Repartidor con conservadora urbana.</div></div>
+      <div class="slide"><div class="num">Slide 06</div><div class="copy">Tu freezer dom&eacute;stico. 6 meses de conservaci&oacute;n garantizada.</div><div class="visual">Freezer hogare&ntilde;o con bolsas Barfer.</div></div>
+      <div class="slide"><div class="num">Slide 07</div><div class="copy">Si rompemos la cadena de fr&iacute;o, lo reponemos. 24 hs para avisar.</div><div class="visual">Garant&iacute;a operativa visual.</div></div>
+      <div class="slide"><div class="num">Slide 08 (CTA)</div><div class="copy">Verific&aacute; si llegamos a tu zona. WhatsApp directo.</div><div class="visual">CTA mapa zonas.</div></div>
+    </div>
+  </div>
+
+  <div class="archetype a5">
+    <span class="tag">Archetype 05 &middot; OBJECTION HANDLING</span>
+    <h3>Las 5 dudas que todos tienen sobre BARF</h3>
+    <p><strong>Concepto:</strong> formato pregunta-respuesta visual. Atrapa al esc&eacute;ptico.</p>
+    <p><strong>Sub-avatar primario:</strong> A2 + cualquier "warm lead" con dudas.</p>
+    <div class="slides">
+      <div class="slide"><div class="num">Slide 01</div><div class="copy">"5 dudas que todos tienen antes de cambiar a BARF."</div><div class="visual">Hero question.</div></div>
+      <div class="slide"><div class="num">Slide 02</div><div class="copy">"&iquest;Y si las bacterias del crudo le hacen mal?" &mdash; El est&oacute;mago de perros y gatos es 10x m&aacute;s &aacute;cido que el humano. Lo manejan sin problemas.</div><div class="visual">Diagrama estomago canino.</div></div>
+      <div class="slide"><div class="num">Slide 03</div><div class="copy">"&iquest;C&oacute;mo lo conservo?" &mdash; 6 meses freezer, 48 hs heladera. Cada paquete con fecha + lote.</div><div class="visual">Freezer + reloj.</div></div>
+      <div class="slide"><div class="num">Slide 04</div><div class="copy">"&iquest;C&oacute;mo hago la transici&oacute;n?" &mdash; 10-14 d&iacute;as: empezamos con cocci&oacute;n leve, vamos bajando.</div><div class="visual">Diagrama transici&oacute;n.</div></div>
+      <div class="slide"><div class="num">Slide 05</div><div class="copy">"&iquest;Mi vet va a estar de acuerdo?" &mdash; Cada vez m&aacute;s vets argentinos lo recomiendan. Te ayudamos con literatura.</div><div class="visual">Vet con paciente.</div></div>
+      <div class="slide"><div class="num">Slide 06</div><div class="copy">"&iquest;Y si mi mascota lo rechaza?" &mdash; Pasa en menos del 5% de los casos. Si pasa, te reembolsamos.</div><div class="visual">Plato + check.</div></div>
+      <div class="slide"><div class="num">Slide 07</div><div class="copy">Cualquier otra duda &mdash; te contestamos por WhatsApp con audio. No es bot.</div><div class="visual">WhatsApp interface real.</div></div>
+      <div class="slide"><div class="num">Slide 08 (CTA)</div><div class="copy">WhatsApp directo +54 911 2299 4758. Te respondo yo o uno de mis hermanos.</div><div class="visual">CTA + n&uacute;mero.</div></div>
+    </div>
+  </div>
+
+  <div class="archetype a6">
+    <span class="tag">Archetype 06 &middot; CALCULATOR LEAD MAGNET</span>
+    <h3>&iquest;Cu&aacute;nto necesita tu perro o gato? &mdash; calcul&aacute;</h3>
+    <p><strong>Concepto:</strong> educativo + lead magnet. Guiar al usuario a la calculadora.</p>
+    <p><strong>Sub-avatar primario:</strong> A1 (cachorro nuevo) + cualquier prospecto cold-warm.</p>
+    <div class="slides">
+      <div class="slide"><div class="num">Slide 01</div><div class="copy">"&iquest;Le dar&iacute;as a tu hijo cereales todos los d&iacute;as por 12 a&ntilde;os?"</div><div class="visual">Hero question provocadora.</div></div>
+      <div class="slide"><div class="num">Slide 02</div><div class="copy">Tu mascota es carn&iacute;voro. Su biolog&iacute;a est&aacute; dise&ntilde;ada para carne, no granos.</div><div class="visual">Anatom&iacute;a comparativa simple.</div></div>
+      <div class="slide"><div class="num">Slide 03</div><div class="copy">Pero, &iquest;cu&aacute;nta carne necesita realmente?</div><div class="visual">Pregunta abierta + balanza.</div></div>
+      <div class="slide"><div class="num">Slide 04</div><div class="copy">Depende de su peso, edad, especie y nivel de actividad.</div><div class="visual">Variables visuales.</div></div>
+      <div class="slide"><div class="num">Slide 05</div><div class="copy">Tenemos una calculadora gratuita que te lo dice en 30 segundos.</div><div class="visual">Calculadora interface.</div></div>
+      <div class="slide"><div class="num">Slide 06</div><div class="copy">Sin compra obligatoria. Sin email obligatorio. Solo conocimiento.</div><div class="visual">Free + sin compromiso.</div></div>
+      <div class="slide"><div class="num">Slide 07</div><div class="copy">Y si quer&eacute;s, te decimos cu&aacute;nto te saldr&iacute;a por mes con BARF.</div><div class="visual">Pricing referencial.</div></div>
+      <div class="slide"><div class="num">Slide 08 (CTA)</div><div class="copy">Calcul&aacute; gratis &middot; barferalimento.com/calculadora</div><div class="visual">CTA calculadora.</div></div>
+    </div>
+  </div>
+
+  <h2>Image Ads &middot; specs</h2>
+
+  <p>Image ads est&aacute;ticos para Meta + Google Ads. 4 frameworks &times; 5 sub-avatares = 20 variantes target.</p>
+
+  <table>
+    <thead>
+      <tr><th>Framework</th><th>Hook visual</th><th>Sub-avatar</th><th>Headline</th><th>CTA</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>VBT (Visual Before/Then)</td><td>Heces antes/ahora side-by-side</td><td>A2 (cansado balanceado)</td><td>"30 d&iacute;as. La diferencia se ve en el plato y el patio."</td><td>WA &rarr; calculadora</td></tr>
+      <tr><td>EGS (Empathy/Guilt/Solution)</td><td>Foto perro mirando plato vac&iacute;o + bowl balanceado</td><td>A2</td><td>"Si pudieras elegir por &eacute;l, &iquest;qu&eacute; eligir&iacute;as?"</td><td>WA &rarr; primera consulta</td></tr>
+      <tr><td>CIFL (Counter-Intuitive Found-Logic)</td><td>Plato BARF crudo close-up</td><td>A1 + A2</td><td>"Crudo. As&iacute; como su biolog&iacute;a lo pide hace 30,000 a&ntilde;os."</td><td>WA &rarr; gu&iacute;a</td></tr>
+      <tr><td>Testing</td><td>3 hermanos + Hera</td><td>A1 + A3</td><td>"Tres hermanos. Una Cane Corso. Cinco a&ntilde;os de mesa familiar."</td><td>WA &rarr; conocer historia</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Specs t&eacute;cnicos</h2>
+
+  <div class="spec-card">
+    <h4>Carouseles dual-size</h4>
+    <dl>
+      <dt>Feed (IG/FB)</dt><dd>1080 &times; 1350 px</dd>
+      <dt>Story</dt><dd>1080 &times; 1920 px</dd>
+      <dt>Slides</dt><dd>8 por carrusel (incluye CTA)</dd>
+      <dt>Engine</dt><dd>gpt-image-2 quality=low + post-processing Sharp + dual-size via gen-carousel-refined.mjs</dd>
+      <dt>Costo estimado</dt><dd>~$0.058 USD por carrusel completo (8 slides &times; 2 sizes)</dd>
+      <dt>Score gate</dt><dd>9.6+/10 en r&uacute;brica 7D visual</dd>
+    </dl>
+  </div>
+
+  <div class="spec-card">
+    <h4>Image ads</h4>
+    <dl>
+      <dt>Single image (square)</dt><dd>1080 &times; 1080 px</dd>
+      <dt>Portrait feed</dt><dd>1080 &times; 1350 px</dd>
+      <dt>Story</dt><dd>1080 &times; 1920 px</dd>
+      <dt>Engine</dt><dd>gpt-image-2 quality=medium para text-heavy / NB2 (Gemini 3.1 Flash) para photographic realism con manos / cocina / contexto humano</dd>
+      <dt>Costo estimado</dt><dd>$0.006-0.048 USD por imagen seg&uacute;n tier</dd>
+      <dt>Tipograf&iacute;a sobre imagen</dt><dd>Inter Bold para headlines + Fraunces para acentos editoriales</dd>
+    </dl>
+  </div>
+
+  <div class="spec-card">
+    <h4>Brand kit (referencia para generaci&oacute;n)</h4>
+    <dl>
+      <dt>Primary green</dt><dd>#3B7A4E</dd>
+      <dt>Primary green dark</dt><dd>#1F4A2E</dd>
+      <dt>Accent clay</dt><dd>#C97B5C</dd>
+      <dt>Accent amber</dt><dd>#E8A857</dd>
+      <dt>Cream bg</dt><dd>#FAF6EE</dd>
+      <dt>Charcoal text</dt><dd>#1F1F1F</dd>
+      <dt>Imagery archetype</dt><dd>natural-family-pragmatic. Real pets in real homes. Editorial 35mm analog film. Hands + cocina + cadena de fr&iacute;o visible.</dd>
+    </dl>
+  </div>
+
+  <div class="note">
+    <strong>Pendiente para producci&oacute;n:</strong> ejecutar <code>node tools/gen-dce.mjs --slug barfer-alimento</code> para generar los 6 carruseles + image ads contra estos specs. Los assets visuales finales se publicar&aacute;n en <code>public/clients/barfer-alimento/carousels/</code> y <code>public/clients/barfer-alimento/image-ads/</code>.
+  </div>
+
+  <div class="footer">
+    Creative Specs &middot; Carousels + Image Ads &middot; Barfer Alimento &middot; Pipeline v6.3 &middot; 2026-05-04<br>
+    <a href="index.html">&larr; Volver al hub</a>
+  </div>
+
+</div>
+
+</body>
+</html>

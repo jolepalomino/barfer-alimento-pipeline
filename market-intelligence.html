@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market Intelligence &middot; Barfer Alimento</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%233B7A4E'/><text x='16' y='21.5' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-weight='900' font-size='12' fill='%23FAF6EE'>BA</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#3B7A4E; --green-dark:#1F4A2E; --clay:#C97B5C; --amber:#E8A857;
+  --cream:#FAF6EE; --white:#FFFFFF; --charcoal:#1F1F1F; --muted:#5C5C5C; --border:#E0DCCF;
+  --green-bg:rgba(59,122,78,.08); --clay-bg:rgba(201,123,92,.08); --amber-bg:rgba(232,168,87,.18);
+}
+body{background:var(--cream);color:var(--charcoal);font-family:'Inter',system-ui,sans-serif;font-size:14.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--green);text-decoration:none}
+.container{max-width:980px;margin:0 auto;padding:60px 32px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:16px 32px;display:flex;justify-content:space-between;align-items:center}
+.topbar .brand{font-size:11px;font-weight:800;letter-spacing:3px;color:var(--green);text-transform:uppercase}
+.topbar .back{font-size:12px;color:var(--muted)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--clay);margin-bottom:16px}
+h1{font-family:'Fraunces',serif;font-size:48px;font-weight:600;line-height:1.05;letter-spacing:-1.5px;color:var(--green-dark);margin-bottom:18px}
+h2{font-family:'Fraunces',serif;font-size:30px;font-weight:600;line-height:1.15;color:var(--green-dark);margin:56px 0 16px;padding-top:24px;border-top:1px solid var(--border)}
+h2:first-child{border-top:0;padding-top:0}
+h3{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--green-dark);margin:28px 0 10px}
+h4{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--clay);margin:20px 0 10px}
+.lede{font-size:18px;color:var(--muted);max-width:720px;line-height:1.5;margin-bottom:24px}
+p{margin-bottom:12px}
+strong{color:var(--green-dark);font-weight:700}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:24px 0}
+.summary-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:18px}
+.summary-card .num{font-family:'Fraunces',serif;font-size:32px;font-weight:600;color:var(--green-dark);line-height:1}
+.summary-card .lbl{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.competitor{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:24px 28px;margin:18px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.competitor.tier-1{border-left:4px solid var(--clay)}
+.competitor.tier-2{border-left:4px solid var(--amber)}
+.competitor.tier-3{border-left:4px solid var(--border)}
+.competitor h3{margin-top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.competitor h3 .threat{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:4px;white-space:nowrap}
+.threat.high{background:var(--clay-bg);color:var(--clay)}
+.threat.med{background:var(--amber-bg);color:#A86F2A}
+.threat.low{background:var(--green-bg);color:var(--green)}
+.competitor dl{display:grid;grid-template-columns:140px 1fr;gap:6px 18px;margin:12px 0;font-size:13.5px}
+@media(max-width:680px){.competitor dl{grid-template-columns:1fr}}
+.competitor dt{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--clay);align-self:start;padding-top:2px}
+.competitor dd{line-height:1.5}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13px;background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+table th{background:rgba(59,122,78,.08);padding:12px 14px;text-align:left;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--green-dark);border-bottom:1px solid var(--border)}
+table td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+table tr:last-child td{border-bottom:0}
+table .ok{color:var(--green);font-weight:700}
+table .miss{color:var(--clay);font-weight:700}
+table .partial{color:#A86F2A;font-weight:700}
+.callout{background:var(--white);border-left:4px solid var(--green);padding:24px 28px;margin:32px 0;border-radius:0 10px 10px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.callout h4{margin-top:0}
+.callout p{font-size:15.5px;color:var(--charcoal)}
+.gap{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:22px;margin:14px 0}
+.gap.win{border-left:4px solid var(--green)}
+.gap.opportunity{border-left:4px solid var(--amber)}
+.gap.threat{border-left:4px solid var(--clay)}
+.gap h4{margin-top:0}
+.footer{margin-top:80px;padding:32px 0;border-top:1px solid var(--border);font-size:12px;color:var(--muted);text-align:center}
+@media(max-width:760px){h1{font-size:36px}h2{font-size:24px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">Barfer Alimento &middot; Market Intelligence</div>
+  <a href="index.html" class="back">&larr; Hub</a>
+</div>
+
+<div class="container">
+
+  <div class="eyebrow">R3 &middot; Market Calibration &middot; Pipeline v6.3 &middot; 2026-05-04</div>
+  <h1>Market Intelligence: BARF Argentina 2026</h1>
+  <p class="lede">
+    An&aacute;lisis de mercado, competidores, sophistication, gap positioning y posicionamiento estrat&eacute;gico de Barfer Alimento.
+    12 competidores benchmarkeados (5 directos BARF Argentina + 4 BARF internacional/educativo + 3 balanceado premium).
+  </p>
+
+  <div class="summary-grid">
+    <div class="summary-card"><div class="num">12</div><div class="lbl">Competidores benchmarkeados</div></div>
+    <div class="summary-card"><div class="num">Nivel 4</div><div class="lbl">Schwartz Sophistication</div></div>
+    <div class="summary-card"><div class="num">Nivel 4</div><div class="lbl">Awareness avatar</div></div>
+    <div class="summary-card"><div class="num">CABA+GBA+LP</div><div class="lbl">Mercado abordable</div></div>
+    <div class="summary-card"><div class="num">5+</div><div class="lbl">A&ntilde;os Barfer en mercado</div></div>
+    <div class="summary-card"><div class="num">$80-130K</div><div class="lbl">Ticket mensual ARS</div></div>
+  </div>
+
+  <h2>Estado del mercado</h2>
+  <p>
+    El mercado BARF en Argentina pas&oacute; de nicho experimental a categor&iacute;a establecida en los &uacute;ltimos 5 a&ntilde;os.
+    El concepto BARF (Biologically Appropriate Raw Food) ya no requiere educaci&oacute;n base &mdash; el due&ntilde;o promedio que llega a Barfer YA conoce la categor&iacute;a y compara contra otras marcas.
+  </p>
+  <p>
+    <strong>Driver del crecimiento:</strong> humanizaci&oacute;n de la mascota + escepticismo creciente hacia el balanceado masivo + auge de veterinarios hol&iacute;sticos en redes (especialmente IG y TikTok).
+  </p>
+  <p>
+    <strong>Bloquea el crecimiento:</strong> log&iacute;stica refrigerada (mercado abordable limitado a CABA+GBA+La Plata) + costo percibido alto vs balanceado &mdash; aunque el c&aacute;lculo real es similar para perro grande.
+  </p>
+
+  <h2>Competidores directos &middot; Tier 1</h2>
+
+  <div class="competitor tier-1">
+    <h3>WOGG <span class="threat high">Threat: HIGH</span></h3>
+    <dl>
+      <dt>Posicionamiento</dt>
+      <dd>"Alimento con prop&oacute;sito 🐶🐱 Ayud&aacute;s a salvar vidas". 100% natural, sin granos, sin conservantes.</dd>
+      <dt>Mecanismo</dt>
+      <dd>BARF gen&eacute;rico (sin nombre propio). Argumento causal: balanceado = "desequilibrios hormonales como obesidad, diabetes, hipotiroidismo".</dd>
+      <dt>Proof claim</dt>
+      <dd>"10,000+ peludos felices" + "Aprobado por Veterinarios" (sin nombres). Garant&iacute;a de plato limpio: reembolso hasta 5kg.</dd>
+      <dt>Pricing</dt>
+      <dd>5kg $40K &middot; 10kg ~$70K &middot; 15kg ~$100K &middot; 20kg $128K ARS. Per-kg ~ $6.4K-8K.</dd>
+      <dt>Cobertura</dt>
+      <dd>CABA, Mar del Plata, Norte/Sur/Oeste GBA. Env&iacute;os gratis.</dd>
+      <dt>Fortalezas</dt>
+      <dd>Garant&iacute;a expl&iacute;cita de plato limpio (Barfer no tiene). Argumento causal m&aacute;s n&iacute;tido. Mar del Plata ya cubierto.</dd>
+      <dt>Debilidades</dt>
+      <dd>Tono corporativo gen&eacute;rico. Sin storytelling familiar. Sin testimonios con nombre + raza + problema.</dd>
+    </dl>
+  </div>
+
+  <div class="competitor tier-1">
+    <h3>El Barfero <span class="threat high">Threat: HIGH (en proof)</span></h3>
+    <dl>
+      <dt>Posicionamiento</dt>
+      <dd>P&aacute;gina dedicada de rese&ntilde;as con 50+ testimonios granulares.</dd>
+      <dt>Mecanismo</dt>
+      <dd>BARF con &eacute;nfasis en casos cl&iacute;nicos: displasia de cadera, insuficiencia renal, alergias.</dd>
+      <dt>Proof claim</dt>
+      <dd>50+ testimonios verbatim con nombre, raza, edad, condici&oacute;n y producto espec&iacute;fico. Citas de "se pirra por &eacute;l", "le sienta muy bien".</dd>
+      <dt>Pricing</dt>
+      <dd>No relevado en este audit (probable mercado espa&ntilde;ol/internacional).</dd>
+      <dt>Fortalezas</dt>
+      <dd>Granularidad de proof = est&aacute;ndar oro de la categor&iacute;a. Diversidad de SKU (mejillas de ternera, ganso, conejo).</dd>
+      <dt>Debilidades</dt>
+      <dd>Marca masiva, sin storytelling personal. Sin presencia argentina si confirmamos como espa&ntilde;ol.</dd>
+    </dl>
+  </div>
+
+  <div class="competitor tier-1">
+    <h3>Natuka <span class="threat med">Threat: MED</span></h3>
+    <dl>
+      <dt>Posicionamiento</dt>
+      <dd>BARF con &eacute;nfasis en transici&oacute;n y validaci&oacute;n veterinaria.</dd>
+      <dt>Mecanismo</dt>
+      <dd>Calculadora dieta BARF online + protocolos de transici&oacute;n.</dd>
+      <dt>Proof claim</dt>
+      <dd>Validaci&oacute;n veterinaria + protocolos espec&iacute;ficos.</dd>
+      <dt>Cobertura</dt>
+      <dd>Internacional (probable Espa&ntilde;a).</dd>
+      <dt>Fortalezas</dt>
+      <dd>Sistema de transici&oacute;n robusto. Calculadora en checkout.</dd>
+      <dt>Debilidades</dt>
+      <dd>Sin presencia local fuerte. Sin storytelling familiar.</dd>
+    </dl>
+  </div>
+
+  <h2>Competidores tangenciales &middot; Tier 2</h2>
+
+  <div class="competitor tier-2">
+    <h3>Ver&oacute;nica Narv&aacute;ez (veroencasa.com) <span class="threat med">Threat: MED (modelo distinto)</span></h3>
+    <dl>
+      <dt>Posicionamiento</dt>
+      <dd>Veterinaria especialista 13+ a&ntilde;os exp en alimentaci&oacute;n natural. "La alimentaci&oacute;n es el pilar olvidado m&aacute;s importante para prevenir enfermedades."</dd>
+      <dt>Mecanismo</dt>
+      <dd>Consulta + mentor&iacute;a + plan BARF personalizado (vende EDUCACI&Oacute;N, no producto).</dd>
+      <dt>Proof claim</dt>
+      <dd>Press en La Naci&oacute;n, Filo.news, podcast Spotify. 50+ testimonios organizados por servicio.</dd>
+      <dt>Pricing</dt>
+      <dd>Consulta +Natural USD $100. Mentor&iacute;a +Saludable USD $360 (3 pagos). Trilog&iacute;a libros ~$25K ARS.</dd>
+      <dt>Cobertura</dt>
+      <dd>Global (Amazon multipais + MercadoPago AR).</dd>
+      <dt>Fortalezas</dt>
+      <dd>Autoridad veterinaria personal con press. Membres&iacute;a/academia tiered.</dd>
+      <dt>Debilidades</dt>
+      <dd>NO vende producto &mdash; modelo complementario. Cliente puede comprar plan a Vero + producto a Barfer.</dd>
+      <dt>Implicaci&oacute;n</dt>
+      <dd>Posible partner (no competidor). Vero recomienda producto, Barfer es la opci&oacute;n log&iacute;stica.</dd>
+    </dl>
+  </div>
+
+  <div class="competitor tier-2">
+    <h3>Hi Barf (Kanu Pet) <span class="threat med">Threat: MED</span></h3>
+    <dl>
+      <dt>Posicionamiento</dt>
+      <dd>BARF con f&oacute;rmulas espec&iacute;ficas por prote&iacute;na.</dd>
+      <dt>Mecanismo</dt>
+      <dd>Variedad SKU: pollo, ternera, conejo. Packaging 1kg.</dd>
+      <dt>Implicaci&oacute;n</dt>
+      <dd>Sugiere que el mercado tolera SKU especializado por prote&iacute;na. Barfer puede ampliar m&aacute;s all&aacute; de pollo/carne/mix.</dd>
+    </dl>
+  </div>
+
+  <div class="competitor tier-2">
+    <h3>Boby (bobygourmet.mitiendanube.com) <span class="threat low">Threat: LOW</span></h3>
+    <dl>
+      <dt>Posicionamiento</dt>
+      <dd>"Human-grade ingredients", premium pricing.</dd>
+      <dt>Pricing</dt>
+      <dd>~$9.3K ARS por unidad (probable bolsa peque&ntilde;a).</dd>
+      <dt>Implicaci&oacute;n</dt>
+      <dd>"Human-grade" como claim premium &mdash; Barfer puede usar similar si la formulaci&oacute;n lo permite.</dd>
+    </dl>
+  </div>
+
+  <h2>Competidores indirectos &middot; Tier 3 (balanceado masivo)</h2>
+
+  <div class="competitor tier-3">
+    <h3>Royal Canin <span class="threat high">Threat: HIGH (mercado total)</span></h3>
+    <dl>
+      <dt>Posicionamiento</dt>
+      <dd>"Nutrici&oacute;n cient&iacute;fica" + variantes prescription (renal, urinary, hypoallergenic).</dd>
+      <dt>Estrategia</dt>
+      <dd>Distribuci&oacute;n masiva + relaci&oacute;n con veterinarios. Marketing agresivo "sponsoreado" en cl&iacute;nicas.</dd>
+      <dt>Implicaci&oacute;n</dt>
+      <dd>Ataca al mismo cliente desde el lado opuesto: el vet recomienda Royal Canin medicado, el due&ntilde;o quiere alternativa real.</dd>
+    </dl>
+  </div>
+
+  <div class="competitor tier-3">
+    <h3>Pro Plan (Purina) <span class="threat high">Threat: HIGH (mercado total)</span></h3>
+    <dl>
+      <dt>Posicionamiento</dt>
+      <dd>Premium balanceado seco + h&uacute;medo. "Live like a pro."</dd>
+      <dt>Implicaci&oacute;n</dt>
+      <dd>Mismo perfil que Royal Canin. El due&ntilde;o "me cans&eacute; de leer subproductos c&aacute;rnicos" sale de aqu&iacute; hacia BARF.</dd>
+    </dl>
+  </div>
+
+  <div class="competitor tier-3">
+    <h3>Acana / Orijen <span class="threat med">Threat: MED</span></h3>
+    <dl>
+      <dt>Posicionamiento</dt>
+      <dd>Balanceado "biolog&iacute;a apropiada" pero seco. Premium-premium.</dd>
+      <dt>Implicaci&oacute;n</dt>
+      <dd>Cliente m&aacute;s educado &mdash; ya leg&oacute; al "estoy buscando algo apropiado" pero a&uacute;n con balanceado seco. Pr&oacute;ximo paso natural: BARF.</dd>
+    </dl>
+  </div>
+
+  <h2>Gap analysis: d&oacute;nde gana Barfer</h2>
+
+  <table>
+    <thead>
+      <tr><th>Dimensi&oacute;n</th><th>Barfer</th><th>WOGG</th><th>Vero N.</th><th>El Barfero</th><th>Oportunidad</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Storytelling familiar</strong></td><td class="ok">Fuerte (Hera + 3 hermanos)</td><td class="miss">Gen&eacute;rico</td><td class="partial">Personal (es ella)</td><td class="miss">Marca masiva</td><td>Doblar apuesta</td></tr>
+      <tr><td><strong>Testimonios granulares</strong></td><td class="miss">6 cortos</td><td class="partial">Cifras (10K)</td><td class="ok">50+ por servicio</td><td class="ok">50+ por producto</td><td>CR&Iacute;TICO</td></tr>
+      <tr><td><strong>Casos cl&iacute;nicos</strong></td><td class="miss">Cero</td><td class="miss">Gen&eacute;rico</td><td class="ok">Cl&iacute;nicos</td><td class="ok">Renal/displasia</td><td>Capturar 5-10</td></tr>
+      <tr><td><strong>Vet visible</strong></td><td class="miss">Cero</td><td class="partial">"Aprobado"</td><td class="ok">Es ella</td><td class="miss">Gen&eacute;rico</td><td>Vet con nombre</td></tr>
+      <tr><td><strong>Garant&iacute;a riesgo</strong></td><td class="partial">Operativa</td><td class="ok">Plato limpio 5kg</td><td class="miss">N/A</td><td class="partial">Comercial</td><td>Considerar plato limpio</td></tr>
+      <tr><td><strong>Mecanismo nombrado</strong></td><td class="ok">Sistema BARF Hermanos&trade;</td><td class="miss">Sin nombre</td><td class="miss">Sin nombre</td><td class="miss">Sin nombre</td><td>PRIMER MOVER</td></tr>
+      <tr><td><strong>Cont. educativo</strong></td><td class="partial">FAQ b&aacute;sico</td><td class="partial">Blog limitado</td><td class="ok">Trilog&iacute;a + podcast</td><td class="partial">Blog</td><td>DSL como gu&iacute;a completa</td></tr>
+      <tr><td><strong>Pricing visible</strong></td><td class="miss">No visible</td><td class="partial">Range only</td><td class="ok">Servicios claros</td><td class="ok">Visible</td><td>Decisi&oacute;n cliente</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Posicionamiento estrat&eacute;gico</h2>
+
+  <div class="callout">
+    <h4>Posicionamiento ganador</h4>
+    <p>
+      <strong>Barfer Alimento &mdash; el &uacute;nico BARF de delivery refrigerado de Argentina hecho por una familia (3 hermanos) que prueba cada lote en sus propios animales antes de venderlo.</strong>
+    </p>
+    <p style="margin-top:12px">
+      No competimos en log&iacute;stica m&aacute;s extensa que WOGG. No competimos en autoridad veterinaria personal con Vero. No competimos en SKU breadth con Hi Barf.
+      Competimos en <strong>cercan&iacute;a familiar genuina + cadena de fr&iacute;o end-to-end propia + atenci&oacute;n humana por WhatsApp</strong>.
+    </p>
+  </div>
+
+  <h2>Quick wins (lo que podemos pelear ya)</h2>
+
+  <div class="gap win">
+    <h4>WIN 1 &middot; Mecanismo nombrado &uacute;nico en la categor&iacute;a</h4>
+    <p>
+      "Sistema BARF Hermanos&trade;" con 3 capas (carne biol&oacute;gicamente apropiada + cadena de fr&iacute;o end-to-end + log&iacute;stica zonal predecible) es el primer mecanismo nombrado del segmento BARF Argentina.
+      <strong>Acci&oacute;n:</strong> registrar el trademark, usarlo verbatim en TODA la copy.
+    </p>
+  </div>
+
+  <div class="gap opportunity">
+    <h4>OPP 1 &middot; Capturar 5-10 casos granulares con nombre + raza + problema</h4>
+    <p>
+      El gap m&aacute;s grande vs Vero Narv&aacute;ez y El Barfero. Tienen 50+ testimonios cada uno. Barfer tiene 6 cortos.
+      <strong>Acci&oacute;n:</strong> outreach a clientes recurrentes pidiendo testimonio en formato Kai Bax 4-elementos (contexto verificable + dolor antes + resultado granular + conexi&oacute;n con mecanismo). Target: 10 casos en 60 d&iacute;as.
+    </p>
+  </div>
+
+  <div class="gap opportunity">
+    <h4>OPP 2 &middot; Veterinario asesor visible con nombre y matr&iacute;cula</h4>
+    <p>
+      Hoy la marca dice "consultar veterinario" pero no tiene un nombre propio. WOGG dice "aprobado por veterinarios" sin nombres.
+      <strong>Acci&oacute;n:</strong> identificar y formalizar 1-2 veterinarios hol&iacute;sticos que ya recomiendan Barfer, publicarlos con foto + matr&iacute;cula + caso cl&iacute;nico.
+    </p>
+  </div>
+
+  <div class="gap threat">
+    <h4>THREAT 1 &middot; WOGG tiene "garant&iacute;a de plato limpio" (Barfer no)</h4>
+    <p>
+      Es la &uacute;nica dimensi&oacute;n donde un competidor BARF directo tiene un asset de remoci&oacute;n de riesgo expl&iacute;cito que Barfer no.
+      <strong>Acci&oacute;n:</strong> evaluar si Barfer puede ofrecer "primera caja con devoluci&oacute;n total si tu mascota la rechaza" hasta cierto kg.
+      Riesgo operativo bajo (rechazo en BARF es &lt;5%), beneficio de marketing alto.
+    </p>
+  </div>
+
+  <div class="gap threat">
+    <h4>THREAT 2 &middot; Pricing no visible en sitio</h4>
+    <p>
+      Friction alto para el cliente que llega "warm" desde IG y quiere validar costo antes de WhatsApp.
+      Vero Narv&aacute;ez y El Barfero tienen pricing claro &mdash; gana sobre Barfer en confianza inicial.
+      <strong>Acci&oacute;n:</strong> publicar tabla de precios al menos referencial (tabla de pricing por kg + ejemplo "perro 15kg = $X/mes").
+    </p>
+  </div>
+
+  <h2>Implicaciones para la estrategia de copy</h2>
+
+  <p>
+    Con sophistication Nivel 4, el copy de Barfer NO debe educar la categor&iacute;a (BARF) ni el mecanismo causal (carn&iacute;voro vs cereales).
+    El avatar ya lo entiende. El copy debe IR DIRECTO al diferenciador de marca:
+  </p>
+
+  <ul style="padding-left:20px;font-size:14.5px;line-height:1.8;margin:14px 0">
+    <li><strong>Hera + 3 hermanos</strong> en cada pieza (no como historia secundaria, como propuesta de valor)</li>
+    <li><strong>"Probamos primero en nuestra mesa"</strong> como ancla del freno biol&oacute;gico (negative incentive aligned)</li>
+    <li><strong>Cadena de fr&iacute;o propia</strong> como respuesta a "&iquest;c&oacute;mo s&eacute; que no se rompi&oacute;?"</li>
+    <li><strong>WhatsApp humano</strong> como contraste expl&iacute;cito vs bot / call center</li>
+    <li><strong>Sistema BARF Hermanos&trade;</strong> como handle de marca registrable y memorable</li>
+  </ul>
+
+  <div class="footer">
+    Market Intelligence &middot; Barfer Alimento &middot; Pipeline v6.3 &middot; 2026-05-04 &middot; basado en 12 competidores benchmarkeados<br>
+    <a href="index.html">&larr; Volver al hub</a>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post-Booking Pack &middot; Barfer Alimento</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%233B7A4E'/><text x='16' y='21.5' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-weight='900' font-size='12' fill='%23FAF6EE'>BA</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#3B7A4E; --green-dark:#1F4A2E; --clay:#C97B5C; --amber:#E8A857;
+  --cream:#FAF6EE; --white:#FFFFFF; --charcoal:#1F1F1F; --muted:#5C5C5C; --border:#E0DCCF;
+}
+body{background:var(--cream);color:var(--charcoal);font-family:'Inter',system-ui,sans-serif;font-size:14.5px;line-height:1.65}
+a{color:var(--green);text-decoration:none}
+.container{max-width:920px;margin:0 auto;padding:60px 32px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;justify-content:space-between;align-items:center}
+.topbar .brand{font-size:11px;font-weight:800;letter-spacing:3px;color:var(--green);text-transform:uppercase}
+.topbar .back{font-size:12px;color:var(--muted)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--clay);margin-bottom:14px}
+h1{font-family:'Fraunces',serif;font-size:48px;font-weight:600;line-height:1.05;letter-spacing:-1.2px;color:var(--green-dark);margin-bottom:18px}
+h2{font-family:'Fraunces',serif;font-size:30px;font-weight:600;line-height:1.15;color:var(--green-dark);margin:60px 0 14px;padding-top:24px;border-top:1px solid var(--border)}
+h2:first-of-type{border-top:0;padding-top:0}
+h3{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--green-dark);margin:24px 0 10px}
+h4{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--clay);margin:20px 0 10px}
+.lede{font-size:18px;color:var(--muted);max-width:720px;line-height:1.5;margin-bottom:32px}
+strong{color:var(--green-dark);font-weight:700}
+.toc{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:22px 26px;margin-bottom:48px}
+.toc h3{margin-top:0;font-family:'Inter',sans-serif;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--clay)}
+.toc ol{list-style:none;padding:0;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media(max-width:680px){.toc ol{grid-template-columns:1fr}}
+.toc li{font-size:13px;padding:4px 0}
+.toc li::before{content:'N' counter(toc-counter);counter-increment:toc-counter;background:var(--green);color:var(--white);font-weight:800;font-size:9px;padding:2px 7px;border-radius:4px;margin-right:10px;letter-spacing:1px}
+.toc ol{counter-reset:toc-counter}
+.piece{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:32px;margin:24px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.piece.n1{border-top:4px solid var(--green)}
+.piece.n2{border-top:4px solid var(--clay)}
+.piece.n3{border-top:4px solid var(--amber)}
+.piece.n4{border-top:4px solid var(--green-dark)}
+.piece h3{margin-top:0}
+.piece .meta{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 18px;font-size:11px}
+.piece .meta span{background:rgba(59,122,78,.08);padding:4px 10px;border-radius:4px;color:var(--green-dark);font-weight:700;letter-spacing:0.5px}
+.script{background:var(--cream);border-left:3px solid var(--green);padding:18px 22px;margin:14px 0;font-family:'Fraunces',serif;font-size:15px;line-height:1.55;border-radius:0 6px 6px 0;font-style:italic}
+.script .speaker{display:block;font-family:'Inter',sans-serif;font-style:normal;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--clay);margin-bottom:8px}
+.email-block{background:var(--white);border:1px dashed var(--border);border-radius:8px;padding:18px 22px;margin:14px 0;font-size:13.5px}
+.email-block .head{font-family:'Inter',sans-serif;font-size:11px;color:var(--muted);margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed var(--border)}
+.email-block .head strong{color:var(--green-dark)}
+.email-block .subj{font-family:'Fraunces',serif;font-size:18px;color:var(--green-dark);font-weight:600;margin-bottom:14px}
+.faq{margin:14px 0}
+.faq dt{font-weight:700;color:var(--green-dark);margin-top:18px;font-size:14.5px}
+.faq dd{margin-top:6px;color:var(--charcoal);font-size:13.5px;line-height:1.6}
+ol li,ul li{padding:3px 0;font-size:14px}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:3px;background:rgba(59,122,78,.1);color:var(--green-dark);letter-spacing:0.5px;margin-right:6px}
+.footer{margin-top:80px;padding:32px 0;border-top:1px solid var(--border);font-size:12px;color:var(--muted);text-align:center}
+@media(max-width:760px){h1{font-size:36px}h2{font-size:24px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">Barfer Alimento &middot; Post-Booking Pack</div>
+  <a href="index.html" class="back">&larr; Hub</a>
+</div>
+
+<div class="container">
+
+  <div class="eyebrow">F3 &middot; Post-Booking N1-N4 &middot; adaptado B2C f&iacute;sico recurrente</div>
+  <h1>Post-Booking Pack</h1>
+  <p class="lede">
+    Las 4 piezas que recibe el cliente despu&eacute;s de su <strong>primera compra</strong> &mdash; no despu&eacute;s de una llamada, como en pipelines high-ticket B2B, sino despu&eacute;s de su primer pedido. Cubren <em>onboarding &middot; transici&oacute;n &middot; retenci&oacute;n &middot; advocacy</em>.
+  </p>
+
+  <div class="toc">
+    <h3>Contenido del pack</h3>
+    <ol>
+      <li>Welcome video / WhatsApp gracias (d&iacute;a 0)</li>
+      <li>Nurture video transici&oacute;n + onboarding (d&iacute;a 1-7)</li>
+      <li>FAQ + soporte d&iacute;a 7-21</li>
+      <li>Email sequence retenci&oacute;n + advocacy (d&iacute;a 30+)</li>
+    </ol>
+  </div>
+
+  <h2>N1 &middot; Welcome / Gracias (d&iacute;a 0)</h2>
+
+  <div class="piece n1">
+    <h3>Welcome WhatsApp + Video Gracias</h3>
+    <div class="meta">
+      <span>Formato: video vertical 60-90 seg + audio WA</span>
+      <span>Speaker: 1 de los 3 hermanos</span>
+      <span>Trigger: pedido confirmado</span>
+      <span>Hope Maintenance</span>
+    </div>
+
+    <h4>Estructura del video (60-90 seg)</h4>
+    <ol>
+      <li><strong>Hook (0-5 seg):</strong> "Hola [nombre], soy Nahuel. Acabamos de recibir tu primer pedido para [nombre mascota]."</li>
+      <li><strong>Reconocimiento (5-15 seg):</strong> "Cambiar de balanceado a BARF es una decisi&oacute;n grande &mdash; quer&iacute;a darte un mensaje yo mismo, no autom&aacute;tico."</li>
+      <li><strong>Anticipaci&oacute;n (15-35 seg):</strong> "Tu pedido sale el [d&iacute;a] entre [horario]. Va a llegar en nuestra camioneta refrigerada, congelado profundo. Cuando lo recibas, lo pon&eacute;s directo al freezer."</li>
+      <li><strong>Reciprocidad (35-55 seg):</strong> "Maybe ten&eacute;s dudas con la transici&oacute;n &mdash; ten&eacute;s nuestro WhatsApp, te respondo yo o uno de mis hermanos personalmente. No es bot."</li>
+      <li><strong>Cierre familiar (55-90 seg):</strong> "Bienvenida a la familia Barfer, [nombre]. Cualquier cosa, escribime ac&aacute; mismo."</li>
+    </ol>
+
+    <h4>Script verbatim WhatsApp + audio (despu&eacute;s del video)</h4>
+    <div class="script">
+      <span class="speaker">Mensaje de texto WA</span>
+      Hola [nombre]! Soy Nahuel, uno de los 3 hermanos de Barfer. Acabamos de recibir tu pedido para [nombre mascota]. Te mando un audio cortito ac&aacute; mismo con el detalle de cu&aacute;ndo llega y c&oacute;mo manejarlo el primer d&iacute;a.
+    </div>
+
+    <div class="script">
+      <span class="speaker">Audio WA · 90 segundos</span>
+      Bueno [nombre], grabando esto un poco apurado pero quer&iacute;a llegar yo mismo a vos antes que cualquier autom&aacute;tico. Tu pedido sale el [d&iacute;a] entre [horario], va a llegar en la camioneta refrigerada con todo el lote congelado. Cuando lo recibas, met&eacute;lo directo al freezer si no vas a usarlo en las pr&oacute;ximas 48 horas. Si lo vas a usar el mismo d&iacute;a, en heladera est&aacute; perfecto. Para la transici&oacute;n te recomiendo arrancar con un poquito de cocci&oacute;n al microondas los primeros 3-4 d&iacute;as &mdash; tipo 30 segundos &mdash; y de ah&iacute; ir bajando. Te mando ac&aacute; mismo el link de la gu&iacute;a de transici&oacute;n. Cualquier cosa que necesites en estos primeros d&iacute;as me escribis directo, no es bot, te respondo yo o cualquiera de mis hermanos. Bienvenida a la familia Barfer.
+    </div>
+
+    <h4>Persuasion triggers activos</h4>
+    <p>
+      <span class="tag">Reciprocity</span>
+      <span class="tag">Authority</span>
+      <span class="tag">Liking</span>
+      <span class="tag">Story</span>
+      <span class="tag">Specificity</span>
+      <span class="tag">Unity</span>
+    </p>
+  </div>
+
+  <h2>N2 &middot; Nurture transici&oacute;n (d&iacute;a 1-7)</h2>
+
+  <div class="piece n2">
+    <h3>Video nurture + WhatsApp serie de check-ins</h3>
+    <div class="meta">
+      <span>Formato: video 3-5 min + audios WA</span>
+      <span>Speaker: rotaci&oacute;n hermanos</span>
+      <span>Trigger: pedido entregado + 1, 3, 7 d&iacute;as</span>
+      <span>Hope Deepening</span>
+    </div>
+
+    <h4>Video nurture (3-5 min) &mdash; D&iacute;a 1, post-recepci&oacute;n</h4>
+    <p>Estructura:</p>
+    <ol>
+      <li><strong>Hook visual (0-15 seg):</strong> Plano cerrado de un medall&oacute;n descongel&aacute;ndose en el plato. "As&iacute; tiene que verse cuando lo serv&iacute;s."</li>
+      <li><strong>Cu&aacute;nto descongelar y c&oacute;mo (15-60 seg):</strong> Demostraci&oacute;n visual paso a paso. Heladera 2-3 hs antes vs microondas 20-30 seg. Texturas y temperaturas correctas.</li>
+      <li><strong>Plan de transici&oacute;n d&iacute;a por d&iacute;a (60-180 seg):</strong> "D&iacute;a 1-3: 30 seg de cocci&oacute;n. D&iacute;a 4-6: 15 seg. D&iacute;a 7+: cero cocci&oacute;n. Si tu perro lo come bien desde el d&iacute;a 1 sin cocci&oacute;n, gen&iacute;al &mdash; algunos lo aceptan al toque."</li>
+      <li><strong>Qu&eacute; mirar / qu&eacute; es normal (180-240 seg):</strong> Heces m&aacute;s chicas y oscuras al inicio, bebida de agua puede bajar (BARF tiene ~70% humedad), energ&iacute;a sostenida desde la primera semana, cambio de pelaje empieza a verse en 30-45 d&iacute;as.</li>
+      <li><strong>Cierre + WhatsApp (240-300 seg):</strong> "Cualquier duda, escribime. Te dejo el link de la gu&iacute;a escrita por si quer&eacute;s tenerla a mano."</li>
+    </ol>
+
+    <h4>Check-ins WA</h4>
+    <div class="script">
+      <span class="speaker">D&iacute;a 1 &middot; mensaje texto</span>
+      Hola [nombre]! &iquest;Lleg&oacute; bien el pedido? Cualquier cosa con el descongelado o la transici&oacute;n te respondo ac&aacute; mismo.
+    </div>
+    <div class="script">
+      <span class="speaker">D&iacute;a 3 &middot; audio 30 seg</span>
+      Hola [nombre], paso a ver c&oacute;mo viene la transici&oacute;n con [nombre mascota]. Si est&aacute;s en d&iacute;a 3, tendr&iacute;a que estar comiendo entre el 70-80% del plato. Si lo deja, no te preocupes &mdash; pas&aacute; a 50% BARF / 50% balanceado por 2-3 d&iacute;as m&aacute;s. Cualquier cosa me escribis.
+    </div>
+    <div class="script">
+      <span class="speaker">D&iacute;a 7 &middot; mensaje texto + foto request</span>
+      [Nombre], ya estamos en d&iacute;a 7. &iquest;C&oacute;mo viene? Si pod&eacute;s, mand&aacute; una foto de [nombre mascota] comiendo y cualquier cambio que hayas notado &mdash; sirve mucho para nosotros y para tu pr&oacute;ximo pedido afinarle el mix.
+    </div>
+
+    <h4>Persuasion triggers activos</h4>
+    <p>
+      <span class="tag">Commitment</span>
+      <span class="tag">Specificity</span>
+      <span class="tag">Anticipation</span>
+      <span class="tag">Authority</span>
+      <span class="tag">Reciprocity</span>
+    </p>
+  </div>
+
+  <h2>N3 &middot; FAQ d&iacute;a 7-21</h2>
+
+  <div class="piece n3">
+    <h3>FAQ post-recepci&oacute;n &middot; las 12 preguntas que todos hacen</h3>
+    <div class="meta">
+      <span>Formato: doc o p&aacute;gina web</span>
+      <span>Trigger: enviado d&iacute;a 7 + linkable</span>
+      <span>Hope Layering</span>
+    </div>
+
+    <dl class="faq">
+      <dt>1. &iquest;Cu&aacute;nto puedo dejar afuera del freezer una vez descongelado?</dt>
+      <dd>48 horas en heladera (cerrado, en su empaque). Una vez servido en el plato, lo que no comi&oacute; en 30 minutos lo retiramos &mdash; igual que con cualquier comida fresca.</dd>
+
+      <dt>2. &iquest;Mi perro vomit&oacute; el primer d&iacute;a, qu&eacute; hago?</dt>
+      <dd>Pasa en el ~5% de los casos en transici&oacute;n. Pas&aacute; a 50% BARF + 50% balanceado por 3-5 d&iacute;as. Si vomit&oacute; m&aacute;s de 2 veces o aparece diarrea persistente, escribime al WA.</dd>
+
+      <dt>3. &iquest;Las heces se ven distintas, est&aacute; bien?</dt>
+      <dd>S&iacute;. Las heces en BARF son m&aacute;s chicas, m&aacute;s oscuras (casi negras al principio), m&aacute;s secas y mucho menos olorosas. Es se&ntilde;al de absorci&oacute;n digestiva eficiente &mdash; el cuerpo aprovecha m&aacute;s y desperdicia menos.</dd>
+
+      <dt>4. &iquest;Cu&aacute;ntos d&iacute;as me dura un paquete de 5kg?</dt>
+      <dd>Depende del peso de tu mascota. Perro 10kg: ~12 d&iacute;as. Perro 15kg: ~9 d&iacute;as. Perro 20kg: ~7 d&iacute;as. La calculadora del sitio te da la cantidad exacta.</dd>
+
+      <dt>5. &iquest;Puedo darle huesos carnosos sin riesgo?</dt>
+      <dd>S&iacute;, pero solo huesos CARNOSOS (con carne alrededor) y NUNCA cocidos. Los huesos cocidos se astillan, los crudos no. Si es la primera vez, dale supervisado y empez&aacute; con huesos blandos (cuello de pollo, ala con piel).</dd>
+
+      <dt>6. &iquest;Mi gato ahora toma menos agua, est&aacute; deshidratado?</dt>
+      <dd>No. BARF tiene ~70% de humedad natural. Los gatos en balanceado seco beben mucha m&aacute;s agua para compensar &mdash; con BARF, el cuerpo recibe la hidrataci&oacute;n del propio alimento.</dd>
+
+      <dt>7. &iquest;Mi vet me dice que BARF es peligroso, qu&eacute; le digo?</dt>
+      <dd>Respeto el v&iacute;nculo con tu vet. Si quer&eacute;s, te mando literatura cient&iacute;fica que pod&eacute;s compartirle. Tambi&eacute;n hay vets argentinos hol&iacute;sticos que recomiendan BARF si quer&eacute;s una segunda opini&oacute;n &mdash; te paso contactos.</dd>
+
+      <dt>8. &iquest;Cu&aacute;ndo voy a ver cambios visibles?</dt>
+      <dd>Heces: 3-7 d&iacute;as. Energ&iacute;a y comportamiento al comer: 7-14 d&iacute;as. Pelaje (brillo, ca&iacute;da menor): 30-45 d&iacute;as. Peso (si hay sobrepeso): 30-60 d&iacute;as. Aliento: 14-30 d&iacute;as.</dd>
+
+      <dt>9. &iquest;Mi mascota tiene tratamiento veterinario, puedo seguir con BARF?</dt>
+      <dd>Depende del tratamiento. Mant&eacute;n el medicamento que prescribi&oacute; el vet, BARF es mantenimiento alimentario. Si hay restricciones espec&iacute;ficas (renal severa, problema hep&aacute;tico agudo), consult&aacute; primero.</dd>
+
+      <dt>10. &iquest;Puedo cambiar mi pr&oacute;ximo pedido con distinta proporci&oacute;n / sabor?</dt>
+      <dd>S&iacute;, hasta el corte de pedido del d&iacute;a (L-Mi 10 hs &middot; Ju 9 hs &middot; Sa 6 hs). Escribime al WA con tu cambio.</dd>
+
+      <dt>11. &iquest;Tienen plan de fidelidad / descuento por compra recurrente?</dt>
+      <dd>Plan mensual fijo: 10% off pagando en efectivo. Para clientes 6+ meses tenemos un programa de complementos gratis &mdash; te aviso al mes 6.</dd>
+
+      <dt>12. &iquest;C&oacute;mo cancelo o pauso el plan?</dt>
+      <dd>Sin compromiso. Escribime al WA y lo cancelamos antes del corte del d&iacute;a. Sin formularios, sin "estamos tristes", sin retention scripts. Si vol&eacute;s, vol&eacute;s.</dd>
+    </dl>
+  </div>
+
+  <h2>N4 &middot; Email sequence retenci&oacute;n + advocacy</h2>
+
+  <div class="piece n4">
+    <h3>Secuencia 5 emails &middot; d&iacute;a 30 a 180</h3>
+    <div class="meta">
+      <span>Formato: email autom&aacute;tico personalizado</span>
+      <span>Speaker: marca / Nahuel rotando</span>
+      <span>Trigger: timer desde primera compra</span>
+      <span>Hope Layering &middot; Advocacy</span>
+    </div>
+
+    <div class="email-block">
+      <div class="head">
+        <strong>Email 1 &middot; D&iacute;a 30</strong> &middot; from: nahuel@barferalimento.com &middot; to: [cliente]
+      </div>
+      <div class="subj">[Nombre], &iquest;te conto algo de [nombre mascota]?</div>
+      <p>Hola [nombre],</p>
+      <p>Pas&oacute; un mes desde tu primer pedido de Barfer para [nombre mascota]. Si est&aacute;s leyendo esto, ya viste algunos cambios &mdash; o por lo menos lo not&aacute; el resto de la familia.</p>
+      <p>Quiero contarte algo. Cuando arrancamos con esto en 2020, mi familia me pregunt&oacute; "&iquest;y si no funciona en otros perros como funcion&oacute; con Hera?". Lo que aprendimos en estos 5 a&ntilde;os es que <strong>BARF funciona en el 95% de los casos cuando la transici&oacute;n se hizo bien</strong> &mdash; el cuerpo del animal sabe lo que necesita.</p>
+      <p>Si est&aacute;s viendo cambios y quer&eacute;s contarme, respond&eacute; este email con dos l&iacute;neas. Y si por alguna raz&oacute;n algo no estuvo bien, tambi&eacute;n &mdash; estos primeros 30 d&iacute;as son los que m&aacute;s nos importan.</p>
+      <p>&mdash; Nahuel</p>
+    </div>
+
+    <div class="email-block">
+      <div class="head">
+        <strong>Email 2 &middot; D&iacute;a 60</strong> &middot; from: barfer@barferalimento.com
+      </div>
+      <div class="subj">El cambio de pelaje deber&iacute;a estar visible</div>
+      <p>Hola [nombre],</p>
+      <p>D&iacute;a 60 con BARF. A esta altura, lo que m&aacute;s deber&iacute;a llamarte la atenci&oacute;n es el pelaje &mdash; brillo, textura, menor ca&iacute;da. Sac&aacute; una foto de comparaci&oacute;n con la primera semana si pod&eacute;s.</p>
+      <p>Si te animas a compartirla en IG y nos etiquet&aacute;s (@barfer_alimento), te regalamos un pack de huesos carnosos en tu pr&oacute;xima entrega.</p>
+      <p>&mdash; El equipo de Barfer</p>
+    </div>
+
+    <div class="email-block">
+      <div class="head">
+        <strong>Email 3 &middot; D&iacute;a 90</strong>
+      </div>
+      <div class="subj">Programa de referidos: 10% para vos, 10% para tu amigo</div>
+      <p>Hola [nombre],</p>
+      <p>Estamos arrancando un programa de referidos simple: si recomend&aacute;s a alguien que se vuelva cliente, le damos <strong>10% off en su primer mes</strong> y a vos te acreditamos <strong>10% off en tu pr&oacute;ximo mes</strong>. Sin l&iacute;mite de referidos.</p>
+      <p>El c&oacute;digo es tu nombre + apellido (ej: nahuel-perez). Cuando alguien te lo da en su primer pedido, los dos lo recibimos.</p>
+      <p>&mdash; Nahuel</p>
+    </div>
+
+    <div class="email-block">
+      <div class="head">
+        <strong>Email 4 &middot; D&iacute;a 120</strong>
+      </div>
+      <div class="subj">[Nombre], &iquest;te interesa que tu mascota tenga un chequeo nutricional?</div>
+      <p>Hola [nombre],</p>
+      <p>Llevas 4 meses con BARF. Es buen momento para un check de la f&oacute;rmula:</p>
+      <ul>
+        <li>&iquest;Cambi&oacute; el peso? (subio/bajo)</li>
+        <li>&iquest;Sigue con la misma actividad o cambi&oacute; algo? (m&aacute;s o menos ejercicio)</li>
+        <li>&iquest;Apareci&oacute; alg&uacute;n problema cl&iacute;nico nuevo?</li>
+      </ul>
+      <p>Si quer&eacute;s, escribime al WA con esa info y ajustamos cantidad/proporci&oacute;n para el pr&oacute;ximo pedido. Ahorr&aacute; entre 5-15% el mes si est&aacute; sobrealimentado.</p>
+      <p>&mdash; Nahuel</p>
+    </div>
+
+    <div class="email-block">
+      <div class="head">
+        <strong>Email 5 &middot; D&iacute;a 180 (advocacy invitation)</strong>
+      </div>
+      <div class="subj">Llevas 6 meses con nosotros &mdash; gracias</div>
+      <p>Hola [nombre],</p>
+      <p>180 d&iacute;as. Eso es ya 18+ pedidos refrigerados, 6 meses de cadena de fr&iacute;o intacta, y suponemos un mont&oacute;n de fotos de [nombre mascota] mejor de lo que entr&oacute;.</p>
+      <p>Tres pedidos:</p>
+      <ol>
+        <li><strong>Si te animas a un testimonio</strong> con foto antes / despu&eacute;s + 2-3 oraciones de qu&eacute; cambi&oacute;, lo publicamos en homepage. Te mandamos un pack de complementos gratis como gracias.</li>
+        <li><strong>Si conoces a alguien que est&aacute; con el balanceado y est&aacute; cansado</strong>, ya conoces el c&oacute;digo de referidos.</li>
+        <li><strong>Si hay algo que no est&aacute; funcionando bien</strong>, escribime directo. Esto se mantiene bueno solo si nos dec&iacute;s qu&eacute; podemos mejorar.</li>
+      </ol>
+      <p>Gracias por la confianza estos 6 meses.</p>
+      <p>&mdash; Nahuel + los hermanos</p>
+    </div>
+
+    <h4>Persuasion triggers activos en la secuencia</h4>
+    <p>
+      <span class="tag">Commitment</span>
+      <span class="tag">Reciprocity</span>
+      <span class="tag">Social Proof</span>
+      <span class="tag">Story</span>
+      <span class="tag">Anticipation</span>
+      <span class="tag">Liking</span>
+      <span class="tag">Authority</span>
+      <span class="tag">Specificity</span>
+      <span class="tag">Unity</span>
+      <span class="tag">Reason Why</span>
+    </p>
+  </div>
+
+  <div class="footer">
+    Post-Booking Pack &middot; Barfer Alimento &middot; Pipeline v6.3 &middot; 2026-05-04 &middot; F3 stage<br>
+    <a href="index.html">&larr; Volver al hub</a>
+  </div>
+
+</div>
+
+</body>
+</html>

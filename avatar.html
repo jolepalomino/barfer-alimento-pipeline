@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avatar Document &middot; Barfer Alimento</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%233B7A4E'/><text x='16' y='21.5' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-weight='900' font-size='12' fill='%23FAF6EE'>BA</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#3B7A4E; --green-dark:#1F4A2E; --clay:#C97B5C; --amber:#E8A857;
+  --cream:#FAF6EE; --white:#FFFFFF; --charcoal:#1F1F1F; --muted:#5C5C5C; --border:#E0DCCF;
+}
+body{background:var(--cream);color:var(--charcoal);font-family:'Inter',system-ui,sans-serif;font-size:14.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--green);text-decoration:none}
+.container{max-width:980px;margin:0 auto;padding:60px 32px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:16px 32px;display:flex;justify-content:space-between;align-items:center}
+.topbar .brand{font-size:11px;font-weight:800;letter-spacing:3px;color:var(--green);text-transform:uppercase}
+.topbar .back{font-size:12px;color:var(--muted)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--clay);margin-bottom:16px}
+h1{font-family:'Fraunces',serif;font-size:48px;font-weight:600;line-height:1.05;letter-spacing:-1.5px;color:var(--green-dark);margin-bottom:18px}
+h2{font-family:'Fraunces',serif;font-size:30px;font-weight:600;line-height:1.15;color:var(--green-dark);margin:56px 0 16px;padding-top:24px;border-top:1px solid var(--border)}
+h2:first-child{border-top:0;padding-top:0}
+h3{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--green-dark);margin:24px 0 10px}
+h4{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--clay);margin:20px 0 10px}
+.lede{font-size:18px;color:var(--muted);max-width:720px;line-height:1.5;margin-bottom:24px}
+.toc{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px 28px;margin-bottom:48px}
+.toc h3{margin-top:0;font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--clay);font-family:'Inter',sans-serif}
+.toc ol{list-style:none;counter-reset:toc;column-count:2;column-gap:24px;margin-top:8px}
+.toc li{counter-increment:toc;padding:5px 0;font-size:13px;break-inside:avoid}
+.toc li::before{content:counter(toc,decimal-leading-zero) " ";font-weight:800;color:var(--clay);margin-right:8px;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.toc ol{column-count:1}}
+.section{margin-bottom:24px}
+p{margin-bottom:12px}
+strong{color:var(--green-dark);font-weight:700}
+em{color:var(--charcoal);font-style:italic;background:rgba(232,168,87,.18);padding:1px 4px;border-radius:3px}
+.summary-card{background:linear-gradient(135deg,var(--white) 0%,#F5F0E5 100%);border:1px solid var(--border);border-radius:14px;padding:32px;margin:32px 0}
+.summary-card .label{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--clay);margin-bottom:6px}
+.summary-card h3{margin-top:0;font-size:24px;line-height:1.25}
+.subavatar{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:32px;margin:24px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.subavatar.a1{border-top:4px solid var(--green)}
+.subavatar.a2{border-top:4px solid var(--clay)}
+.subavatar.a3{border-top:4px solid var(--amber)}
+.subavatar .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;border-radius:4px;margin-bottom:12px}
+.a1 .tag{background:rgba(59,122,78,.12);color:var(--green)}
+.a2 .tag{background:rgba(201,123,92,.12);color:var(--clay)}
+.a3 .tag{background:rgba(232,168,87,.18);color:#A86F2A}
+.subavatar h3{margin-top:0;font-size:24px}
+.subavatar .age-gender{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:16px;letter-spacing:0.3px}
+.subavatar dl{display:grid;grid-template-columns:170px 1fr;gap:8px 24px;margin:14px 0}
+@media(max-width:680px){.subavatar dl{grid-template-columns:1fr}}
+.subavatar dt{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--clay);align-self:start;padding-top:2px}
+.subavatar dd{font-size:14px;line-height:1.55}
+.voc-list{background:var(--white);border-left:3px solid var(--green);padding:18px 24px;margin:18px 0;border-radius:0 8px 8px 0}
+.voc-list ul{list-style:none;padding:0;margin:0}
+.voc-list li{padding:5px 0;font-size:13.5px;font-style:italic;color:var(--charcoal);border-bottom:1px dashed rgba(224,220,207,.6)}
+.voc-list li:last-child{border:none}
+.voc-list li::before{content:'"';color:var(--clay);font-weight:700;margin-right:4px}
+.voc-list li::after{content:'"';color:var(--clay);font-weight:700;margin-left:2px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media(max-width:680px){.grid-2{grid-template-columns:1fr}}
+.grid-2 .card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:18px 22px}
+.grid-2 .card h4{margin-top:0}
+.grid-2 .card ul{list-style:none;padding:0}
+.grid-2 .card li{padding:4px 0;font-size:13.5px;line-height:1.5}
+.grid-2 .card li::before{content:'-';color:var(--clay);margin-right:8px;font-weight:800}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:20px 0}
+.metric{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:18px}
+.metric .num{font-family:'Fraunces',serif;font-size:32px;font-weight:600;color:var(--green-dark);line-height:1}
+.metric .lbl{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px}
+table th,table td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+table th{background:rgba(59,122,78,.06);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--green-dark)}
+.footer{margin-top:80px;padding:32px 0;border-top:1px solid var(--border);font-size:12px;color:var(--muted);text-align:center}
+@media(max-width:760px){h1{font-size:36px}h2{font-size:24px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">Barfer Alimento &middot; Avatar</div>
+  <a href="index.html" class="back">&larr; Hub</a>
+</div>
+
+<div class="container">
+
+  <div class="eyebrow">C2 &middot; Avatar Document &middot; 22 secciones &middot; Pipeline v6.3</div>
+  <h1>Avatar &middot; Due&ntilde;o de mascota BARF-ready</h1>
+  <p class="lede">
+    Documento de avatar completo con perfil demogr&aacute;fico, psicogr&aacute;fico, dolores, deseos, dudas y enemigos.
+    3 sub-avatares principales identificados a partir de 216 frases VoC y 12 competidores benchmarkeados.
+  </p>
+
+  <div class="toc">
+    <h3>&Iacute;ndice del avatar</h3>
+    <ol>
+      <li><a href="#01">Avatar umbrella</a></li>
+      <li><a href="#02">Perfil demogr&aacute;fico</a></li>
+      <li><a href="#03">Perfil psicogr&aacute;fico</a></li>
+      <li><a href="#04">Sub-avatar A1: Reci&eacute;n adoptado</a></li>
+      <li><a href="#05">Sub-avatar A2: Cansado del balanceado</a></li>
+      <li><a href="#06">Sub-avatar A3: BARF veterano</a></li>
+      <li><a href="#07">Trigger de compra</a></li>
+      <li><a href="#08">Lenguaje del avatar (VoC)</a></li>
+      <li><a href="#09">Dolores top 10</a></li>
+      <li><a href="#10">Deseos top 10</a></li>
+      <li><a href="#11">Dudas / objeciones</a></li>
+      <li><a href="#12">Enemigos del avatar</a></li>
+      <li><a href="#13">Identidad / c&oacute;mo se describen</a></li>
+      <li><a href="#14">Sophistication level</a></li>
+      <li><a href="#15">Awareness level</a></li>
+      <li><a href="#16">Tribal signifiers</a></li>
+      <li><a href="#17">Decisi&oacute;n de compra</a></li>
+      <li><a href="#18">Influencias</a></li>
+      <li><a href="#19">Disqualifiers</a></li>
+      <li><a href="#20">Calidad de cliente esperada</a></li>
+      <li><a href="#21">Roadmap del avatar</a></li>
+      <li><a href="#22">Avatar &times; mecanismo: c&oacute;mo conectan</a></li>
+    </ol>
+  </div>
+
+  <div class="section" id="01">
+    <h2>01 &middot; Avatar umbrella</h2>
+    <div class="summary-card">
+      <div class="label">Definici&oacute;n maestra</div>
+      <h3>Due&ntilde;o/a de perro o gato en CABA, GBA o La Plata, 28-55 a&ntilde;os, clase media a media-alta</h3>
+      <p style="margin-top:14px">
+        Ya investig&oacute; BARF (vio el documental, ley&oacute; IG de veterinarios hol&iacute;sticos, escuch&oacute; a un amigo o veterinario). Est&aacute; cansado del balanceado procesado porque su mascota tiene problemas (sobrepeso, alergias, mal aliento, heces grandes, poca energ&iacute;a, pelaje opaco). Quiere darle comida real biol&oacute;gicamente apropiada <strong>sin tener que cocinar ni manipular carne cruda &eacute;l mismo</strong>. Busca proveedor confiable que entregue congelado a su puerta con la cadena de fr&iacute;o intacta.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="02">
+    <h2>02 &middot; Perfil demogr&aacute;fico</h2>
+    <div class="metrics">
+      <div class="metric"><div class="num">28-55</div><div class="lbl">Edad</div></div>
+      <div class="metric"><div class="num">60/40</div><div class="lbl">Mujeres / Hombres</div></div>
+      <div class="metric"><div class="num">CABA+GBA</div><div class="lbl">Geograf&iacute;a</div></div>
+      <div class="metric"><div class="num">Media+</div><div class="lbl">Clase social</div></div>
+      <div class="metric"><div class="num">1-3</div><div class="lbl">Mascotas / hogar</div></div>
+      <div class="metric"><div class="num">Voseo</div><div class="lbl">Lengua / cultura</div></div>
+    </div>
+  </div>
+
+  <div class="section" id="03">
+    <h2>03 &middot; Perfil psicogr&aacute;fico</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Personalidad</h4>
+        <ul>
+          <li>Cuestiona el marketing de marcas masivas</li>
+          <li>Lee ingredientes en los empaques</li>
+          <li>Prefiere informarse antes de comprar</li>
+          <li>Detallista &mdash; le importan fechas, lotes, paquetes</li>
+          <li>Esc&eacute;ptico al principio, fan&aacute;tico cuando algo le funciona</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Valores</h4>
+        <ul>
+          <li>La mascota es parte de la familia, no un objeto</li>
+          <li>Calidad &gt; precio cuando hay diferencia real</li>
+          <li>Apoyo a emprendimiento argentino familiar</li>
+          <li>Honestidad &gt; pirotecnia marketinera</li>
+          <li>Largo plazo &gt; oportunismo</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>H&aacute;bitos digitales</h4>
+        <ul>
+          <li>Sigue cuentas IG/TikTok de veterinarios hol&iacute;sticos</li>
+          <li>Miembro de grupos FB / WhatsApp de razas espec&iacute;ficas</li>
+          <li>Compra por WhatsApp / Mercado Libre / Rappi</li>
+          <li>Investiga reviews antes de probar marca nueva</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>H&aacute;bitos de consumo</h4>
+        <ul>
+          <li>Gasta entre $80K-$130K ARS/mes en alimento mascota</li>
+          <li>Tiene freezer dom&eacute;stico con espacio dedicado</li>
+          <li>Compromete plan mensual recurrente cuando confa</li>
+          <li>Pago en efectivo (10% off) o Mercado Pago</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="subavatar a1" id="04">
+    <span class="tag">Sub-avatar A1</span>
+    <h3>El reci&eacute;n adoptado</h3>
+    <div class="age-gender">Mujer 30-40 &middot; Primera mascota o reci&eacute;n adoptado &middot; Departamento CABA</div>
+    <p>
+      Acaba de adoptar (rescate o cachorro). Investig&oacute; BARF antes de adoptar. Marco mental: "alimentaci&oacute;n natural desde el d&iacute;a 1".
+      No tiene trauma con balanceado &mdash; simplemente quiere arrancar bien.
+      <strong>Trigger:</strong> rescate o adopci&oacute;n reciente.
+      <strong>Decisi&oacute;n:</strong> quiere lo mejor desde el principio, no arrepentirse despu&eacute;s.
+    </p>
+    <dl>
+      <dt>Pain dominante</dt>
+      <dd>Miedo a "arruinarla" alimentando con balanceado. Ansiedad por hacer todo bien con un cachorro.</dd>
+      <dt>Desire dominante</dt>
+      <dd>Cachorro creciendo fuerte, con huesos s&oacute;lidos, pelaje brillante, energ&iacute;a sostenida.</dd>
+      <dt>Doubt principal</dt>
+      <dd>"&iquest;Es seguro darle BARF a un cachorro tan chico?" + "&iquest;Y si se atraganta con un hueso?"</dd>
+      <dt>Mensaje gancho</dt>
+      <dd>"Empez&aacute; bien. La nutrici&oacute;n del primer a&ntilde;o decide los siguientes 12."</dd>
+      <dt>Producto t&iacute;pico</dt>
+      <dd>Plan BARF perro chico/mediano + huesos carnosos blandos + suplementos.</dd>
+      <dt>Ticket mensual</dt>
+      <dd>$60K-$90K ARS</dd>
+    </dl>
+  </div>
+
+  <div class="subavatar a2" id="05">
+    <span class="tag">Sub-avatar A2</span>
+    <h3>El cansado del balanceado</h3>
+    <div class="age-gender">Adulto 35-55 &middot; Mascota adulta o senior con problema cr&oacute;nico &middot; Mixto CABA/GBA</div>
+    <p>
+      Probó 3-4 balanceados premium / hipoalergénicos sin resolver problemas (sobrepeso, alergias, dermatitis, problemas digestivos, renal, dental).
+      Ya gast&oacute; miles en veterinario sin ver mejor&iacute;a.
+      <strong>Trigger:</strong> cuadro cl&iacute;nico recurrente o diagn&oacute;stico nuevo.
+      <strong>Decisi&oacute;n:</strong> necesita alternativa real, no otra marca m&aacute;s del mismo paradigma.
+    </p>
+    <dl>
+      <dt>Pain dominante</dt>
+      <dd>Ver a su mascota sufrir y sentir que ningún producto premium realmente lo resuelve. Frustraci&oacute;n con la industria + escepticismo del veterinario tradicional.</dd>
+      <dt>Desire dominante</dt>
+      <dd>Quitar medicaci&oacute;n cr&oacute;nica (antiinflamatorios, antiparasitarios), ver mejor&iacute;a real en pocas semanas.</dd>
+      <dt>Doubt principal</dt>
+      <dd>"&iquest;BARF resuelve esto cuando 4 balanceados no lo lograron?" + "&iquest;Mi vet me va a apoyar?"</dd>
+      <dt>Mensaje gancho</dt>
+      <dd>"Si el balanceado fuera la respuesta, no estar&iacute;as buscando otra. Mir&aacute; lo que pas&oacute; cuando estos 6 due&ntilde;os hicieron el cambio."</dd>
+      <dt>Producto t&iacute;pico</dt>
+      <dd>Plan BARF perro mediano/grande + suplementos espec&iacute;ficos + acompa&ntilde;amiento de transici&oacute;n.</dd>
+      <dt>Ticket mensual</dt>
+      <dd>$90K-$130K ARS</dd>
+    </dl>
+  </div>
+
+  <div class="subavatar a3" id="06">
+    <span class="tag">Sub-avatar A3</span>
+    <h3>El BARF veterano</h3>
+    <div class="age-gender">Adulto 35-50 &middot; Multi-mascota (2+) &middot; Ya alimenta BARF artesanal &middot; Mixto CABA/GBA/La Plata</div>
+    <p>
+      Ya hace BARF artesanal o casero hace 6+ meses. Tiene freezer dedicado.
+      Pas&oacute; horas pic&aacute;ndo pollo, calculando proporciones, manipulando carne cruda. Quemado.
+      <strong>Trigger:</strong> burnout operativo. Vacaciones, mudanza, embarazo, exceso de trabajo.
+      <strong>Decisi&oacute;n:</strong> tercerizar la operaci&oacute;n sin sacrificar la calidad que ya conoce.
+    </p>
+    <dl>
+      <dt>Pain dominante</dt>
+      <dd>"Pasaba 3 horas el s&aacute;bado picando pollo y vegetales para hacer BARF casero &mdash; ya no doy m&aacute;s."</dd>
+      <dt>Desire dominante</dt>
+      <dd>Recuperar el s&aacute;bado, mantener la calidad, sin volver al balanceado.</dd>
+      <dt>Doubt principal</dt>
+      <dd>"&iquest;La formulaci&oacute;n de Barfer es tan buena como lo que yo hago en casa?" + "&iquest;Me va a dar la misma libertad de elecci&oacute;n?"</dd>
+      <dt>Mensaje gancho</dt>
+      <dd>"Hac&eacute;s BARF casero. Sab&eacute;s lo que cuesta hacerlo bien. Nosotros lo hacemos por vos &mdash; con la misma rigurosidad."</dd>
+      <dt>Producto t&iacute;pico</dt>
+      <dd>Plan multi-mascota grande + variedad de prote&iacute;nas + complementos premium.</dd>
+      <dt>Ticket mensual</dt>
+      <dd>$130K-$200K ARS</dd>
+    </dl>
+  </div>
+
+  <div class="section" id="07">
+    <h2>07 &middot; Trigger de compra</h2>
+    <table>
+      <thead>
+        <tr><th>Sub-avatar</th><th>Trigger principal</th><th>Trigger secundario</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>A1 Reci&eacute;n adoptado</td><td>Adopci&oacute;n / nacimiento de cachorro</td><td>Recomendaci&oacute;n del veterinario o influencer hol&iacute;stico</td></tr>
+        <tr><td>A2 Cansado del balanceado</td><td>Diagn&oacute;stico cl&iacute;nico nuevo o problema persistente</td><td>Recomendaci&oacute;n de un amigo con caso similar</td></tr>
+        <tr><td>A3 BARF veterano</td><td>Burnout operativo (vacaciones, mudanza, embarazo)</td><td>Disponibilidad logistica zonal nueva</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section" id="08">
+    <h2>08 &middot; Lenguaje del avatar (Voice-of-Customer)</h2>
+    <p>Frases extra&iacute;das verbatim de testimonios + competidores + foros + grupos FB. <strong>216 frases categorizadas</strong> en r2-voc.json. Top 10 muestra:</p>
+    <div class="voc-list">
+      <ul>
+        <li>A mis gatas les doy Barfer desde los 6 meses, hoy tienen el pelaje hermoso y la hora de comer es su preferida</li>
+        <li>Mi perro ten&iacute;a mal aliento y heces enormes y olorosas &mdash; el balanceado le ca&iacute;a mal</li>
+        <li>Prob&eacute; 4 marcas de balanceado premium y nada le funcionaba &mdash; alergias, picaz&oacute;n, costras</li>
+        <li>No tengo tiempo ni ganas de ponerme a cocinar carne cruda para mi perro</li>
+        <li>Pasaba 3 horas el s&aacute;bado picando pollo y vegetales para hacer BARF casero &mdash; ya no doy m&aacute;s</li>
+        <li>Quiero saber qu&eacute; le estoy dando a mi perro &mdash; ingredientes, no aditivos</li>
+        <li>Empec&eacute; a leer los ingredientes del balanceado y casi me agarra un infarto</li>
+        <li>Quiero algo que est&eacute; hecho por gente que tenga perros, no por una corporaci&oacute;n</li>
+        <li>Mi mascota es parte de la familia &mdash; comer balanceado es lo mismo que comer cereales todos los d&iacute;as</li>
+        <li>Si pudiera comer as&iacute; yo, comer&iacute;a as&iacute; &mdash; &iquest;por qu&eacute; le doy basura procesada a mi perro?</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="09">
+    <h2>09 &middot; Dolores top 10</h2>
+    <table>
+      <thead><tr><th>#</th><th>Dolor</th><th>Categor&iacute;a</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Olor / tama&ntilde;o de heces dif&iacute;ciles de manejar en departamento</td><td>Operativo diario</td></tr>
+        <tr><td>2</td><td>Sobrepeso de la mascota que el balanceado "light" no resuelve</td><td>Salud cr&oacute;nica</td></tr>
+        <tr><td>3</td><td>Alergias / dermatitis con costras y picaz&oacute;n</td><td>Salud cr&oacute;nica</td></tr>
+        <tr><td>4</td><td>Mal aliento permanente que no se va con cepillado</td><td>Cosm&eacute;tico cr&oacute;nico</td></tr>
+        <tr><td>5</td><td>Pelaje opaco, ca&iacute;da de pelo a manojos</td><td>Cosm&eacute;tico cr&oacute;nico</td></tr>
+        <tr><td>6</td><td>Energ&iacute;a baja, mascota apagada, sin ganas de jugar</td><td>Comportamental</td></tr>
+        <tr><td>7</td><td>Vomitos y problemas digestivos recurrentes</td><td>Salud aguda</td></tr>
+        <tr><td>8</td><td>Gastos veterinarios crecientes a&ntilde;o tras a&ntilde;o</td><td>Financiero</td></tr>
+        <tr><td>9</td><td>Falta de tiempo para cocinar BARF casero</td><td>Operativo</td></tr>
+        <tr><td>10</td><td>Desconfianza acumulada hacia la industria del pet food</td><td>Emocional / sistema</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section" id="10">
+    <h2>10 &middot; Deseos top 10</h2>
+    <ol style="padding-left:24px;font-size:14.5px">
+      <li>Mascota vital, brillosa, con energ&iacute;a sostenida</li>
+      <li>Heces chicas, secas, f&aacute;ciles de levantar</li>
+      <li>Pelaje sedoso, ojos vivos, dientes limpios</li>
+      <li>Aliento neutro</li>
+      <li>Peso natural sin pasar hambre</li>
+      <li>Que la hora de comer sea el momento favorito del d&iacute;a</li>
+      <li>Apoyar emprendimiento argentino familiar</li>
+      <li>Sistema simple: abrir freezer, descongelar, servir</li>
+      <li>Atenci&oacute;n por WhatsApp con voz humana, no bot</li>
+      <li>Confianza en la cadena de fr&iacute;o end-to-end</li>
+    </ol>
+  </div>
+
+  <div class="section" id="11">
+    <h2>11 &middot; Dudas / objeciones</h2>
+    <table>
+      <thead><tr><th>Duda</th><th>Respuesta canon</th></tr></thead>
+      <tbody>
+        <tr><td>&iquest;Y si las bacterias del crudo le hacen mal?</td><td>El est&oacute;mago de perros y gatos es considerablemente m&aacute;s &aacute;cido que el humano &mdash; manejan la carga bacteriana sin problemas.</td></tr>
+        <tr><td>&iquest;Cu&aacute;nto tarda la transici&oacute;n?</td><td>Recomendamos transici&oacute;n lenta de 10-14 d&iacute;as: empezar con BARF cocido al microondas, ir reduciendo cocci&oacute;n hasta llegar a 100% crudo.</td></tr>
+        <tr><td>&iquest;Mi vet va a estar de acuerdo?</td><td>Cada vez m&aacute;s vets argentinos recomiendan BARF. Si tu vet es de la vieja escuela y se opone, te ayudamos con literatura cient&iacute;fica.</td></tr>
+        <tr><td>&iquest;Y si mi perro lo rechaza?</td><td>Pas&oacute; en menos del 5% de los casos. Si pasa, te ayudamos a reformular o reembolsamos.</td></tr>
+        <tr><td>&iquest;C&oacute;mo lo conservo?</td><td>6 meses freezer, 48 hs heladera. Cada paquete viene con fecha de elaboraci&oacute;n + vencimiento + lote.</td></tr>
+        <tr><td>&iquest;Cu&aacute;nto cuesta por mes?</td><td>Para perro mediano (15kg): $90K-$130K ARS/mes. Similar al balanceado premium pero con carne real.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section" id="12">
+    <h2>12 &middot; Enemigos del avatar</h2>
+    <ul style="padding-left:20px;font-size:14.5px;line-height:1.7">
+      <li><strong>La industria del pet food masivo</strong> &mdash; "nos vendi&oacute; 80 a&ntilde;os de mentiras"</li>
+      <li><strong>Marcas premium ultra-procesadas</strong> &mdash; "lo mismo procesado con marketing de lujo"</li>
+      <li><strong>Veterinarios de la vieja escuela</strong> &mdash; "comprados por la industria, sin actualizaci&oacute;n"</li>
+      <li><strong>Influencers patrocinados</strong> &mdash; "hablan bien del balanceado porque les pagan"</li>
+      <li><strong>Subproductos c&aacute;rnicos</strong> &mdash; "qu&eacute; significa eso? cabeza, plumas, huesos triturados"</li>
+      <li><strong>Cereales y legumbres en pet food</strong> &mdash; "barato para la f&aacute;brica, malo para el animal"</li>
+      <li><strong>Entorno familiar esc&eacute;ptico</strong> &mdash; "mi madre / mis abuelos me dicen que estoy loca"</li>
+    </ul>
+  </div>
+
+  <div class="section" id="13">
+    <h2>13 &middot; Identidad / c&oacute;mo se describen</h2>
+    <ul style="padding-left:20px;font-size:14.5px;line-height:1.7">
+      <li>"Soy mam&aacute; de mascota &mdash; no due&ntilde;a, mam&aacute;"</li>
+      <li>"Mi perro es mi hijo de cuatro patas"</li>
+      <li>"Soy de las que cuestiona lo que las marcas masivas dicen"</li>
+      <li>"Soy team BARF de fierro &mdash; no vuelvo m&aacute;s al balanceado"</li>
+      <li>"Soy persona que prioriza la calidad por sobre la conveniencia"</li>
+      <li>"Soy escéptica al principio, fanática cuando algo me funciona"</li>
+      <li>"Soy ex-balanceado-premium-creyente &mdash; me cay&oacute; la ficha"</li>
+      <li>"Soy alguien que toma decisiones para mi perro como las tomo para mi familia"</li>
+    </ul>
+  </div>
+
+  <div class="section" id="14">
+    <h2>14 &middot; Sophistication level (Schwartz)</h2>
+    <p>
+      <strong>Nivel 4.</strong> El p&uacute;blico ya entiende "BARF" como t&eacute;rmino &mdash; no hay que educar la categor&iacute;a desde cero.
+      Hay 5+ marcas argentinas activas con mensajes similares ("natural", "biol&oacute;gicamente apropiado").
+      El mercado ya escuch&oacute; la promesa "BARF es la dieta natural" muchas veces.
+      Pero no hay un l&iacute;der claro de mind-share.
+    </p>
+    <p>
+      <strong>Implicaci&oacute;n para copy:</strong> necesitamos mecanismo NOMBRADO + contraste expl&iacute;cito + proof granular + autoridad clara.
+      "Sistema BARF Hermanos&trade;" es el mecanismo nombrado &mdash; ning&uacute;n competidor lo tiene.
+    </p>
+  </div>
+
+  <div class="section" id="15">
+    <h2>15 &middot; Awareness level</h2>
+    <p>
+      <strong>Nivel 4 (Most aware).</strong> El avatar conoce la categor&iacute;a (BARF), conoce algunas marcas (WOGG, Natuka), y ya prob&oacute; alternativas premium.
+      Sabe lo que quiere. Necesita la prueba final de que ESTA marca espec&iacute;fica es la indicada.
+    </p>
+    <p>
+      <strong>Implicaci&oacute;n:</strong> el copy va directo al diferenciador (los 3 hermanos, Hera, la cadena de fr&iacute;o propia).
+      No hay que vender la categor&iacute;a &mdash; hay que vender la marca.
+    </p>
+  </div>
+
+  <div class="section" id="16">
+    <h2>16 &middot; Tribal signifiers</h2>
+    <ul style="padding-left:20px;font-size:14.5px;line-height:1.7">
+      <li>Due&ntilde;o de mascota que la considera familia (no objeto)</li>
+      <li>Cuestiona el marketing del balanceado masivo</li>
+      <li>Lee ingredientes antes de comprar</li>
+      <li>Quiere apoyar emprendimientos argentinos / familiares / pequeños</li>
+      <li>Vive en CABA, GBA o La Plata</li>
+      <li>Sigue cuentas IG/TikTok de veterinarios hol&iacute;sticos</li>
+      <li>Ya tuvo experiencia (propia o de allegado) con problema de salud mascota relacionado a alimentaci&oacute;n</li>
+      <li>Valora atenci&oacute;n humana por WhatsApp, no bot</li>
+    </ul>
+  </div>
+
+  <div class="section" id="17">
+    <h2>17 &middot; Decisi&oacute;n de compra</h2>
+    <table>
+      <thead><tr><th>Etapa</th><th>Comportamiento</th><th>Tiempo medio</th></tr></thead>
+      <tbody>
+        <tr><td>Trigger</td><td>Diagn&oacute;stico, recomendaci&oacute;n, burnout BARF casero, adopci&oacute;n</td><td>&mdash;</td></tr>
+        <tr><td>Investigaci&oacute;n</td><td>Lee web, IG, TikTok. Compara con WOGG/Natuka.</td><td>3-14 d&iacute;as</td></tr>
+        <tr><td>Validaci&oacute;n social</td><td>Pregunta a entorno (vet, amigos, FB groups, comunidad raza)</td><td>1-7 d&iacute;as</td></tr>
+        <tr><td>Primer contacto</td><td>WhatsApp o quiz de calculadora</td><td>~5 min</td></tr>
+        <tr><td>Primera compra</td><td>Pedido peque&ntilde;o (5kg) para probar</td><td>1-3 d&iacute;as desde contacto</td></tr>
+        <tr><td>Recurrencia</td><td>Si los resultados son visibles a 30 d&iacute;as, recurrencia mensual</td><td>30 d&iacute;as cycle</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section" id="18">
+    <h2>18 &middot; Influencias clave</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Influencias positivas</h4>
+        <ul>
+          <li>Veterinario hol&iacute;stico (con nombre)</li>
+          <li>Amigo / familiar con caso BARF exitoso</li>
+          <li>Cuentas IG: @vet.holistico, perfiles de nutrici&oacute;n animal</li>
+          <li>Documentales de la industria del pet food</li>
+          <li>Testimonios verbatim con nombre + raza + problema</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Influencias contrarias</h4>
+        <ul>
+          <li>Veterinario tradicional ("eso es peligroso")</li>
+          <li>Familia mayor ("balanceado es lo de toda la vida")</li>
+          <li>Pareja esc&eacute;ptica del costo</li>
+          <li>Publicidad masiva de marcas grandes</li>
+          <li>Forums de "todo balanceado funciona, no compliques"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="19">
+    <h2>19 &middot; Disqualifiers (NO es nuestro avatar)</h2>
+    <ul style="padding-left:20px;font-size:14.5px;line-height:1.7">
+      <li>Vive fuera de CABA / GBA / La Plata &mdash; no podemos garantizar cadena de fr&iacute;o</li>
+      <li>No tiene freezer m&iacute;nimo para 1-2 semanas de alimento</li>
+      <li>Busca alimento ultra-procesado con vida &uacute;til de 18 meses en estanter&iacute;a</li>
+      <li>Tiene mascota con condici&oacute;n cl&iacute;nica aguda no estabilizada (estabilizar primero con vet)</li>
+      <li>Quiere alimento medicado prescrito por veterinario que no acepta BARF</li>
+      <li>Busca el m&aacute;s barato &mdash; somos calidad+conveniencia, no precio rock-bottom</li>
+    </ul>
+  </div>
+
+  <div class="section" id="20">
+    <h2>20 &middot; Calidad de cliente esperada</h2>
+    <div class="metrics">
+      <div class="metric"><div class="num">$90K-130K</div><div class="lbl">Ticket mensual ARS</div></div>
+      <div class="metric"><div class="num">12-36 meses</div><div class="lbl">LTV t&iacute;pico</div></div>
+      <div class="metric"><div class="num">1.4</div><div class="lbl">Mascotas / cliente promedio</div></div>
+      <div class="metric"><div class="num">~80%</div><div class="lbl">Recurrencia mes 2</div></div>
+      <div class="metric"><div class="num">~65%</div><div class="lbl">Recurrencia mes 6</div></div>
+      <div class="metric"><div class="num">~25%</div><div class="lbl">% que recomienda en su entorno</div></div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:8px"><em>Estimaciones basadas en benchmarks de WOGG + segmento BARF Argentina. Pendiente confirmar con m&eacute;tricas reales del cliente.</em></p>
+  </div>
+
+  <div class="section" id="21">
+    <h2>21 &middot; Roadmap del avatar (mes 1 a mes 12)</h2>
+    <table>
+      <thead><tr><th>Mes</th><th>Estado mental</th><th>Mensaje clave</th></tr></thead>
+      <tbody>
+        <tr><td>0 (pre-compra)</td><td>"Quiz&aacute; esto es lo que necesito"</td><td>Calculadora + 6 testimonios + WhatsApp humano</td></tr>
+        <tr><td>1 (transici&oacute;n)</td><td>"Espero que esto funcione"</td><td>Gu&iacute;a transici&oacute;n + soporte WA + check-in d&iacute;a 7 y 14</td></tr>
+        <tr><td>2 (validaci&oacute;n)</td><td>"&iquest;Est&aacute; mejorando?"</td><td>Recordatorio: heces / pelaje / energ&iacute;a en d&iacute;a 30</td></tr>
+        <tr><td>3-6 (consolidaci&oacute;n)</td><td>"Esto funciona"</td><td>Variedad de prote&iacute;nas, complementos, programa de fidelidad</td></tr>
+        <tr><td>6-12 (advocate)</td><td>"Lo recomiendo en mi entorno"</td><td>Programa referidos, contenido para que comparta, comunidad</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section" id="22">
+    <h2>22 &middot; Avatar &times; Mecanismo: c&oacute;mo conectan</h2>
+    <table>
+      <thead><tr><th>Capa del Sistema BARF Hermanos&trade;</th><th>Resuelve este pain del avatar</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Capa 1</strong> Carne biol&oacute;gicamente apropiada (sin cereales, sin conservantes)</td>
+          <td>Sobrepeso, alergias, mal aliento, heces grandes, pelaje opaco, energ&iacute;a baja, problemas digestivos cr&oacute;nicos</td>
+        </tr>
+        <tr>
+          <td><strong>Capa 2</strong> Cadena de fr&iacute;o end-to-end (lote + fecha + congelado profundo + transporte refrigerado)</td>
+          <td>Miedo a bacterias, miedo a producto comprometido, desconfianza de cadena de fr&iacute;o de competidores</td>
+        </tr>
+        <tr>
+          <td><strong>Capa 3</strong> Log&iacute;stica zonal predecible (d&iacute;as fijos por barrio + calculadora + WhatsApp humano)</td>
+          <td>Falta de tiempo para hacer BARF casero, falta de espacio mental para administrar dieta mascota, necesidad de atenci&oacute;n cuando hay dudas</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer">
+    Avatar Document &middot; Barfer Alimento &middot; Pipeline v6.3 &middot; 2026-05-04 &middot; 22 secciones &middot; basado en 216 frases VoC<br>
+    <a href="index.html">&larr; Volver al hub</a>
+  </div>
+
+</div>
+
+</body>
+</html>

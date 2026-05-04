@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onepager &middot; Barfer Alimento</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%233B7A4E'/><text x='16' y='21.5' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-weight='900' font-size='12' fill='%23FAF6EE'>BA</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fraunces:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#3B7A4E; --green-dark:#1F4A2E; --clay:#C97B5C; --amber:#E8A857;
+  --cream:#FAF6EE; --white:#FFFFFF; --charcoal:#1F1F1F; --muted:#5C5C5C; --border:#E0DCCF;
+}
+body{background:var(--cream);color:var(--charcoal);font-family:'Inter',system-ui,sans-serif;font-size:14.5px;line-height:1.65}
+a{color:var(--green);text-decoration:none}
+.container{max-width:920px;margin:0 auto;padding:48px 32px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;justify-content:space-between;align-items:center}
+.topbar .brand{font-size:11px;font-weight:800;letter-spacing:3px;color:var(--green);text-transform:uppercase}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--clay);margin-bottom:14px}
+h1{font-family:'Fraunces',serif;font-size:48px;font-weight:600;line-height:1.05;letter-spacing:-1.2px;color:var(--green-dark);margin-bottom:18px}
+h2{font-family:'Fraunces',serif;font-size:24px;font-weight:600;color:var(--green-dark);margin:32px 0 12px}
+.section{margin-bottom:36px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+.section:last-child{border:none}
+.section h2 .num{display:inline-block;font-size:13px;font-weight:800;color:var(--clay);margin-right:8px;font-family:'Inter',sans-serif;letter-spacing:1px}
+.lede{font-size:18px;color:var(--muted);max-width:700px;line-height:1.5}
+strong{color:var(--green-dark);font-weight:700}
+.kv{display:grid;grid-template-columns:200px 1fr;gap:8px 24px;margin:16px 0;font-size:14px}
+@media(max-width:680px){.kv{grid-template-columns:1fr}}
+.kv dt{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--clay);align-self:start;padding-top:2px}
+.kv dd{line-height:1.55}
+.callout{background:var(--white);border-left:4px solid var(--green);padding:22px 26px;margin:20px 0;border-radius:0 8px 8px 0}
+.callout p{font-size:16px;color:var(--charcoal);font-style:italic}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;background:rgba(59,122,78,.1);color:var(--green-dark)}
+ol,ul{padding-left:22px;margin:10px 0}
+ol li,ul li{padding:3px 0;font-size:14px;line-height:1.55}
+.footer{margin-top:60px;padding:24px 0;border-top:1px solid var(--border);font-size:12px;color:var(--muted);text-align:center}
+@media print{
+  .topbar{display:none}
+  .container{padding:24px}
+  body{background:var(--white)}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">Barfer Alimento &middot; Onepager</div>
+  <a href="index.html" style="font-size:12px;color:var(--muted)">&larr; Hub</a>
+</div>
+
+<div class="container">
+
+  <div class="eyebrow">Brief ejecutivo &middot; cliente-facing &middot; 1 p&aacute;gina</div>
+  <h1>Barfer Alimento &middot; Onepager</h1>
+  <p class="lede">
+    Resumen ejecutivo de la marca, oferta, mercado y estrategia. Pensado para circular interno o compartir con stakeholders externos en una sola lectura de 3 minutos.
+  </p>
+
+  <div class="section">
+    <h2><span class="num">01</span>El cliente</h2>
+    <dl class="kv">
+      <dt>Marca</dt><dd><strong>Barfer Alimento</strong> &mdash; comida BARF para perros y gatos</dd>
+      <dt>Fundadores</dt><dd>3 hermanos (Nahuel + 2). Negocio familiar argentino.</dd>
+      <dt>Fundaci&oacute;n</dt><dd>2020 (durante la pandemia)</dd>
+      <dt>Caso fundacional</dt><dd>Hera, Cane Corso gris de Nahuel</dd>
+      <dt>Cobertura</dt><dd>CABA + GBA Norte/Sur/Oeste + La Plata</dd>
+      <dt>Modelo</dt><dd>D2C e-commerce f&iacute;sico recurrente. Delivery refrigerado propio.</dd>
+      <dt>Canales</dt><dd>Web + IG @barfer_alimento + TikTok + Rappi + WhatsApp +54 911 2299 4758</dd>
+    </dl>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">02</span>La promesa</h2>
+    <div class="callout">
+      <p>
+        Tu perro o gato comiendo natural y biol&oacute;gicamente apropiado, sin que vos cocines ni manipules carne cruda &mdash; entregado congelado, listo para servir, en CABA, GBA o La Plata.
+      </p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">03</span>El mecanismo</h2>
+    <p><strong>Sistema BARF Hermanos&trade;</strong> &mdash; tres capas:</p>
+    <ol>
+      <li><strong>Carne biol&oacute;gicamente apropiada</strong> &mdash; medallones BARF formulados con m&uacute;sculo + hueso carnoso + v&iacute;sceras + vegetales + suplementos. Sin cereales, sin conservantes, sin aditivos. Probados primero en los perros y gatos de los 3 hermanos antes de salir al mercado.</li>
+      <li><strong>Cadena de fr&iacute;o end-to-end</strong> &mdash; cada lote elaborado con fecha de vencimiento + fecha de elaboraci&oacute;n + n&uacute;mero de lote, congelado profundo desde planta, transportado en camioneta refrigerada propia, entregado seguir congelado. Conservaci&oacute;n: 6 meses freezer, 48 hs heladera.</li>
+      <li><strong>Log&iacute;stica zonal predecible</strong> &mdash; cada barrio CABA/GBA/La Plata con su d&iacute;a asignado de la semana. Calculadora online (peso + edad + especie). WhatsApp directo con voz humana para soporte y mayoristas.</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">04</span>El avatar</h2>
+    <p>
+      Due&ntilde;o/a de perro o gato en CABA/GBA/La Plata, 28-55 a&ntilde;os, clase media a media-alta, que ya investig&oacute; BARF y est&aacute; cansado del balanceado procesado. <strong>Sub-avatares</strong>:
+    </p>
+    <ul>
+      <li><strong>El reci&eacute;n adoptado</strong> (cachorro nuevo, mujer 30-40 primer mascota)</li>
+      <li><strong>El cansado del balanceado</strong> (mascota con problema cr&oacute;nico, prob&oacute; 3-4 marcas premium sin resoluci&oacute;n)</li>
+      <li><strong>El BARF veterano</strong> (multi-mascota, ya hace BARF artesanal, busca conveniencia log&iacute;stica)</li>
+    </ul>
+    <div class="tags">
+      <span class="tag">Schwartz Sophistication 4</span>
+      <span class="tag">Awareness 4</span>
+      <span class="tag">Voseo argentino</span>
+      <span class="tag">216 frases VoC</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">05</span>Diferenciaci&oacute;n vs competencia</h2>
+    <p>Frente a WOGG, Natuka, El Barfero, Vero Narv&aacute;ez, Hi Barf, Boby + balanceado masivo (Royal Canin, Pro Plan, Acana):</p>
+    <ul>
+      <li><strong>Storytelling familiar real</strong> (Hera + 3 hermanos) &mdash; ning&uacute;n competidor lo tiene</li>
+      <li><strong>Mecanismo nombrado</strong> (Sistema BARF Hermanos&trade;) &mdash; ning&uacute;n competidor lo nombra</li>
+      <li><strong>Cadena de fr&iacute;o propia</strong> &mdash; no tercerizan log&iacute;stica</li>
+      <li><strong>WhatsApp humano con audio</strong> &mdash; no bot, no call center</li>
+      <li><strong>Operaci&oacute;n 5+ a&ntilde;os</strong> en mercado argentino con cobertura zonal predecible</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">06</span>Garant&iacute;a y manejo de riesgo</h2>
+    <p>
+      Si tu pedido llega defectuoso, da&ntilde;ado o con error de sabor o cantidad, lo cambiamos o te devolvemos el dinero dentro de <strong>1 a 3 d&iacute;as h&aacute;biles</strong> por transferencia bancaria. Tienes <strong>24 horas</strong> desde la recepci&oacute;n para avisarnos. El producto debe seguir congelado y en su empaque original.
+    </p>
+    <p style="margin-top:12px">
+      <strong>NO prometemos</strong> resultados de salud espec&iacute;ficos &mdash; eso debe supervisarlo tu veterinario. La garant&iacute;a es operativa: producto en perfectas condiciones + cadena de fr&iacute;o + entrega en zona.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">07</span>Pricing y log&iacute;stica</h2>
+    <dl class="kv">
+      <dt>Estructura</dt><dd>Plan mensual recurrente (perro chico/mediano/grande/gato)</dd>
+      <dt>Ticket mensual</dt><dd>$80K-$130K ARS para perro mediano (15kg). Similar al balanceado premium.</dd>
+      <dt>Descuento</dt><dd>10% off pagando en efectivo</dd>
+      <dt>Env&iacute;o</dt><dd>Gratis. Camioneta refrigerada con d&iacute;a asignado por zona, o moto/auto express en CABA + zona sur.</dd>
+      <dt>M&eacute;todos de pago</dt><dd>Efectivo (10% off) &middot; Mercado Pago &middot; Transferencia bancaria</dd>
+    </dl>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">08</span>Pr&oacute;ximos pasos sugeridos</h2>
+    <ol>
+      <li>Registrar trademark de "Sistema BARF Hermanos&trade;"</li>
+      <li>Capturar 5-10 testimonios granulares en formato Kai Bax 4-elementos (contexto + dolor + resultado granular + conexi&oacute;n con mecanismo)</li>
+      <li>Identificar y formalizar 1-2 veterinarios hol&iacute;sticos asesores con nombre + matr&iacute;cula + caso cl&iacute;nico</li>
+      <li>Publicar pricing referencial visible en el sitio (tabla por kg + ejemplo perro 15kg)</li>
+      <li>Evaluar "primera caja con devoluci&oacute;n total si tu mascota la rechaza" como remoci&oacute;n de riesgo (vs WOGG plato limpio)</li>
+      <li>Capturar fotos reales: Hera + los 3 hermanos + planta + clientes con mascotas (no stock)</li>
+      <li>Test Meta Ads chico ($30K-$50K ARS por sub-avatar) con landing dedicada</li>
+    </ol>
+  </div>
+
+  <div class="footer">
+    Onepager &middot; Barfer Alimento &middot; Pipeline v6.3 &middot; 2026-05-04<br>
+    <a href="index.html">&larr; Volver al hub</a> &middot; <a href="javascript:window.print()">Imprimir / PDF</a>
+  </div>
+
+</div>
+
+</body>
+</html>
